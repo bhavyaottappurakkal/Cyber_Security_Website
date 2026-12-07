@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import { useProgramPageData } from "../data/programPagesData";
 import { resolveMediaUrl } from "../utils/mediaStore";
 import "../pages/Academics.css";
@@ -112,9 +112,21 @@ function isLightHex(hex) {
 
 export default function ProgramPageRenderer({ programKey }) {
   const { page, heroImg, featureImg } = useProgramPageData(programKey);
+  const location = useLocation();
   const [showBackTop, setShowBackTop] = useState(false);
 
   const isUg = true;
+
+  useEffect(() => {
+    if (!location.hash) return;
+    const id = location.hash.slice(1);
+    const el = document.getElementById(id);
+    if (el) {
+      setTimeout(() => {
+        el.scrollIntoView({ behavior: "smooth", block: "start" });
+      }, 60);
+    }
+  }, [location.hash, programKey]);
 
   useEffect(() => {
     const onScroll = () => setShowBackTop(window.scrollY > 360);
@@ -166,12 +178,17 @@ export default function ProgramPageRenderer({ programKey }) {
         <div className="cmu-sub-wrap">
           <Link to="/">Home</Link>
           <span className="cmu-crumb-sep">/</span>
-          {programKey !== "internships" && (
+          {programKey === "leadership" || programKey === "about" ? (
+            <>
+              <span>Who We Are</span>
+              <span className="cmu-crumb-sep">/</span>
+            </>
+          ) : programKey !== "internships" ? (
             <>
               <span>Academics</span>
               <span className="cmu-crumb-sep">/</span>
             </>
-          )}
+          ) : null}
           <span className="cmu-crumb-current">{page.breadcrumbLabel}</span>
         </div>
       </div>
@@ -207,7 +224,12 @@ export default function ProgramPageRenderer({ programKey }) {
               style={!featureImg ? { gridTemplateColumns: "1fr" } : undefined}
             >
               {featureImg && (
-                <div className="cmu-feature-media" data-reveal="slide-left">
+                <div
+                  className={`cmu-feature-media ${
+                    feature.imageFit === "contain" ? "cmu-feature-media--portrait" : ""
+                  }`}
+                  data-reveal="slide-left"
+                >
                   <img src={featureImg} alt={feature.imageAlt || feature.title} />
                 </div>
               )}

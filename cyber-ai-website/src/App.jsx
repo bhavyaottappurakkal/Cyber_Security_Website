@@ -18,6 +18,7 @@ import PostGraduate from './pages/PostGraduate'
 import PhD from './pages/PhD'
 import OnlineMCA from './pages/OnlineMCA'
 import Internships from './pages/Internships'
+import Leadership from './pages/Leadership'
 import ProgramDetail from './pages/ProgramDetail'
 import './App.css'
 
@@ -36,6 +37,7 @@ function AppLayout() {
           <Routes>
             <Route path="/" element={<OnePage />} />
             <Route path="/about" element={<About />} />
+            <Route path="/leadership" element={<Leadership />} />
             <Route path="/academics" element={<Academics />} />
             <Route path="/academics/postgraduate" element={<PostGraduate />} />
             <Route path="/academics/phd" element={<PhD />} />

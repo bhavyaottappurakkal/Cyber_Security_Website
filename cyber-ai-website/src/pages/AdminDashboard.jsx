@@ -86,7 +86,6 @@ const DEFAULT_DATA = {
     links: [
       { id: 1, label: "Featured News", url: "/news-events", targetId: "news", hidden: false },
       { id: 3, label: "Upcoming Events", url: "/news-events", targetId: "events", hidden: false },
-      { id: 5, label: "Distinguished Lectures", url: "/news-events", targetId: "events", hidden: false },
     ],
     featured: {
       hidden: false,
@@ -368,6 +367,7 @@ export default function AdminDashboard() {
   const [toast, setToast] = useState(null);
   const toastTimerRef = useRef(null);
   const [newsTab, setNewsTab] = useState("news");
+  const [aboutSubTab, setAboutSubTab] = useState("about");
   const [academicsSubTab, setAcademicsSubTab] = useState("overview");
   const [newAcadLink, setNewAcadLink] = useState({ label: "", url: "" });
   const [newMedia, setNewMedia] = useState({ type: "image", src: "" });
@@ -1059,57 +1059,66 @@ export default function AdminDashboard() {
             <div className="ia-panel">
               <div className="ia-page-head">
                 <h1>Who We Are</h1>
-                <p>Update the Campus Spotlight &amp; Who We Are section content</p>
+                <p>Full admin access to edit About Us, Vision &amp; Mission, and Leadership pages</p>
               </div>
 
-              <form
-                className="ia-form"
-                onSubmit={(e) => {
-                  e.preventDefault();
-                  persistData(data, "About content saved");
-                }}
-              >
-                <label className="ia-field">
-                  <span>Spotlight Heading</span>
-                  <input
-                    type="text"
-                    value={data.aboutContent.hero?.title || ""}
-                    onChange={(e) =>
-                      setData({
-                        ...data,
-                        aboutContent: {
-                          ...data.aboutContent,
-                          hero: { ...data.aboutContent.hero, title: e.target.value },
-                        },
-                      })
-                    }
-                  />
-                </label>
-
-                <label className="ia-field">
-                  <span>Overview Text</span>
-                  <textarea
-                    rows={4}
-                    value={data.aboutContent.overview?.paragraphs?.[0] || ""}
-                    onChange={(e) =>
-                      setData({
-                        ...data,
-                        aboutContent: {
-                          ...data.aboutContent,
-                          overview: {
-                            ...data.aboutContent.overview,
-                            paragraphs: [e.target.value],
-                          },
-                        },
-                      })
-                    }
-                  />
-                </label>
-
-                <button type="submit" className="ia-btn-primary">
-                  Save About Changes
+              <div className="ia-tabs">
+                <button
+                  type="button"
+                  className={`ia-tab ${aboutSubTab === "about" ? "is-active" : ""}`}
+                  onClick={() => setAboutSubTab("about")}
+                >
+                  About Us &amp; Vision/Mission
                 </button>
-              </form>
+                <button
+                  type="button"
+                  className={`ia-tab ${aboutSubTab === "leadership" ? "is-active" : ""}`}
+                  onClick={() => setAboutSubTab("leadership")}
+                >
+                  Leadership Page
+                </button>
+              </div>
+
+              <ProgramPageEditor
+                programKey={aboutSubTab}
+                page={data.programPages?.[aboutSubTab] || DEFAULT_PROGRAM_PAGES[aboutSubTab]}
+                showToast={showToast}
+                onChangePage={(updatedPage) =>
+                  setData({
+                    ...data,
+                    programPages: {
+                      ...data.programPages,
+                      [aboutSubTab]: updatedPage,
+                    },
+                  })
+                }
+                onSavePage={(updatedPage, msg) =>
+                  persistData(
+                    {
+                      ...data,
+                      programPages: {
+                        ...data.programPages,
+                        [aboutSubTab]: updatedPage,
+                      },
+                    },
+                    msg,
+                    aboutSubTab === "leadership" ? "Who We Are · Leadership Page" : "Who We Are · About Us & Vision/Mission"
+                  )
+                }
+                onResetPage={() =>
+                  persistData(
+                    {
+                      ...data,
+                      programPages: {
+                        ...data.programPages,
+                        [aboutSubTab]: DEFAULT_PROGRAM_PAGES[aboutSubTab],
+                      },
+                    },
+                    `${aboutSubTab === "leadership" ? "Leadership" : "About Us"} page reset to default!`,
+                    aboutSubTab === "leadership" ? "Who We Are · Leadership Page" : "Who We Are · About Us & Vision/Mission"
+                  )
+                }
+              />
             </div>
           )}
 

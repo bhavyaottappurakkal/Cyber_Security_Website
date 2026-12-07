@@ -157,44 +157,6 @@ export default function NewsEvents() {
           </div>
         </div>
       </section>
-
-      {/* Newsletter CTA */}
-      <section className="section section-dark">
-        <div
-          className="container"
-          style={{ textAlign: "center", maxWidth: "600px", margin: "0 auto" }}
-        >
-          <h2>Stay Updated</h2>
-          <p
-            style={{
-              color: "rgba(255,255,255,0.65)",
-              marginTop: "12px",
-              fontSize: "1.05rem",
-            }}
-          >
-            Follow the Center's research updates, event announcements, and news.
-          </p>
-          <div
-            style={{
-              display: "flex",
-              gap: "16px",
-              justifyContent: "center",
-              flexWrap: "wrap",
-              marginTop: "32px",
-            }}
-          >
-            <a
-              href="mailto:cyber@am.amrita.edu"
-              className="btn btn-primary btn-lg"
-            >
-              Subscribe to Updates
-            </a>
-            <a href="/contact" className="btn btn-secondary btn-lg">
-              Contact Us
-            </a>
-          </div>
-        </div>
-      </section>
     </div>
   );
 }

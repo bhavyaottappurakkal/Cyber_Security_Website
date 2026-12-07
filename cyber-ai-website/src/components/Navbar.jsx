@@ -16,9 +16,9 @@ const MEGA_MENUS = {
     title: 'Who We Are',
     targetId: 'feature',
     links: [
-      { label: 'About Us', targetId: 'home' },
-      { label: 'Leadership', targetId: 'faculty' },
-      { label: 'Vision, Mission & Values', targetId: 'feature' },
+      { label: 'About Us', url: '/about', targetId: 'home' },
+      { label: 'Leadership', url: '/leadership', targetId: 'faculty' },
+      { label: 'Vision & Mission', url: '/about#vision-mission', targetId: 'feature' },
     ],
     featured: {
       image: '/sample_hero_img.jpg',
@@ -68,7 +68,6 @@ const MEGA_MENUS = {
     links: [
       { label: 'Featured News', targetId: 'news' },
       { label: 'Upcoming Events', targetId: 'events' },
-      { label: 'Distinguished Lectures', targetId: 'events' },
     ],
     featured: {
       image: '/sample_headline.jpg',
@@ -173,7 +172,7 @@ export default function Navbar() {
     if (location.pathname !== '/') {
       if (location.pathname.startsWith('/academics')) {
         setActiveSection('academics')
-      } else if (location.pathname === '/about') {
+      } else if (location.pathname === '/about' || location.pathname === '/leadership') {
         setActiveSection('feature')
       } else if (location.pathname === '/faculty') {
         setActiveSection('faculty')

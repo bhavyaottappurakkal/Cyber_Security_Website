@@ -1170,6 +1170,111 @@ export const DEFAULT_PROGRAM_PAGES = {
       },
     ],
   },
+
+  leadership: {
+    key: "leadership",
+    tabLabel: "Leadership Page",
+    themeClass: "cmu-subpage--ug",
+    pageBgColor: "#ffffff",
+    bandAltBgColor: "#f4f6f9",
+    heroBgColor: "#f1f5f9",
+    accentColor: "#c59b27",
+    breadcrumbLabel: "Leadership",
+    hero: {
+      enabled: false,
+      eyebrow: "Who We Are · Chancellor & Visionary Leadership",
+      title: "Leadership",
+      lead: "Guided by the compassionate vision of Sri Mata Amritanandamayi Devi (Amma), Chancellor of Amrita Vishwa Vidyapeetham — uniting frontier scientific excellence with universal human values.",
+      body: "Rooted in the philosophy of Education for Life and Compassion-Driven Research, our leadership inspires students, faculty, and researchers to build technology that protects and uplifts humanity.",
+      image: "/campus-life.jpg",
+      imageAlt: "Amrita Vishwa Vidyapeetham Campus",
+      stats: [],
+    },
+    feature: {
+      enabled: true,
+      reverse: false,
+      image: "/amma-chancellor.png",
+      imageAlt: "Sri Mata Amritanandamayi Devi (Amma), Chancellor of Amrita Vishwa Vidyapeetham",
+      imageFit: "contain",
+      kicker: "Chancellor · Amrita Vishwa Vidyapeetham",
+      title: "Sri Mata Amritanandamayi Devi (Amma)",
+      body: "Affectionately known across the world as Amma (“Mother”), Sri Mata Amritanandamayi Devi is a globally revered spiritual leader, humanitarian, and Chancellor of Amrita Vishwa Vidyapeetham. Born in Vallikavu, Kerala, Amma has dedicated her life to alleviating suffering through unconditional love, selfless service, and compassion-driven education.",
+      highlights: [
+        {
+          id: "ldr-h1",
+          text: "Founder & Chair of the Mata Amritanandamayi Math (est. 1981), holding Special Consultative Status with the United Nations ECOSOC.",
+        },
+        {
+          id: "ldr-h2",
+          text: "Has personally embraced and comforted over 40 million people worldwide, spreading a universal message of love, compassion, and oneness.",
+        },
+        {
+          id: "ldr-h3",
+          text: "Champions “Education for a Living and Education for Life” — blending cutting-edge scientific research with ethics, humility, and service to society.",
+        },
+      ],
+    },
+    bands: [],
+  },
+
+  about: {
+    key: "about",
+    tabLabel: "About Us & Vision/Mission",
+    themeClass: "cmu-subpage--ug",
+    pageBgColor: "#ffffff",
+    bandAltBgColor: "#f4f6f9",
+    heroBgColor: "#f1f5f9",
+    accentColor: "#c59b27",
+    breadcrumbLabel: "About Us",
+    hero: {
+      enabled: true,
+      eyebrow: "Who We Are · About Us",
+      title: "About Us",
+      lead: "Amrita Center for Cybersecurity Systems and Networks at Amrita Vishwa Vidyapeetham (Amritapuri Campus) leads interdisciplinary research and academic training to protect digital assets of public and national importance.",
+      body: "",
+      image: "/cybersecurity-lab.jpg",
+      imageAlt: "Amrita Center for Cybersecurity Systems and Networks",
+      stats: [],
+    },
+    feature: {
+      enabled: false,
+      reverse: false,
+      image: "/campus-life.jpg",
+      imageAlt: "Amritapuri Campus",
+      kicker: "Who We Are",
+      title: "Amrita Center for Cybersecurity Systems and Networks",
+      body: "Amrita Center for Cybersecurity Systems and Networks at Amrita Vishwa Vidyapeetham (Amritapuri Campus) leads interdisciplinary research and academic training to protect digital assets of public and national importance.",
+      highlights: [],
+    },
+    bands: [
+      {
+        id: "abt-b1",
+        domId: "vision-mission",
+        title: "Vision & Mission",
+        greyBg: false,
+        cards: [
+          {
+            id: "abt-c1",
+            domId: "mission",
+            badge: "Our Mission",
+            title: "Our Mission",
+            body: "Promoting partnership among industry, academia, and the government to foster innovative research and education in Cybersecurity, thus enhancing knowledge, building solutions, and mitigating risks to benefit society.",
+            linkLabel: "",
+            linkUrl: "",
+          },
+          {
+            id: "abt-c2",
+            domId: "vision",
+            badge: "Our Vision",
+            title: "Our Vision",
+            body: "By way of research and academics, develop an ecosystem to pursue interdisciplinary research to protect digital assets of public and national importance.",
+            linkLabel: "",
+            linkUrl: "",
+          },
+        ],
+      },
+    ],
+  },
 };
 
 function mergePage(defaultPage, storedPage) {
@@ -1209,6 +1314,8 @@ export function loadProgramPages() {
       online: mergePage(DEFAULT_PROGRAM_PAGES.online, stored.online),
       phd: mergePage(DEFAULT_PROGRAM_PAGES.phd, stored.phd),
       internships: mergePage(DEFAULT_PROGRAM_PAGES.internships, stored.internships),
+      leadership: mergePage(DEFAULT_PROGRAM_PAGES.leadership, stored.leadership),
+      about: mergePage(DEFAULT_PROGRAM_PAGES.about, stored.about),
     };
   } catch {
     return DEFAULT_PROGRAM_PAGES;
