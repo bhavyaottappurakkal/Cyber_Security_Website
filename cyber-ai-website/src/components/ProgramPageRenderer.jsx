@@ -116,6 +116,7 @@ export default function ProgramPageRenderer({ programKey }) {
   const [showBackTop, setShowBackTop] = useState(false);
 
   const isUg = true;
+  const isLancaster = programKey === "ug";
 
   useEffect(() => {
     if (!location.hash) return;
@@ -170,7 +171,9 @@ export default function ProgramPageRenderer({ programKey }) {
 
   return (
     <div
-      className={`cmu-subpage ${page.themeClass || ""} ${isUg ? "cmu-ug-motion" : ""}`}
+      className={`cmu-subpage ${page.themeClass || ""} ${isUg ? "cmu-ug-motion" : ""} ${
+        isLancaster ? "cmu-lancaster" : ""
+      }`}
       style={customStyle}
     >
       {/* 1. Breadcrumbs */}
@@ -195,22 +198,77 @@ export default function ProgramPageRenderer({ programKey }) {
 
       {/* 2. Hero Banner */}
       {hero?.enabled !== false && (
-      <section className={`cmu-prog-hero ${isLightHero ? "cmu-prog-hero--light" : ""}`}>
-        {heroImg && (
-          <img
-            src={heroImg}
-            alt={hero.imageAlt || hero.title}
-            className="cmu-prog-hero-bg"
-          />
-        )}
-        <div className="cmu-prog-hero-scrim" />
-        <div className="cmu-sub-wrap cmu-prog-hero-inner">
-          {hero.eyebrow && <span className="cmu-prog-eyebrow">{hero.eyebrow}</span>}
-          <h1 className="cmu-sub-h1">{hero.title}</h1>
-          {hero.lead && <p className="cmu-sub-lead">{hero.lead}</p>}
-          {hero.body && <p className="cmu-sub-body">{hero.body}</p>}
-        </div>
-      </section>
+        isLancaster ? (
+          <>
+            <section className="lan-hero">
+              {heroImg && (
+                <img
+                  src={heroImg}
+                  alt={hero.imageAlt || hero.title}
+                  className="lan-hero-bg"
+                />
+              )}
+              <div className="lan-hero-scrim" />
+              <div className="cmu-sub-wrap lan-hero-wrap">
+                <div className="lan-hero-box">
+                  {hero.eyebrow && <span className="lan-hero-eyebrow">{hero.eyebrow}</span>}
+                  <h1 className="lan-hero-h1">{hero.title}</h1>
+                  {hero.lead && <p className="lan-hero-lead">{hero.lead}</p>}
+                  {hero.body && <p className="lan-hero-body">{hero.body}</p>}
+                  <div className="lan-hero-actions">
+                    <a
+                      href="https://www.amrita.edu/admissions/btech/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="lan-btn lan-btn--white"
+                    >
+                      Apply for Admissions →
+                    </a>
+                    <a href="#curriculum" className="lan-btn lan-btn--ghost">
+                      Explore Curriculum ↓
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            {/* Lancaster Quick-Jump Navigation Strip */}
+            <nav className="lan-jump-bar" aria-label="On this page">
+              <div className="cmu-sub-wrap lan-jump-inner">
+               
+                <div className="lan-jump-links">
+                  {(bands || [])
+                    .filter((b) => !b.hidden && b.title)
+                    .map((b) => {
+                      const targetId = b.domId || b.cards?.[0]?.domId || b.id;
+                      return (
+                        <a key={b.id} href={`#${targetId}`} className="lan-jump-link">
+                          {b.title.split(":")[0]}
+                        </a>
+                      );
+                    })}
+                </div>
+              </div>
+            </nav>
+          </>
+        ) : (
+          <section className={`cmu-prog-hero ${isLightHero ? "cmu-prog-hero--light" : ""}`}>
+            {heroImg && (
+              <img
+                src={heroImg}
+                alt={hero.imageAlt || hero.title}
+                className="cmu-prog-hero-bg"
+              />
+            )}
+            <div className="cmu-prog-hero-scrim" />
+            <div className="cmu-sub-wrap cmu-prog-hero-inner">
+              {hero.eyebrow && <span className="cmu-prog-eyebrow">{hero.eyebrow}</span>}
+              <h1 className="cmu-sub-h1">{hero.title}</h1>
+              {hero.lead && <p className="cmu-sub-lead">{hero.lead}</p>}
+              {hero.body && <p className="cmu-sub-body">{hero.body}</p>}
+            </div>
+          </section>
+        )
       )}
 
       {/* 3. Visual Feature Split Band */}

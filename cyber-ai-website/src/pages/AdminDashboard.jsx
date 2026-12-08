@@ -100,9 +100,7 @@ const DEFAULT_DATA = {
   facultyMenu: {
     hidden: false,
     title: "Our Team",
-    links: [
-      { id: 1, label: "Faculty Leaders", url: "/faculty", targetId: "faculty", hidden: false },
-    ],
+    links: [],
     featured: {
       hidden: false,
       image: "/hero-students.jpg",
@@ -2788,7 +2786,6 @@ export default function AdminDashboard() {
                   </div>
                   <div className="ia-list">
                     {[
-                      { key: "hero", label: "Contact Hero Banner" },
                       { key: "contactMain", label: "Contact Information & Message Form" },
                     ].map((sec) => {
                       const isHidden = !!data.contactContent.hiddenSections?.[sec.key];

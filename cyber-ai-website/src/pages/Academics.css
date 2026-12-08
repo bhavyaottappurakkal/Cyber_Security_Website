@@ -854,3 +854,401 @@
     transition: none;
   }
 }
+
+/* ===================================================
+   LANCASTER UNIVERSITY STUDY PAGE DESIGN (/academics)
+   Palette: Lancaster Red #B5121B, Charcoal #222222,
+            Quaker Grey #555656, Pale Grey #F3F4F6
+   =================================================== */
+
+.cmu-lancaster {
+  --lan-red: #0f172a;
+  --lan-red-dark: #1e293b;
+  --lan-accent: #c59b27;
+  --lan-accent-dark: #a6811d;
+  --lan-charcoal: #0f172a;
+  --lan-grey: #334155;
+  --lan-pale: #f4f6f9;
+  --prog-accent: #c59b27;
+  --prog-accent-soft: rgba(197, 155, 39, 0.14);
+  color: var(--lan-charcoal);
+}
+
+.cmu-lancaster .cmu-sub-breadcrumbs {
+  background: #f4f6f9;
+  border-bottom: 1px solid #d8e0ea;
+}
+
+.cmu-lancaster .cmu-sub-breadcrumbs a:hover {
+  color: var(--lan-accent);
+}
+
+/* Full-Bleed Hero with Floating Solid Crimson Box */
+.lan-hero {
+  position: relative;
+  min-height: 460px;
+  display: flex;
+  align-items: flex-end;
+  background: #1f2937;
+  overflow: hidden;
+}
+
+.lan-hero-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  animation: cmuHeroPan 22s ease-in-out infinite;
+}
+
+.lan-hero-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(17, 24, 39, 0.58) 0%,
+    rgba(17, 24, 39, 0.25) 55%,
+    rgba(17, 24, 39, 0.1) 100%
+  );
+}
+
+.lan-hero-wrap {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  padding-top: 64px;
+  padding-bottom: 44px;
+}
+
+.lan-hero-box {
+  max-width: 650px;
+  background: rgba(15, 23, 42, 0.94);
+  border-top: 4px solid var(--lan-accent);
+  color: #ffffff;
+  padding: 36px 40px;
+  box-shadow: 0 20px 44px rgba(15, 23, 42, 0.32);
+  animation: cmuRiseUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.lan-hero-eyebrow {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #e5c158;
+  margin-bottom: 12px;
+}
+
+.lan-hero-h1 {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: clamp(2.1rem, 4.2vw, 3rem);
+  line-height: 1.12;
+  color: #ffffff;
+  margin: 0 0 16px;
+}
+
+.lan-hero-lead {
+  font-size: 1.05rem;
+  line-height: 1.65;
+  color: rgba(255, 255, 255, 0.96);
+  font-weight: 500;
+  margin: 0 0 12px;
+}
+
+.lan-hero-body {
+  font-size: 0.92rem;
+  line-height: 1.65;
+  color: rgba(255, 255, 255, 0.85);
+  margin: 0 0 24px;
+}
+
+.lan-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.lan-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 22px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-decoration: none;
+  border-radius: 3px;
+  transition: background 0.18s ease, color 0.18s ease, transform 0.18s ease;
+}
+
+.lan-btn--white {
+  background: var(--lan-accent);
+  color: #0f172a;
+}
+
+.lan-btn--white:hover {
+  background: #d9ae38;
+  color: #0f172a;
+  transform: translateY(-1px);
+  text-decoration: none;
+}
+
+.lan-btn--ghost {
+  background: transparent;
+  color: #ffffff;
+  border: 1.5px solid rgba(255, 255, 255, 0.55);
+}
+
+.lan-btn--ghost:hover {
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+  text-decoration: none;
+}
+
+/* Quick-Jump Strip */
+.lan-jump-bar {
+  background: #1e293b;
+  color: #ffffff;
+  border-bottom: 3px solid var(--lan-accent);
+}
+
+.lan-jump-inner {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding-top: 14px;
+  padding-bottom: 14px;
+  flex-wrap: wrap;
+}
+
+.lan-jump-label {
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: #94a3b8;
+  flex-shrink: 0;
+}
+
+.lan-jump-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 22px;
+}
+
+.lan-jump-link {
+  color: #f8fafc;
+  font-size: 0.88rem;
+  font-weight: 600;
+  text-decoration: none;
+  padding: 4px 0;
+  border-bottom: 2px solid transparent;
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+
+.lan-jump-link:hover {
+  color: #e5c158;
+  border-bottom-color: var(--lan-accent);
+  text-decoration: none;
+}
+
+/* Prestige Key Facts Bar */
+.lan-stats-strip {
+  background: #ffffff;
+  border-bottom: 1px solid #e2e8f0;
+  padding: 36px 0;
+}
+
+.lan-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 28px;
+}
+
+.lan-stat-item {
+  border-left: 4px solid var(--lan-accent);
+  padding-left: 20px;
+}
+
+.lan-stat-num {
+  display: block;
+  font-family: var(--font-heading);
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: #0f172a;
+  line-height: 1.15;
+  margin-bottom: 6px;
+}
+
+.lan-stat-text {
+  display: block;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: #475569;
+}
+
+/* Lancaster Alternating Bands & Headings */
+.cmu-lancaster .cmu-sub-band {
+  background: #ffffff;
+  border-top: 1px solid #e2e8f0;
+  padding: 72px 0;
+}
+
+.cmu-lancaster .cmu-sub-band--grey {
+  background: var(--lan-pale);
+}
+
+.cmu-lancaster .cmu-sub-h2 {
+  color: #0f172a;
+  position: relative;
+  padding-top: 16px;
+}
+
+.cmu-lancaster .cmu-sub-h2::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 52px;
+  height: 4px;
+  background: var(--lan-accent);
+}
+
+.cmu-lancaster .cmu-feature-content .cmu-sub-h2 {
+  padding-top: 0;
+}
+
+.cmu-lancaster .cmu-feature-content .cmu-sub-h2::before {
+  display: none;
+}
+
+.cmu-lancaster .cmu-feature-kicker {
+  color: var(--lan-accent);
+  letter-spacing: 0.11em;
+}
+
+.cmu-lancaster .cmu-feature-media {
+  border-radius: 4px;
+  border-bottom: 4px solid var(--lan-accent);
+  box-shadow: 0 12px 32px rgba(15, 23, 42, 0.12);
+}
+
+.cmu-lancaster .cmu-feature-list li::before {
+  background: var(--lan-accent);
+}
+
+/* Lancaster Architectural Cards */
+.cmu-lancaster .cmu-col2-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-top: 1px solid #e2e8f0;
+  border-bottom: 4px solid #e2e8f0;
+  border-radius: 4px;
+  padding: 32px 28px;
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+}
+
+.cmu-lancaster .cmu-sub-band:not(.cmu-sub-band--grey) .cmu-col2-card {
+  background: #f8fafc;
+}
+
+.cmu-lancaster .cmu-col2-card:hover {
+  border-bottom-color: var(--lan-accent);
+  transform: translateY(-4px);
+  box-shadow: 0 14px 30px rgba(15, 23, 42, 0.1);
+}
+
+.cmu-lancaster .cmu-col2-card:hover .cmu-col2-title {
+  color: #0f172a;
+}
+
+.cmu-lancaster .cmu-col2-title {
+  font-family: var(--font-heading);
+  font-size: 1.3rem;
+  color: #0f172a;
+  transition: color 0.18s ease;
+}
+
+.cmu-lancaster .cmu-col2-card p {
+  color: #334155;
+}
+
+.cmu-lancaster .cmu-card-badge {
+  background: rgba(197, 155, 39, 0.14);
+  border: 1px solid var(--lan-accent);
+  color: #0f172a;
+  padding: 3px 10px;
+  border-radius: 3px;
+}
+
+.cmu-lancaster .cmu-card-bullets li::before {
+  background: var(--lan-accent);
+}
+
+.cmu-lancaster .cmu-card-tag {
+  background: #f3ead8;
+  color: #3b2f1e;
+  border: none;
+}
+
+.cmu-lancaster .cmu-sub-link {
+  background: transparent;
+  border: none;
+  border-bottom: 2px solid var(--lan-accent);
+  border-radius: 0;
+  padding: 6px 0;
+  color: #0f172a;
+  font-weight: 700;
+}
+
+.cmu-lancaster .cmu-sub-link:hover {
+  background: transparent;
+  color: var(--lan-accent-dark);
+  border-bottom-color: var(--lan-accent-dark);
+}
+
+/* Lancaster Curriculum Tabs */
+.cmu-lancaster .cmu-curr-tabs {
+  background: #f1f5f9;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+}
+
+.cmu-lancaster .cmu-curr-tab.is-active {
+  background: #0f172a;
+  color: #ffffff;
+}
+
+.cmu-lancaster .cmu-curr-sem-label {
+  background: rgba(197, 155, 39, 0.14);
+  border-color: var(--lan-accent);
+  color: #0f172a;
+}
+
+.cmu-lancaster .cmu-curr-num {
+  color: var(--lan-accent);
+}
+
+.cmu-lancaster .cmu-back-to-top {
+  background: #0f172a;
+  border-color: var(--lan-accent);
+}
+
+.cmu-lancaster .cmu-back-to-top:hover {
+  background: var(--lan-accent);
+  color: #0f172a;
+}
+
+@media (max-width: 900px) {
+  .lan-stats-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .lan-hero-box {
+    padding: 28px 24px;
+  }
+}

@@ -50,9 +50,7 @@ const MEGA_MENUS = {
   faculty: {
     title: 'Our Team',
     targetId: 'faculty',
-    links: [
-      { label: 'Faculty ', targetId: 'faculty' },
-    ],
+    links: [],
     featured: {
       image: '/hero-students.jpg',
       heading: 'Leaders in Their Fields',
@@ -174,8 +172,6 @@ export default function Navbar() {
         setActiveSection('academics')
       } else if (location.pathname === '/about' || location.pathname === '/leadership') {
         setActiveSection('feature')
-      } else if (location.pathname === '/faculty') {
-        setActiveSection('faculty')
       } else if (location.pathname === '/news-events') {
         setActiveSection('news')
       } else if (location.pathname === '/internships') {

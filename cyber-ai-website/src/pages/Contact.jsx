@@ -66,16 +66,6 @@ export default function Contact() {
 
   return (
     <div className="contact-page">
-      {!contact.hiddenSections?.hero && (
-      <section className="page-hero">
-        <div className="container page-hero-content">
-          <span className="page-hero-label">{contact.heroLabel}</span>
-          <h1>{contact.heroTitle}</h1>
-          <p>{contact.heroSubtitle}</p>
-        </div>
-      </section>
-      )}
-
       {!contact.hiddenSections?.contactMain && (
       <section className="section">
         <div className="container contact-layout">
