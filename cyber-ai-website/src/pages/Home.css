@@ -499,8 +499,8 @@
    4. FEATURE PANEL
    =================================================== */
 .FeaturePanel {
-  background: #0f172a;
-  color: #ffffff;
+  background: #f4f6f9;
+  color: #0f172a;
 }
 
 .FeaturePanel .cmu-eyebrow--light {
@@ -509,16 +509,20 @@
 }
 
 .FeaturePanel .cmu-h2--white {
-  color: #ffffff;
+  color: #0f172a;
+}
+
+.FeaturePanel .cmu-feature-text {
+  color: #334155;
 }
 
 .FeaturePanel .cmu-btn--outline-white {
-  color: #ffffff;
-  border-color: #c59b27;
+  color: #0f172a;
+  border-color: #0f172a;
 }
 
 .FeaturePanel .cmu-btn--outline-white:hover {
-  background: #c59b27;
+  background: #0f172a;
   color: #ffffff;
 }
 
@@ -557,10 +561,128 @@
   border-right: 6px solid #c59b27;
 }
 
-.cmu-feature-media img {
+/* Overlapping Editorial Feature Card (Exact Lancaster Blue Overlay Design) */
+.cmu-overlap-band {
+  background: #ffffff;
+  padding: 64px 24px;
+}
+
+.cmu-overlap-inner {
+  max-width: 1180px;
+  margin: 0 auto;
+  position: relative;
+  min-height: 500px;
+  display: flex;
+  align-items: center;
+}
+
+.cmu-overlap-card {
+  position: relative;
+  z-index: 2;
+  width: 400px;
+  flex-shrink: 0;
+  background: #205479;
+  color: #ffffff;
+  padding: 48px 40px;
+  margin: 40px 0;
+}
+
+.cmu-overlap-title {
+  font-family: var(--font-sans);
+  font-size: clamp(1.75rem, 2.6vw, 2.15rem);
+  font-weight: 700;
+  line-height: 1.22;
+  color: #ffffff;
+  margin: 0 0 18px;
+}
+
+.cmu-overlap-text {
+  font-family: var(--font-sans);
+  font-size: 0.94rem;
+  line-height: 1.68;
+  color: rgba(255, 255, 255, 0.94);
+  margin: 0 0 28px;
+}
+
+.cmu-overlap-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 13px 26px;
+  border: 1.5px solid #ffffff;
+  border-radius: 3px;
+  color: #ffffff;
+  background: transparent;
+  font-family: var(--font-sans);
+  font-size: 0.92rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background 0.18s ease, color 0.18s ease;
+}
+
+.cmu-overlap-btn:hover {
+  background: #ffffff;
+  color: #205479;
+  text-decoration: none;
+}
+
+.cmu-overlap-media {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 96px;
+  right: 0;
+  z-index: 1;
+  overflow: hidden;
+  background: #0f172a;
+}
+
+.cmu-overlap-media img {
   width: 100%;
   height: 100%;
-  max-height: 460px;
+  object-fit: cover;
+  display: block;
+}
+
+@media (max-width: 900px) {
+  .cmu-overlap-band {
+    padding: 40px 20px;
+  }
+
+  .cmu-overlap-inner {
+    min-height: auto;
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .cmu-overlap-card {
+    width: 100%;
+    margin: 0;
+    padding: 36px 28px;
+    order: 2;
+  }
+
+  .cmu-overlap-media {
+    position: relative;
+    left: 0;
+    height: 280px;
+    order: 1;
+  }
+}
+
+.FeaturePanel .cmu-feature-media {
+  height: 100%;
+  min-height: 420px;
+  border-radius: 0;
+  border-bottom: none;
+  box-shadow: none;
+  background: transparent;
+}
+
+.FeaturePanel .cmu-feature-media img {
+  width: 100%;
+  height: 100%;
+  min-height: 420px;
   object-fit: cover;
   display: block;
 }

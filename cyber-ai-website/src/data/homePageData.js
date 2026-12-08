@@ -21,7 +21,7 @@ export const DEFAULT_HOME_PAGE = {
       eyebrow: "Welcome & Introduction",
       title: "Amrita Center for Cybersecurity Systems and Networks",
       text: "The Amrita Center for Cybersecurity Systems and Networks promotes partnerships between industry, academia, and the government to foster innovative research and education in cybersecurity, thus enhancing knowledge, deriving solutions, benefiting society, and mitigating risks. The Center is supported by the Government of India through many of its Departments and Mission REACH programs. As a designated Center of Relevance and Excellence (CORE) for cybersecurity in India, the Center fosters a core group of experts who disseminate knowledge across the ever-expanding frontiers of cybersecurity and AI.",
-      image: "/cybersecurity-lab.jpg",
+      image: "/hero-students.jpg",
       reverse: false,
       linkLabel: "",
       linkUrl: "",
@@ -117,7 +117,13 @@ export function normalizeHomePage(raw, legacySaved = null) {
     ...raw,
     visibility: { ...base.visibility, ...(raw.visibility || {}) },
     hero: isOldTemplate ? base.hero : { ...base.hero, ...(raw.hero || {}) },
-    featureRows: Array.isArray(raw.featureRows) ? raw.featureRows : base.featureRows,
+    featureRows: Array.isArray(raw.featureRows)
+      ? raw.featureRows.map((row) =>
+          row.id === "hf-1" && row.image === "/cybersecurity-lab.jpg"
+            ? { ...row, image: "/hero-students.jpg" }
+            : row
+        )
+      : base.featureRows,
     academicsOverview: Array.isArray(raw.academicsOverview)
       ? raw.academicsOverview
       : base.academicsOverview,

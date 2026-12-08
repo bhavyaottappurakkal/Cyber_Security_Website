@@ -124,41 +124,70 @@ export default function Home() {
       {/* 2. FEATURE SPOTLIGHT ROWS (ALTERNATING PHOTO & DESCRIPTION) */}
       {showFeaturePanel && (
         <RevealSection id="feature" className="FeaturePanel">
-          {visibleFeatureRows.map((row) => (
-            <div
-              key={row.id}
-              className={`cmu-feature-grid ${row.reverse ? 'cmu-feature-grid--reversed' : ''}`}
-            >
-              {row.image && (
-                <div className="cmu-feature-media">
-                  <ResolvedHomeImg src={row.image} alt={row.title} />
+          {visibleFeatureRows.map((row) =>
+            row.reverse ? (
+              <div key={row.id} className="cmu-overlap-band">
+                <div className="cmu-overlap-inner">
+                  <div className="cmu-overlap-card">
+                    <h2 className="cmu-overlap-title">{row.title}</h2>
+                    {row.text && <p className="cmu-overlap-text">{row.text}</p>}
+                    {row.linkLabel && row.linkUrl && (
+                      row.linkUrl.startsWith('/') ? (
+                        <Link to={row.linkUrl} className="cmu-overlap-btn">
+                          {row.linkLabel}
+                        </Link>
+                      ) : (
+                        <a
+                          href={row.linkUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="cmu-overlap-btn"
+                        >
+                          {row.linkLabel}
+                        </a>
+                      )
+                    )}
+                  </div>
+                  {row.image && (
+                    <div className="cmu-overlap-media">
+                      <ResolvedHomeImg src={row.image} alt={row.title} />
+                    </div>
+                  )}
                 </div>
-              )}
-              <div className="cmu-feature-body">
-                {row.eyebrow && (
-                  <span className="cmu-eyebrow cmu-eyebrow--light">{row.eyebrow}</span>
-                )}
-                <h2 className="cmu-h2 cmu-h2--white">{row.title}</h2>
-                {row.text && <p className="cmu-feature-text">{row.text}</p>}
-                {row.linkLabel && row.linkUrl && (
-                  row.linkUrl.startsWith('/') ? (
-                    <Link to={row.linkUrl} className="cmu-btn cmu-btn--outline-white">
-                      {row.linkLabel}
-                    </Link>
-                  ) : (
-                    <a
-                      href={row.linkUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="cmu-btn cmu-btn--outline-white"
-                    >
-                      {row.linkLabel}
-                    </a>
-                  )
-                )}
               </div>
-            </div>
-          ))}
+            ) : (
+              <div key={row.id} className="cmu-feature-grid">
+                {row.image && (
+                  <div className="cmu-feature-media">
+                    <ResolvedHomeImg src={row.image} alt={row.title} />
+                  </div>
+                )}
+                <div className="cmu-feature-body">
+                  {row.eyebrow && (
+                    <span className="cmu-eyebrow cmu-eyebrow--light">{row.eyebrow}</span>
+                  )}
+                  <h2 className="cmu-h2 cmu-h2--white">{row.title}</h2>
+                  {row.text && <p className="cmu-feature-text">{row.text}</p>}
+                  {row.linkLabel && row.linkUrl && (
+                    row.linkUrl.startsWith('/') ? (
+                      <Link to={row.linkUrl} className="cmu-btn cmu-btn--outline-white">
+                        {row.linkLabel}
+                      </Link>
+                    ) : (
+                      <a
+                        href={row.linkUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="cmu-btn cmu-btn--outline-white"
+                      >
+                        {row.linkLabel}
+                      </a>
+                    )
+                  )}
+                </div>
+              </div>
+            )
+          )}
         </RevealSection>
       )}
 
