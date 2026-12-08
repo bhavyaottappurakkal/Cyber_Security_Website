@@ -3,7 +3,9 @@ import { useNavigate } from "react-router-dom";
 import { saveMediaFile, resolveMediaUrl, deleteMediaFile } from "../utils/mediaStore";
 import { getActivityLog, recordActivity, clearActivityLog } from "../utils/activityLog";
 import ProgramPageEditor from "../components/ProgramPageEditor";
+import HomePageEditor from "../components/HomePageEditor";
 import { DEFAULT_PROGRAM_PAGES, loadProgramPages } from "../data/programPagesData";
+import { DEFAULT_HOME_PAGE, normalizeHomePage } from "../data/homePageData";
 import { DEFAULT_CONTACT_CONTENT, normalizeContactContent } from "../data/contactData";
 import "./AdminDashboard.css";
 
@@ -113,6 +115,7 @@ const DEFAULT_DATA = {
     },
   },
   programPages: DEFAULT_PROGRAM_PAGES,
+  homePage: DEFAULT_HOME_PAGE,
   contactContent: DEFAULT_CONTACT_CONTENT,
 };
 
@@ -125,6 +128,7 @@ function loadSiteData() {
       ...DEFAULT_DATA,
       ...parsed,
       programPages: loadProgramPages(),
+      homePage: normalizeHomePage(parsed.homePage, parsed),
       contactContent: normalizeContactContent(parsed.contactContent),
       heroContent:
         parsed.heroContent?.title === "Research That Moves the World Forward"
@@ -738,6 +742,16 @@ export default function AdminDashboard() {
         </div>
 
         <div className="ia-topbar-right" ref={menuRef}>
+          <button
+            type="button"
+            className="ia-btn-secondary"
+            onClick={() => navigate("/")}
+            title="Go to Home Page"
+            style={{ padding: "6px 12px", fontSize: "0.82rem", fontWeight: 600 }}
+          >
+            ← View Home
+          </button>
+
           <span className="ia-role-pill">
             <Icon name="shield" />
             <span>Login as: {roleLabel}</span>
@@ -861,195 +875,44 @@ export default function AdminDashboard() {
           {activeSection === "home" && (
             <div className="ia-panel">
               <div className="ia-page-head">
-                <h1>Home</h1>
-                <p>Update the main hero slide headline, description, and CTA button</p>
+                <h1>Home Page</h1>
+                <p>Full admin access to edit, add, delete, swap, hide, and upload/change images across the Home page</p>
               </div>
 
-              <form
-                className="ia-form"
-                onSubmit={(e) => {
-                  e.preventDefault();
-                  persistData(data, "Home content saved");
-                }}
-              >
-                <label className="ia-field">
-                  <span>Hero Headline</span>
-                  <input
-                    type="text"
-                    value={data.heroContent.title}
-                    onChange={(e) =>
-                      setData({ ...data, heroContent: { ...data.heroContent, title: e.target.value } })
-                    }
-                  />
-                </label>
-
-                <label className="ia-field">
-                  <span>Hero Description</span>
-                  <textarea
-                    rows={3}
-                    value={data.heroContent.description}
-                    onChange={(e) =>
-                      setData({
-                        ...data,
-                        heroContent: { ...data.heroContent, description: e.target.value },
-                      })
-                    }
-                  />
-                </label>
-
-                <label className="ia-field">
-                  <span>Primary Button Text</span>
-                  <input
-                    type="text"
-                    value={data.heroContent.btn1}
-                    onChange={(e) =>
-                      setData({ ...data, heroContent: { ...data.heroContent, btn1: e.target.value } })
-                    }
-                  />
-                </label>
-
-                <button type="submit" className="ia-btn-primary">
-                  Save Home Changes
-                </button>
-              </form>
-
-              <div className="ia-cms-section" style={{ marginTop: "24px" }}>
-                <div className="ia-cms-section-head">
-                  <h3>Home Page Sections (Hide / Show / Edit / Add / Delete)</h3>
-                </div>
-
-                <div className="ia-list" style={{ marginBottom: "16px" }}>
-                  {[
-                    { key: "hero", label: "Hero Banner" },
-                    { key: "welcome", label: "Welcome & Introduction" },
-                    { key: "onlineMca", label: "Amrita Online MCA Spotlight" },
-                    { key: "academics", label: "Academics Overview Grid" },
-                    { key: "research", label: "Research Focus Areas" },
-                    { key: "inside", label: "Inside the Center (Partners, Placements, Publications)" },
-                  ].map((sec) => {
-                    const isHidden = data.homeSectionVisibility?.[sec.key] === false;
-                    return (
-                      <div key={sec.key} className="ia-list-row" style={{ justifyContent: "space-between", opacity: isHidden ? 0.6 : 1 }}>
-                        <span>
-                          <strong>{sec.label}</strong> {isHidden ? "(Hidden)" : ""}
-                        </span>
-                        <button
-                          type="button"
-                          className="ia-btn-secondary"
-                          onClick={() => {
-                            const updated = {
-                              ...data,
-                              homeSectionVisibility: {
-                                ...(data.homeSectionVisibility || {}),
-                                [sec.key]: isHidden,
-                              },
-                            };
-                            persistData(updated, `${sec.label} ${isHidden ? "shown" : "hidden"} on Home page`);
-                          }}
-                        >
-                          {isHidden ? "Show Section" : "Hide Section"}
-                        </button>
-                      </div>
-                    );
-                  })}
-                </div>
-
-                {/* Custom Home Sections */}
-                <div style={{ display: "flex", flexDirection: "column", gap: "12px", marginBottom: "14px" }}>
-                  {(data.homeCustomSections || []).map((sec, idx) => (
-                    <div
-                      key={sec.id}
-                      className="ia-cms-band"
-                      style={sec.hidden ? { opacity: 0.6, borderStyle: "dashed" } : undefined}
-                    >
-                      <div className="ia-cms-band-head">
-                        <input
-                          type="text"
-                          className="ia-cms-band-title-input"
-                          placeholder="Section Title"
-                          value={sec.title}
-                          onChange={(e) => {
-                            const next = [...(data.homeCustomSections || [])];
-                            next[idx] = { ...sec, title: e.target.value };
-                            setData({ ...data, homeCustomSections: next });
-                          }}
-                        />
-                        <div className="ia-cms-actions">
-                          <button
-                            type="button"
-                            className="ia-btn-secondary"
-                            onClick={() => {
-                              const next = [...(data.homeCustomSections || [])];
-                              next[idx] = { ...sec, hidden: !sec.hidden };
-                              setData({ ...data, homeCustomSections: next });
-                            }}
-                          >
-                            {sec.hidden ? "Show" : "Hide"}
-                          </button>
-                          <button
-                            type="button"
-                            className="ia-btn-danger"
-                            onClick={() => {
-                              const next = (data.homeCustomSections || []).filter((s) => s.id !== sec.id);
-                              persistData({ ...data, homeCustomSections: next }, "Home section deleted");
-                            }}
-                          >
-                            Delete
-                          </button>
-                        </div>
-                      </div>
-                      <textarea
-                        rows={2}
-                        className="ia-cms-textarea"
-                        placeholder="Section description..."
-                        value={sec.body || ""}
-                        onChange={(e) => {
-                          const next = [...(data.homeCustomSections || [])];
-                          next[idx] = { ...sec, body: e.target.value };
-                          setData({ ...data, homeCustomSections: next });
-                        }}
-                      />
-                    </div>
-                  ))}
-                </div>
-
-                <div style={{ display: "flex", gap: "10px", flexWrap: "wrap" }}>
-                  <button
-                    type="button"
-                    className="ia-btn-secondary"
-                    onClick={() => {
-                      const next = [
-                        ...(data.homeCustomSections || []),
-                        { id: `hsec-${Date.now()}`, title: "New Home Section", body: "Enter section content here.", hidden: false },
-                      ];
-                      setData({ ...data, homeCustomSections: next });
-                    }}
-                  >
-                    + Add Custom Home Section
-                  </button>
-                  <button
-                    type="button"
-                    className="ia-btn-primary"
-                    onClick={() => persistData(data, "Home sections saved!")}
-                  >
-                    Save Home Sections
-                  </button>
-                </div>
-              </div>
-
-              <div className="ia-list-card" style={{ marginTop: "20px", flexDirection: "row", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap" }}>
-                <div>
-                  <strong>Home — Academics Section &amp; Cards</strong>
-                  <div className="ia-muted">Edit the Home page Academics heading, subtitle, cards, and card images</div>
-                </div>
-                <button
-                  type="button"
-                  className="ia-btn-primary"
-                  onClick={() => setActiveSection("academics")}
-                >
-                  Edit Section &amp; Cards →
-                </button>
-              </div>
+              <HomePageEditor
+                homePage={data.homePage || DEFAULT_HOME_PAGE}
+                showToast={showToast}
+                onChangeHome={(updatedHome) =>
+                  setData({ ...data, homePage: updatedHome })
+                }
+                onSaveHome={(updatedHome, msg) =>
+                  persistData(
+                    {
+                      ...data,
+                      homePage: updatedHome,
+                      heroContent: {
+                        ...data.heroContent,
+                        eyebrow: updatedHome.hero?.eyebrow || "",
+                        title: updatedHome.hero?.title || "",
+                        description: updatedHome.hero?.description || "",
+                      },
+                    },
+                    msg,
+                    "Home Page"
+                  )
+                }
+                onResetHome={() =>
+                  persistData(
+                    {
+                      ...data,
+                      homePage: DEFAULT_HOME_PAGE,
+                      heroContent: DEFAULT_DATA.heroContent,
+                    },
+                    "Home page reset to default content!",
+                    "Home Page"
+                  )
+                }
+              />
             </div>
           )}
 

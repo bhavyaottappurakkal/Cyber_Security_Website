@@ -144,22 +144,34 @@ export default function Contact() {
               )}
             </div>
 
-            {/* Map Placeholder */}
+            {/* Interactive Google Map */}
             {(contact.mapTitle || contact.mapUrl) && (
-              <div className="map-placeholder">
-                <div className="map-content">
-                  <div className="map-pin">📍</div>
-                  <h4>{contact.mapTitle}</h4>
-                  <p>{contact.mapSubtitle}</p>
+              <div className="map-placeholder" style={{ padding: 0, overflow: 'hidden', display: 'flex', flexDirection: 'column' }}>
+                {contact.mapEmbedUrl && (
+                  <iframe
+                    title={contact.mapTitle || 'Amrita Center for Cyber Security Systems and Networks Location'}
+                    src={contact.mapEmbedUrl}
+                    width="100%"
+                    height="260"
+                    style={{ border: 0, display: 'block' }}
+                    loading="lazy"
+                    referrerPolicy="no-referrer-when-downgrade"
+                    allowFullScreen
+                  />
+                )}
+                <div className="map-content" style={{ padding: '18px 20px', textAlign: 'left', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '12px', flexWrap: 'wrap' }}>
+                  <div>
+                    <h4 style={{ margin: '0 0 4px' }}>📍 {contact.mapTitle}</h4>
+                    <p style={{ margin: 0 }}>{contact.mapSubtitle}</p>
+                  </div>
                   {contact.mapUrl && (
                     <a
                       href={contact.mapUrl}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="btn btn-primary btn-sm"
-                      style={{ marginTop: '12px' }}
                     >
-                      Open in Google Maps
+                      Open in Google Maps ↗
                     </a>
                   )}
                 </div>
