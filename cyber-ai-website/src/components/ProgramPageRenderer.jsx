@@ -186,7 +186,7 @@ export default function ProgramPageRenderer({ programKey }) {
               <span>Who We Are</span>
               <span className="cmu-crumb-sep">/</span>
             </>
-          ) : programKey !== "internships" ? (
+          ) : programKey !== "internships" && programKey !== "placements" ? (
             <>
               <span>Academics</span>
               <span className="cmu-crumb-sep">/</span>

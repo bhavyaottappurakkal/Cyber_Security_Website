@@ -27,24 +27,45 @@ export const DEFAULT_HOME_PAGE = {
       linkUrl: "",
       hidden: false,
     },
-    {
-      id: "hf-2",
-      eyebrow: "Amrita Online",
-      title: "Online MCA Cybersecurity",
-      text: "The Center also offers the globally recognized Online MCA Cybersecurity program through Amrita Online, attracting students and working professionals from around the world.",
-      image: "/campus-life.jpg",
-      reverse: true,
-      linkLabel: "Explore Online MCA →",
-      linkUrl: "/academics/online-mca",
-      hidden: false,
-    },
   ],
   academicsHeading: "Academics",
   academicsOverview: [
-    { id: "ha-1", label: "B.Tech. in CSE (Cyber Security)", path: "/academics", hidden: false },
-    { id: "ha-2", label: "M.Tech. in Cybersecurity", path: "/academics/postgraduate", hidden: false },
-    { id: "ha-3", label: "Ph.D. in Cybersecurity", path: "/academics/phd", hidden: false },
-    { id: "ha-4", label: "Online MCA in Cybersecurity", path: "/academics/online-mca", hidden: false },
+    {
+      id: "ha-1",
+      label: "Undergraduate Programme",
+      desc: "A four-year B.Tech. in Computer Science and Engineering (Cyber Security) blending strong computing fundamentals with 24/7 hands-on security labs, team bi0s, amFOSS, and global dual-degree pathways.",
+      image: "/ug-program.jpg",
+      linkLabel: "Explore Undergraduate →",
+      path: "/academics",
+      hidden: false,
+    },
+    {
+      id: "ha-2",
+      label: "Post Graduate Programme",
+      desc: "A two-year M.Tech. in Cyber Security Systems & Networks and M.C.A. in Cyber Security focused on systems security, cloud defense, cryptography, sponsored R&D labs, and international dual degrees.",
+      image: "/cybersecurity-lab.jpg",
+      linkLabel: "Explore Postgraduate →",
+      path: "/academics/postgraduate",
+      hidden: false,
+    },
+    {
+      id: "ha-3",
+      label: "Online MCA Cybersecurity",
+      desc: "The Center offers the globally recognized, UGC-entitled Online MCA Cybersecurity program through Amrita Online, attracting students and working professionals from around the world.",
+      image: "/campus-life.jpg",
+      linkLabel: "Explore Online MCA →",
+      path: "/academics/online-mca",
+      hidden: false,
+    },
+    {
+      id: "ha-4",
+      label: "Doctoral Programme (Ph.D.)",
+      desc: "A research-intensive Ph.D. advancing Agentic AI Systems, Sovereign AI Infrastructure, Cloud Trust Modeling, Cryptography, and Critical Infrastructure Protection with global co-advising.",
+      image: "/sample_top.jpg",
+      linkLabel: "Explore Ph.D. →",
+      path: "/academics/phd",
+      hidden: false,
+    },
   ],
   researchHeading: "Research Focus",
   researchAreas: [
@@ -118,14 +139,27 @@ export function normalizeHomePage(raw, legacySaved = null) {
     visibility: { ...base.visibility, ...(raw.visibility || {}) },
     hero: isOldTemplate ? base.hero : { ...base.hero, ...(raw.hero || {}) },
     featureRows: Array.isArray(raw.featureRows)
-      ? raw.featureRows.map((row) =>
-          row.id === "hf-1" && row.image === "/cybersecurity-lab.jpg"
-            ? { ...row, image: "/hero-students.jpg" }
-            : row
-        )
+      ? raw.featureRows
+          .filter((row) => row.id !== "hf-2")
+          .map((row) =>
+            row.id === "hf-1" && row.image === "/cybersecurity-lab.jpg"
+              ? { ...row, image: "/hero-students.jpg" }
+              : row
+          )
       : base.featureRows,
     academicsOverview: Array.isArray(raw.academicsOverview)
-      ? raw.academicsOverview
+      ? raw.academicsOverview.map((item, idx) => {
+          const fallback =
+            base.academicsOverview.find((b) => b.path === item.path) ||
+            base.academicsOverview[idx % base.academicsOverview.length];
+          return {
+            ...fallback,
+            ...item,
+            desc: item.desc || fallback?.desc || "",
+            image: item.image || fallback?.image || "/campus-life.jpg",
+            linkLabel: item.linkLabel || fallback?.linkLabel || "Explore Programme →",
+          };
+        })
       : base.academicsOverview,
     researchAreas: Array.isArray(raw.researchAreas)
       ? raw.researchAreas

@@ -83,6 +83,7 @@ const NAV_ITEMS = [
   { key: 'about', label: 'Who We Are', targetId: 'feature', hasMega: true },
   { key: 'academics', label: 'Academics', targetId: 'academics', hasMega: true },
   { key: 'internships', label: 'Internships', targetId: 'internships', path: '/internships' },
+  { key: 'placements', label: 'Placements', targetId: 'placements', path: '/placements' },
   { key: 'faculty', label: 'Our Team', targetId: 'faculty', hasMega: true },
   { key: 'news-events', label: 'News & Events', targetId: 'news', hasMega: true },
   { key: 'contact', label: 'Contact Us', targetId: 'contact', path: '/contact' },
@@ -176,6 +177,8 @@ export default function Navbar() {
         setActiveSection('news')
       } else if (location.pathname === '/internships') {
         setActiveSection('internships')
+      } else if (location.pathname === '/placements') {
+        setActiveSection('placements')
       } else if (location.pathname === '/contact') {
         setActiveSection('contact')
       } else {

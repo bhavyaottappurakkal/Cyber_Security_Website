@@ -476,7 +476,7 @@ export default function HomePageEditor({
           />
         </label>
 
-        <div className="ia-list" style={{ marginBottom: "10px" }}>
+        <div style={{ display: "flex", flexDirection: "column", gap: "14px", marginBottom: "12px" }}>
           {(homePage.academicsOverview || []).map((card, idx) => {
             const list = homePage.academicsOverview;
             const updateCard = (patch) => {
@@ -485,51 +485,116 @@ export default function HomePageEditor({
               onChangeHome({ ...homePage, academicsOverview: next });
             };
             return (
-              <div key={card.id || idx} className="ia-list-row" style={{ flexWrap: "wrap", opacity: card.hidden ? 0.55 : 1 }}>
-                <input
-                  type="text"
-                  className="ia-cms-input"
-                  style={{ flex: 1, minWidth: "180px" }}
-                  placeholder="Programme Title"
-                  value={card.label || ""}
-                  onChange={(e) => updateCard({ label: e.target.value })}
-                />
-                <input
-                  type="text"
-                  className="ia-cms-input"
-                  style={{ flex: 0.8, minWidth: "150px" }}
-                  placeholder="Route (e.g. /academics)"
-                  value={card.path || ""}
-                  onChange={(e) => updateCard({ path: e.target.value })}
-                />
-                <button type="button" className="ia-btn-secondary" onClick={() => updateCard({ hidden: !card.hidden })}>
-                  {card.hidden ? "Show" : "Hide"}
-                </button>
-                <button
-                  type="button"
-                  className="ia-btn-swap"
-                  disabled={idx === 0}
-                  onClick={() => onChangeHome({ ...homePage, academicsOverview: swapItems(list, idx, idx - 1) })}
-                >
-                  ↑
-                </button>
-                <button
-                  type="button"
-                  className="ia-btn-swap"
-                  disabled={idx === list.length - 1}
-                  onClick={() => onChangeHome({ ...homePage, academicsOverview: swapItems(list, idx, idx + 1) })}
-                >
-                  ↓
-                </button>
-                <button
-                  type="button"
-                  className="ia-btn-danger"
-                  onClick={() =>
-                    onChangeHome({ ...homePage, academicsOverview: list.filter((_, i) => i !== idx) })
+              <div
+                key={card.id || idx}
+                className="ia-cms-band"
+                style={card.hidden ? { opacity: 0.58, borderStyle: "dashed" } : undefined}
+              >
+                <div className="ia-cms-band-head">
+                  <strong>
+                    Slide #{idx + 1}: {card.label || "Untitled"} {card.hidden ? "(Hidden)" : ""}
+                  </strong>
+                  <div className="ia-cms-actions">
+                    <button type="button" className="ia-btn-secondary" onClick={() => updateCard({ hidden: !card.hidden })}>
+                      {card.hidden ? "Show" : "Hide"}
+                    </button>
+                    <button
+                      type="button"
+                      className="ia-btn-swap"
+                      disabled={idx === 0}
+                      onClick={() => onChangeHome({ ...homePage, academicsOverview: swapItems(list, idx, idx - 1) })}
+                    >
+                      ↑
+                    </button>
+                    <button
+                      type="button"
+                      className="ia-btn-swap"
+                      disabled={idx === list.length - 1}
+                      onClick={() => onChangeHome({ ...homePage, academicsOverview: swapItems(list, idx, idx + 1) })}
+                    >
+                      ↓
+                    </button>
+                    <button
+                      type="button"
+                      className="ia-btn-danger"
+                      onClick={() => {
+                        if (card.image?.startsWith("idb://")) deleteMediaFile(card.image);
+                        onChangeHome({ ...homePage, academicsOverview: list.filter((_, i) => i !== idx) });
+                      }}
+                    >
+                      Delete
+                    </button>
+                  </div>
+                </div>
+
+                <ImageControl
+                  label="Slide Photo (Upload / Change / URL / Remove)"
+                  src={card.image || ""}
+                  onChangeUrl={(val) => updateCard({ image: val })}
+                  onUpload={(file) =>
+                    uploadAndPatch(
+                      file,
+                      card.image,
+                      (idbKey) => {
+                        const next = [...list];
+                        next[idx] = { ...card, image: idbKey };
+                        return { ...homePage, academicsOverview: next };
+                      },
+                      `Academics slide #${idx + 1} image "${file.name}" uploaded!`
+                    )
                   }
-                >
-                  Delete
-                </button>
+                  onRemove={() => {
+                    if (card.image?.startsWith("idb://")) deleteMediaFile(card.image);
+                    const next = [...list];
+                    next[idx] = { ...card, image: "" };
+                    onSaveHome({ ...homePage, academicsOverview: next }, "Academics slide image removed");
+                  }}
+                />
+
+                <div className="ia-cms-row-2">
+                  <label className="ia-cms-mini-label">
+                    <span>Programme Title</span>
+                    <input
+                      type="text"
+                      className="ia-cms-input"
+                      placeholder="Programme Title"
+                      value={card.label || ""}
+                      onChange={(e) => updateCard({ label: e.target.value })}
+                    />
+                  </label>
+                  <label className="ia-cms-mini-label">
+                    <span>Route / URL</span>
+                    <input
+                      type="text"
+                      className="ia-cms-input"
+                      placeholder="e.g. /academics"
+                      value={card.path || ""}
+                      onChange={(e) => updateCard({ path: e.target.value })}
+                    />
+                  </label>
+                </div>
+
+                <label className="ia-cms-mini-label">
+                  <span>Slide Description</span>
+                  <textarea
+                    rows={2}
+                    className="ia-cms-textarea"
+                    placeholder="Programme description..."
+                    value={card.desc || ""}
+                    onChange={(e) => updateCard({ desc: e.target.value })}
+                  />
+                </label>
+
+                <label className="ia-cms-mini-label">
+                  <span>Button Label</span>
+                  <input
+                    type="text"
+                    className="ia-cms-input"
+                    placeholder="e.g. Explore Undergraduate →"
+                    value={card.linkLabel || ""}
+                    onChange={(e) => updateCard({ linkLabel: e.target.value })}
+                  />
+                </label>
               </div>
             );
           })}
@@ -542,12 +607,20 @@ export default function HomePageEditor({
               ...homePage,
               academicsOverview: [
                 ...(homePage.academicsOverview || []),
-                { id: `ha-${Date.now()}`, label: "New Programme", path: "/academics", hidden: false },
+                {
+                  id: `ha-${Date.now()}`,
+                  label: "New Programme",
+                  desc: "Enter programme overview here.",
+                  image: "/campus-life.jpg",
+                  linkLabel: "Explore Programme →",
+                  path: "/academics",
+                  hidden: false,
+                },
               ],
             })
           }
         >
-          + Add Academics Card
+          + Add Academics Slide
         </button>
       </div>
       )}
@@ -730,14 +803,38 @@ export default function HomePageEditor({
                     <button
                       type="button"
                       className="ia-btn-danger"
-                      onClick={() =>
-                        onChangeHome({ ...homePage, insideCards: list.filter((_, i) => i !== idx) })
-                      }
+                      onClick={() => {
+                        if (card.image?.startsWith("idb://")) deleteMediaFile(card.image);
+                        onChangeHome({ ...homePage, insideCards: list.filter((_, i) => i !== idx) });
+                      }}
                     >
                       Delete
                     </button>
                   </div>
                 </div>
+                <ImageControl
+                  label="Card Image (optional — Upload / Change / Remove)"
+                  src={card.image || ""}
+                  onChangeUrl={(val) => updateCard({ image: val })}
+                  onUpload={(file) =>
+                    uploadAndPatch(
+                      file,
+                      card.image,
+                      (idbKey) => {
+                        const next = [...list];
+                        next[idx] = { ...card, image: idbKey };
+                        return { ...homePage, insideCards: next };
+                      },
+                      `Inside-the-Center card #${idx + 1} image "${file.name}" uploaded!`
+                    )
+                  }
+                  onRemove={() => {
+                    if (card.image?.startsWith("idb://")) deleteMediaFile(card.image);
+                    const next = [...list];
+                    next[idx] = { ...card, image: "" };
+                    onSaveHome({ ...homePage, insideCards: next }, "Card image removed");
+                  }}
+                />
                 <label className="ia-cms-mini-label">
                   <span>Title</span>
                   <input

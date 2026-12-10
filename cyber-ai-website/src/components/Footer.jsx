@@ -56,6 +56,7 @@ export default function Footer() {
               <li><Link to="/academics/online-mca">Online MCA</Link></li>
               <li><Link to="/academics/phd">Doctoral</Link></li>
               <li><Link to="/internships">Internships</Link></li>
+              <li><Link to="/placements">Placements</Link></li>
             </ul>
           </div>
         </div>

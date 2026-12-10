@@ -644,6 +644,100 @@
   display: block;
 }
 
+/* Moving Academics Slideshow Controls & Transitions */
+@keyframes cmuOverlapSlideIn {
+  from {
+    opacity: 0;
+    transform: translateX(-18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes cmuOverlapMediaFade {
+  from {
+    opacity: 0.45;
+    transform: scale(1.04);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.cmu-overlap-slide-anim {
+  animation: cmuOverlapSlideIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.cmu-overlap-media-anim img {
+  animation: cmuOverlapMediaFade 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.cmu-overlap-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 18px;
+}
+
+.cmu-overlap-counter {
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: rgba(255, 255, 255, 0.75);
+}
+
+.cmu-overlap-arrows {
+  display: flex;
+  gap: 8px;
+}
+
+.cmu-overlap-arrow {
+  width: 32px;
+  height: 32px;
+  border-radius: 3px;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  background: transparent;
+  color: #ffffff;
+  font-size: 1.15rem;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.cmu-overlap-arrow:hover {
+  background: #ffffff;
+  color: #205479;
+  border-color: #ffffff;
+}
+
+.cmu-overlap-dots {
+  display: flex;
+  gap: 8px;
+  margin-top: 24px;
+}
+
+.cmu-overlap-dot {
+  width: 24px;
+  height: 4px;
+  border: none;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.35);
+  cursor: pointer;
+  padding: 0;
+  transition: background 0.2s ease, width 0.2s ease;
+}
+
+.cmu-overlap-dot.is-active {
+  width: 40px;
+  background: #ffffff;
+}
+
 @media (max-width: 900px) {
   .cmu-overlap-band {
     padding: 40px 20px;

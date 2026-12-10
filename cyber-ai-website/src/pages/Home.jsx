@@ -29,6 +29,113 @@ function ResolvedHomeImg({ src, alt, className, style }) {
   return <img src={url} alt={alt || ''} className={className} style={style} />
 }
 
+function AcademicsOverlapSlider({ heading, items }) {
+  const [active, setActive] = useState(0)
+  const [paused, setPaused] = useState(false)
+
+  const count = items?.length || 0
+  const safeIdx = count > 0 ? active % count : 0
+  const current = items?.[safeIdx]
+
+  useEffect(() => {
+    if (count <= 1 || paused) return
+    const timer = setInterval(() => {
+      setActive((prev) => (prev + 1) % count)
+    }, 5000)
+    return () => clearInterval(timer)
+  }, [count, paused])
+
+  if (!current) return null
+
+  const goPrev = () => setActive((prev) => (prev - 1 + count) % count)
+  const goNext = () => setActive((prev) => (prev + 1) % count)
+
+  return (
+    <div
+      id="academics"
+      className="cmu-overlap-band cmu-acad-slider-band"
+      onMouseEnter={() => setPaused(true)}
+      onMouseLeave={() => setPaused(false)}
+    >
+      <div className="cmu-wrap" style={{ marginBottom: '28px' }}>
+        <div className="cmu-section-hd" style={{ marginBottom: 0 }}>
+          <h2 className="cmu-h2">{heading || 'Academics'}</h2>
+        </div>
+      </div>
+
+      <div className="cmu-overlap-inner">
+        <div key={`card-${current.id || safeIdx}`} className="cmu-overlap-card cmu-overlap-slide-anim">
+          <div className="cmu-overlap-meta">
+            <span className="cmu-overlap-counter">
+              {String(safeIdx + 1).padStart(2, '0')} / {String(count).padStart(2, '0')}
+            </span>
+            {count > 1 && (
+              <div className="cmu-overlap-arrows">
+                <button
+                  type="button"
+                  className="cmu-overlap-arrow"
+                  onClick={goPrev}
+                  aria-label="Previous academic programme"
+                >
+                  ‹
+                </button>
+                <button
+                  type="button"
+                  className="cmu-overlap-arrow"
+                  onClick={goNext}
+                  aria-label="Next academic programme"
+                >
+                  ›
+                </button>
+              </div>
+            )}
+          </div>
+
+          <h3 className="cmu-overlap-title">{current.label}</h3>
+          {current.desc && <p className="cmu-overlap-text">{current.desc}</p>}
+
+          {current.path && (
+            current.path.startsWith('/') ? (
+              <Link to={current.path} className="cmu-overlap-btn">
+                {current.linkLabel || 'Explore Programme →'}
+              </Link>
+            ) : (
+              <a
+                href={current.path}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="cmu-overlap-btn"
+              >
+                {current.linkLabel || 'Explore Programme →'}
+              </a>
+            )
+          )}
+
+          {count > 1 && (
+            <div className="cmu-overlap-dots" role="tablist" aria-label="Academic programmes">
+              {items.map((item, idx) => (
+                <button
+                  key={item.id || idx}
+                  type="button"
+                  role="tab"
+                  aria-selected={idx === safeIdx}
+                  aria-label={item.label}
+                  className={`cmu-overlap-dot ${idx === safeIdx ? 'is-active' : ''}`}
+                  onClick={() => setActive(idx)}
+                />
+              ))}
+            </div>
+          )}
+        </div>
+
+        <div key={`media-${current.id || safeIdx}`} className="cmu-overlap-media cmu-overlap-media-anim">
+          <ResolvedHomeImg src={current.image || '/campus-life.jpg'} alt={current.label} />
+        </div>
+      </div>
+    </div>
+  )
+}
+
 function RevealSection({ id, className, children }) {
   const ref = useRef(null)
   const [visible, setVisible] = useState(id === 'home')
@@ -191,33 +298,19 @@ export default function Home() {
         </RevealSection>
       )}
 
-      {/* 3. QUICK OVERVIEW OF CORE SECTIONS */}
-      {showCoreSection && (
+      {/* 3. ACADEMICS MOVING OVERLAP SLIDESHOW */}
+      {isVisible('academics') && visibleAcademics.length > 0 && (
+        <AcademicsOverlapSlider
+          heading={home.academicsHeading}
+          items={visibleAcademics}
+        />
+      )}
+
+      {/* 4. QUICK OVERVIEW OF CORE SECTIONS */}
+      {(isVisible('research') && visibleResearch.length > 0) ||
+      (isVisible('inside') && visibleInside.length > 0) ? (
         <RevealSection id="faculty" className="Section Section--white">
           <div className="cmu-wrap">
-            {isVisible('academics') && visibleAcademics.length > 0 && (
-              <div id="academics">
-                <div className="cmu-section-hd">
-                  <h2 className="cmu-h2">{home.academicsHeading || 'Academics'}</h2>
-                </div>
-
-                <div
-                  className="cmu-academics-grid cmu-academics-grid--4"
-                  style={{ marginBottom: '64px' }}
-                >
-                  {visibleAcademics.map((prog, idx) => (
-                    <Link key={prog.id || idx} to={prog.path || '/academics'} className="cmu-overview-prog-card">
-                      <span className="cmu-research-num">
-                        {idx < 9 ? `0${idx + 1}` : idx + 1}
-                      </span>
-                      <h3 className="cmu-h5">{prog.label}</h3>
-                      <span className="cmu-link">Learn More →</span>
-                    </Link>
-                  ))}
-                </div>
-              </div>
-            )}
-
             {isVisible('research') && visibleResearch.length > 0 && (
               <>
                 <div className="cmu-section-hd">
@@ -246,6 +339,20 @@ export default function Home() {
                 <div id="events" className="cmu-inside-grid">
                   {visibleInside.map((item, idx) => (
                     <div key={item.id || idx} className="cmu-inside-card">
+                      {item.image && (
+                        <ResolvedHomeImg
+                          src={item.image}
+                          alt={item.title}
+                          style={{
+                            width: '100%',
+                            height: '180px',
+                            objectFit: 'cover',
+                            borderRadius: '4px',
+                            marginBottom: '16px',
+                            display: 'block',
+                          }}
+                        />
+                      )}
                       <h3 className="cmu-h4">{item.title}</h3>
                       <p>{item.desc}</p>
                       {item.link && (
@@ -271,9 +378,9 @@ export default function Home() {
             )}
           </div>
         </RevealSection>
-      )}
+      ) : null}
 
-      {/* 4. CUSTOM ADMIN-ADDED HOME SECTIONS */}
+      {/* 5. CUSTOM ADMIN-ADDED HOME SECTIONS */}
       {visibleCustom.map((sec) => (
         <section
           key={sec.id}

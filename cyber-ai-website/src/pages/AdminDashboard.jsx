@@ -7,6 +7,7 @@ import HomePageEditor from "../components/HomePageEditor";
 import { DEFAULT_PROGRAM_PAGES, loadProgramPages } from "../data/programPagesData";
 import { DEFAULT_HOME_PAGE, normalizeHomePage } from "../data/homePageData";
 import { DEFAULT_CONTACT_CONTENT, normalizeContactContent } from "../data/contactData";
+import { DEFAULT_NEWS_ITEMS, DEFAULT_EVENT_ITEMS } from "./NewsEvents";
 import "./AdminDashboard.css";
 
 const DEFAULT_DATA = {
@@ -116,6 +117,13 @@ const DEFAULT_DATA = {
   },
   programPages: DEFAULT_PROGRAM_PAGES,
   homePage: DEFAULT_HOME_PAGE,
+  newsEventsPage: {
+    heroHidden: false,
+    newsHidden: false,
+    eventsHidden: false,
+    newsItems: DEFAULT_NEWS_ITEMS,
+    eventItems: DEFAULT_EVENT_ITEMS,
+  },
   contactContent: DEFAULT_CONTACT_CONTENT,
 };
 
@@ -129,6 +137,16 @@ function loadSiteData() {
       ...parsed,
       programPages: loadProgramPages(),
       homePage: normalizeHomePage(parsed.homePage, parsed),
+      newsEventsPage: {
+        ...DEFAULT_DATA.newsEventsPage,
+        ...(parsed.newsEventsPage || {}),
+        newsItems: Array.isArray(parsed.newsEventsPage?.newsItems)
+          ? parsed.newsEventsPage.newsItems
+          : DEFAULT_NEWS_ITEMS,
+        eventItems: Array.isArray(parsed.newsEventsPage?.eventItems)
+          ? parsed.newsEventsPage.eventItems
+          : DEFAULT_EVENT_ITEMS,
+      },
       contactContent: normalizeContactContent(parsed.contactContent),
       heroContent:
         parsed.heroContent?.title === "Research That Moves the World Forward"
@@ -262,6 +280,13 @@ function Icon({ name }) {
           <path d="M2 12h20" />
         </svg>
       );
+    case "placements":
+      return (
+        <svg {...props}>
+          <circle cx="12" cy="8" r="5" />
+          <path d="M8.21 13.89L7 23l5-3 5 3-1.21-9.12" />
+        </svg>
+      );
     case "faculty":
       return (
         <svg {...props}>
@@ -324,6 +349,7 @@ const SIDEBAR_ITEMS = [
   { key: "about", label: "Who We Are", icon: "about" },
   { key: "academics", label: "Academics", icon: "academics" },
   { key: "internships", label: "Internships", icon: "internships" },
+  { key: "placements", label: "Placements", icon: "placements" },
   { key: "faculty", label: "Our Team", icon: "faculty" },
   { key: "newsEvents", label: "News & Events", icon: "newsEvents" },
   { key: "contact", label: "Contact Us", icon: "contact" },
@@ -336,6 +362,7 @@ const QUICK_CARDS = [
   { key: "about", label: "Who We Are", icon: "about" },
   { key: "academics", label: "Academics", icon: "academics" },
   { key: "internships", label: "Internships", icon: "internships" },
+  { key: "placements", label: "Placements", icon: "placements" },
   { key: "faculty", label: "Our Team", icon: "faculty" },
   { key: "newsEvents", label: "News & Events", icon: "newsEvents" },
   { key: "contact", label: "Contact Us", icon: "contact" },
@@ -1679,6 +1706,55 @@ export default function AdminDashboard() {
             </div>
           )}
 
+          {activeSection === "placements" && (
+            <div className="ia-panel">
+              <div className="ia-page-head">
+                <h1>Placements Page</h1>
+                <p>Full admin access to edit, add, delete, swap, hide, and upload/change images across the Placements page</p>
+              </div>
+              <ProgramPageEditor
+                programKey="placements"
+                page={data.programPages?.placements || DEFAULT_PROGRAM_PAGES.placements}
+                showToast={showToast}
+                onChangePage={(updatedPage) =>
+                  setData({
+                    ...data,
+                    programPages: {
+                      ...data.programPages,
+                      placements: updatedPage,
+                    },
+                  })
+                }
+                onSavePage={(updatedPage, msg) =>
+                  persistData(
+                    {
+                      ...data,
+                      programPages: {
+                        ...data.programPages,
+                        placements: updatedPage,
+                      },
+                    },
+                    msg,
+                    "Placements Page"
+                  )
+                }
+                onResetPage={() =>
+                  persistData(
+                    {
+                      ...data,
+                      programPages: {
+                        ...data.programPages,
+                        placements: DEFAULT_PROGRAM_PAGES.placements,
+                      },
+                    },
+                    "Placements page reset to default content!",
+                    "Placements Page"
+                  )
+                }
+              />
+            </div>
+          )}
+
           {activeSection === "faculty" && (
             <div className="ia-panel">
               <div className="ia-page-head">
@@ -2532,104 +2608,512 @@ export default function AdminDashboard() {
                   </button>
                 </div>
               ) : newsTab === "news" ? (
-                <>
-                  <form className="ia-inline-form" onSubmit={handleAddNews}>
-                    <input
-                      type="text"
-                      placeholder="Category (e.g. Campus)"
-                      value={newNews.category}
-                      onChange={(e) => setNewNews({ ...newNews, category: e.target.value })}
-                    />
-                    <input
-                      type="text"
-                      placeholder="News Headline"
-                      value={newNews.title}
-                      onChange={(e) => setNewNews({ ...newNews, title: e.target.value })}
-                    />
-                    <button type="submit" className="ia-btn-primary">
-                      + Add News
-                    </button>
-                  </form>
-                  <div className="ia-list">
-                    {data.news.map((n) => (
-                      <div key={n.id} className="ia-list-row">
-                        <div>
-                          <span className="ia-tag">{n.category}</span>
-                          <strong>{n.title}</strong>
-                        </div>
+                <div className="ia-form">
+                  <div className="ia-cms-section">
+                    <div className="ia-cms-section-head">
+                      <h3>Latest News (Add / Edit / Delete / Swap / Hide / Image)</h3>
+                      <div className="ia-cms-actions">
                         <button
                           type="button"
-                          className="ia-btn-danger"
+                          className="ia-btn-secondary"
                           onClick={() =>
                             persistData(
-                              { ...data, news: data.news.filter((item) => item.id !== n.id) },
-                              "News removed"
+                              {
+                                ...data,
+                                newsEventsPage: {
+                                  ...data.newsEventsPage,
+                                  newsHidden: !data.newsEventsPage?.newsHidden,
+                                },
+                              },
+                              `Latest News section ${data.newsEventsPage?.newsHidden ? "shown" : "hidden"}`
                             )
                           }
                         >
-                          Delete
+                          {data.newsEventsPage?.newsHidden ? "Show Section" : "Hide Section"}
+                        </button>
+                        <button
+                          type="button"
+                          className="ia-btn-primary"
+                          onClick={() => persistData(data, "News items saved!")}
+                        >
+                          Save All News
                         </button>
                       </div>
-                    ))}
+                    </div>
+
+                    {(data.newsEventsPage?.newsItems || []).map((n, idx) => {
+                      const items = data.newsEventsPage.newsItems || [];
+                      const updateItem = (patch) => {
+                        const next = [...items];
+                        next[idx] = { ...n, ...patch };
+                        setData({
+                          ...data,
+                          newsEventsPage: { ...data.newsEventsPage, newsItems: next },
+                        });
+                      };
+                      const swapNews = (a, b) => {
+                        if (b < 0 || b >= items.length) return;
+                        const next = [...items];
+                        [next[a], next[b]] = [next[b], next[a]];
+                        setData({
+                          ...data,
+                          newsEventsPage: { ...data.newsEventsPage, newsItems: next },
+                        });
+                      };
+                      return (
+                        <div
+                          key={n.id || idx}
+                          className="ia-cms-band"
+                          style={n.hidden ? { opacity: 0.58, borderStyle: "dashed" } : undefined}
+                        >
+                          <div className="ia-cms-band-head">
+                            <strong>
+                              News #{idx + 1} {n.hidden ? "(Hidden)" : ""}
+                            </strong>
+                            <div className="ia-cms-actions">
+                              <button
+                                type="button"
+                                className="ia-btn-secondary"
+                                onClick={() => updateItem({ hidden: !n.hidden })}
+                              >
+                                {n.hidden ? "Show" : "Hide"}
+                              </button>
+                              <button
+                                type="button"
+                                className="ia-btn-swap"
+                                disabled={idx === 0}
+                                onClick={() => swapNews(idx, idx - 1)}
+                              >
+                                ↑
+                              </button>
+                              <button
+                                type="button"
+                                className="ia-btn-swap"
+                                disabled={idx === items.length - 1}
+                                onClick={() => swapNews(idx, idx + 1)}
+                              >
+                                ↓
+                              </button>
+                              <button
+                                type="button"
+                                className="ia-btn-danger"
+                                onClick={() => {
+                                  if (n.image?.startsWith("idb://")) deleteMediaFile(n.image);
+                                  persistData(
+                                    {
+                                      ...data,
+                                      newsEventsPage: {
+                                        ...data.newsEventsPage,
+                                        newsItems: items.filter((_, i) => i !== idx),
+                                      },
+                                    },
+                                    "News item deleted"
+                                  );
+                                }}
+                              >
+                                Delete
+                              </button>
+                            </div>
+                          </div>
+
+                          <div className="ia-field">
+                            <span>News Image (Upload / Change / URL / Remove)</span>
+                            <div style={{ display: "flex", alignItems: "center", gap: "10px", flexWrap: "wrap" }}>
+                              {n.image && <MediaThumb type="image" src={n.image} alt={n.title} />}
+                              <div style={{ flex: 1, minWidth: "180px", display: "flex", flexDirection: "column", gap: "6px" }}>
+                                <input
+                                  type="text"
+                                  className="ia-cms-input"
+                                  placeholder="Optional image URL"
+                                  value={n.image?.startsWith("idb://") ? "Uploaded custom image" : n.image || ""}
+                                  readOnly={n.image?.startsWith("idb://")}
+                                  onChange={(e) => updateItem({ image: e.target.value })}
+                                />
+                                <div className="ia-cms-actions">
+                                  <label className="ia-upload-btn" style={{ margin: 0 }}>
+                                    {n.image ? "Change Image" : "Upload Image"}
+                                    <input
+                                      type="file"
+                                      accept="image/*"
+                                      hidden
+                                      onChange={async (e) => {
+                                        const file = e.target.files?.[0];
+                                        if (!file) return;
+                                        try {
+                                          const idbKey = await saveMediaFile(file);
+                                          if (n.image?.startsWith("idb://")) deleteMediaFile(n.image);
+                                          const next = [...items];
+                                          next[idx] = { ...n, image: idbKey };
+                                          persistData(
+                                            {
+                                              ...data,
+                                              newsEventsPage: { ...data.newsEventsPage, newsItems: next },
+                                            },
+                                            `News image "${file.name}" uploaded!`
+                                          );
+                                        } catch {
+                                          showToast("Could not store image.", "error");
+                                        }
+                                        e.target.value = "";
+                                      }}
+                                    />
+                                  </label>
+                                  {n.image && (
+                                    <button
+                                      type="button"
+                                      className="ia-btn-danger"
+                                      onClick={() => {
+                                        if (n.image?.startsWith("idb://")) deleteMediaFile(n.image);
+                                        const next = [...items];
+                                        next[idx] = { ...n, image: "" };
+                                        persistData(
+                                          {
+                                            ...data,
+                                            newsEventsPage: { ...data.newsEventsPage, newsItems: next },
+                                          },
+                                          "News image removed"
+                                        );
+                                      }}
+                                    >
+                                      Remove Image
+                                    </button>
+                                  )}
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+
+                          <div className="ia-cms-row-2">
+                            <label className="ia-cms-mini-label">
+                              <span>Date</span>
+                              <input
+                                type="text"
+                                className="ia-cms-input"
+                                placeholder="e.g. 30 Jul 2026"
+                                value={n.date || ""}
+                                onChange={(e) => updateItem({ date: e.target.value })}
+                              />
+                            </label>
+                            <label className="ia-cms-mini-label">
+                              <span>Category Tag</span>
+                              <input
+                                type="text"
+                                className="ia-cms-input"
+                                placeholder="Research / Achievement / Students / Events"
+                                value={n.tag || ""}
+                                onChange={(e) => updateItem({ tag: e.target.value })}
+                              />
+                            </label>
+                          </div>
+
+                          <label className="ia-cms-mini-label">
+                            <span>Headline</span>
+                            <input
+                              type="text"
+                              className="ia-cms-input"
+                              value={n.title || ""}
+                              onChange={(e) => updateItem({ title: e.target.value })}
+                            />
+                          </label>
+
+                          <label className="ia-cms-mini-label">
+                            <span>Excerpt / Summary</span>
+                            <textarea
+                              rows={2}
+                              className="ia-cms-textarea"
+                              value={n.excerpt || ""}
+                              onChange={(e) => updateItem({ excerpt: e.target.value })}
+                            />
+                          </label>
+                        </div>
+                      );
+                    })}
+
+                    <button
+                      type="button"
+                      className="ia-btn-secondary"
+                      onClick={() =>
+                        setData({
+                          ...data,
+                          newsEventsPage: {
+                            ...data.newsEventsPage,
+                            newsItems: [
+                              {
+                                id: `n-${Date.now()}`,
+                                date: new Date().toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" }),
+                                title: "New News Headline",
+                                excerpt: "Enter news details here.",
+                                tag: "Research",
+                                image: "",
+                                hidden: false,
+                              },
+                              ...(data.newsEventsPage?.newsItems || []),
+                            ],
+                          },
+                        })
+                      }
+                    >
+                      + Add News Story
+                    </button>
                   </div>
-                </>
+                </div>
               ) : (
-                <>
-                  <form className="ia-inline-form" onSubmit={handleAddEvent}>
-                    <input
-                      type="text"
-                      placeholder="Month (NOV)"
-                      value={newEvent.month}
-                      onChange={(e) => setNewEvent({ ...newEvent, month: e.target.value })}
-                    />
-                    <input
-                      type="text"
-                      placeholder="Day (18)"
-                      value={newEvent.day}
-                      onChange={(e) => setNewEvent({ ...newEvent, day: e.target.value })}
-                    />
-                    <input
-                      type="text"
-                      placeholder="Event Title"
-                      value={newEvent.title}
-                      onChange={(e) => setNewEvent({ ...newEvent, title: e.target.value })}
-                    />
-                    <input
-                      type="text"
-                      placeholder="Time & Venue"
-                      value={newEvent.venue}
-                      onChange={(e) => setNewEvent({ ...newEvent, venue: e.target.value })}
-                    />
-                    <button type="submit" className="ia-btn-primary">
+                <div className="ia-form">
+                  <div className="ia-cms-section">
+                    <div className="ia-cms-section-head">
+                      <h3>Flagship Events (Add / Edit / Delete / Swap / Hide / Image)</h3>
+                      <div className="ia-cms-actions">
+                        <button
+                          type="button"
+                          className="ia-btn-secondary"
+                          onClick={() =>
+                            persistData(
+                              {
+                                ...data,
+                                newsEventsPage: {
+                                  ...data.newsEventsPage,
+                                  eventsHidden: !data.newsEventsPage?.eventsHidden,
+                                },
+                              },
+                              `Flagship Events section ${data.newsEventsPage?.eventsHidden ? "shown" : "hidden"}`
+                            )
+                          }
+                        >
+                          {data.newsEventsPage?.eventsHidden ? "Show Section" : "Hide Section"}
+                        </button>
+                        <button
+                          type="button"
+                          className="ia-btn-primary"
+                          onClick={() => persistData(data, "Events saved!")}
+                        >
+                          Save All Events
+                        </button>
+                      </div>
+                    </div>
+
+                    {(data.newsEventsPage?.eventItems || []).map((ev, idx) => {
+                      const items = data.newsEventsPage.eventItems || [];
+                      const updateEv = (patch) => {
+                        const next = [...items];
+                        next[idx] = { ...ev, ...patch };
+                        setData({
+                          ...data,
+                          newsEventsPage: { ...data.newsEventsPage, eventItems: next },
+                        });
+                      };
+                      const swapEv = (a, b) => {
+                        if (b < 0 || b >= items.length) return;
+                        const next = [...items];
+                        [next[a], next[b]] = [next[b], next[a]];
+                        setData({
+                          ...data,
+                          newsEventsPage: { ...data.newsEventsPage, eventItems: next },
+                        });
+                      };
+                      return (
+                        <div
+                          key={ev.id || idx}
+                          className="ia-cms-band"
+                          style={ev.hidden ? { opacity: 0.58, borderStyle: "dashed" } : undefined}
+                        >
+                          <div className="ia-cms-band-head">
+                            <strong>
+                              Event #{idx + 1} {ev.hidden ? "(Hidden)" : ""}
+                            </strong>
+                            <div className="ia-cms-actions">
+                              <button
+                                type="button"
+                                className="ia-btn-secondary"
+                                onClick={() => updateEv({ hidden: !ev.hidden })}
+                              >
+                                {ev.hidden ? "Show" : "Hide"}
+                              </button>
+                              <button
+                                type="button"
+                                className="ia-btn-swap"
+                                disabled={idx === 0}
+                                onClick={() => swapEv(idx, idx - 1)}
+                              >
+                                ↑
+                              </button>
+                              <button
+                                type="button"
+                                className="ia-btn-swap"
+                                disabled={idx === items.length - 1}
+                                onClick={() => swapEv(idx, idx + 1)}
+                              >
+                                ↓
+                              </button>
+                              <button
+                                type="button"
+                                className="ia-btn-danger"
+                                onClick={() => {
+                                  if (ev.image?.startsWith("idb://")) deleteMediaFile(ev.image);
+                                  persistData(
+                                    {
+                                      ...data,
+                                      newsEventsPage: {
+                                        ...data.newsEventsPage,
+                                        eventItems: items.filter((_, i) => i !== idx),
+                                      },
+                                    },
+                                    "Event deleted"
+                                  );
+                                }}
+                              >
+                                Delete
+                              </button>
+                            </div>
+                          </div>
+
+                          <div className="ia-field">
+                            <span>Event Image (Upload / Change / URL / Remove)</span>
+                            <div style={{ display: "flex", alignItems: "center", gap: "10px", flexWrap: "wrap" }}>
+                              {ev.image && <MediaThumb type="image" src={ev.image} alt={ev.title} />}
+                              <div style={{ flex: 1, minWidth: "180px", display: "flex", flexDirection: "column", gap: "6px" }}>
+                                <input
+                                  type="text"
+                                  className="ia-cms-input"
+                                  placeholder="Optional event image URL"
+                                  value={ev.image?.startsWith("idb://") ? "Uploaded custom image" : ev.image || ""}
+                                  readOnly={ev.image?.startsWith("idb://")}
+                                  onChange={(e) => updateEv({ image: e.target.value })}
+                                />
+                                <div className="ia-cms-actions">
+                                  <label className="ia-upload-btn" style={{ margin: 0 }}>
+                                    {ev.image ? "Change Image" : "Upload Image"}
+                                    <input
+                                      type="file"
+                                      accept="image/*"
+                                      hidden
+                                      onChange={async (e) => {
+                                        const file = e.target.files?.[0];
+                                        if (!file) return;
+                                        try {
+                                          const idbKey = await saveMediaFile(file);
+                                          if (ev.image?.startsWith("idb://")) deleteMediaFile(ev.image);
+                                          const next = [...items];
+                                          next[idx] = { ...ev, image: idbKey };
+                                          persistData(
+                                            {
+                                              ...data,
+                                              newsEventsPage: { ...data.newsEventsPage, eventItems: next },
+                                            },
+                                            `Event image "${file.name}" uploaded!`
+                                          );
+                                        } catch {
+                                          showToast("Could not store image.", "error");
+                                        }
+                                        e.target.value = "";
+                                      }}
+                                    />
+                                  </label>
+                                  {ev.image && (
+                                    <button
+                                      type="button"
+                                      className="ia-btn-danger"
+                                      onClick={() => {
+                                        if (ev.image?.startsWith("idb://")) deleteMediaFile(ev.image);
+                                        const next = [...items];
+                                        next[idx] = { ...ev, image: "" };
+                                        persistData(
+                                          {
+                                            ...data,
+                                            newsEventsPage: { ...data.newsEventsPage, eventItems: next },
+                                          },
+                                          "Event image removed"
+                                        );
+                                      }}
+                                    >
+                                      Remove Image
+                                    </button>
+                                  )}
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+
+                          <div className="ia-cms-row-2">
+                            <label className="ia-cms-mini-label">
+                              <span>Event Title</span>
+                              <input
+                                type="text"
+                                className="ia-cms-input"
+                                value={ev.title || ""}
+                                onChange={(e) => updateEv({ title: e.target.value })}
+                              />
+                            </label>
+                            <label className="ia-cms-mini-label">
+                              <span>Event Type Badge</span>
+                              <input
+                                type="text"
+                                className="ia-cms-input"
+                                placeholder="e.g. Annual Event"
+                                value={ev.type || ""}
+                                onChange={(e) => updateEv({ type: e.target.value })}
+                              />
+                            </label>
+                          </div>
+
+                          <label className="ia-cms-mini-label">
+                            <span>Description</span>
+                            <textarea
+                              rows={2}
+                              className="ia-cms-textarea"
+                              value={ev.desc || ""}
+                              onChange={(e) => updateEv({ desc: e.target.value })}
+                            />
+                          </label>
+
+                          <label className="ia-cms-mini-label">
+                            <span>Tags (comma-separated)</span>
+                            <input
+                              type="text"
+                              className="ia-cms-input"
+                              placeholder="AI Safety, Policy, Ethics"
+                              value={(ev.tags || []).join(", ")}
+                              onChange={(e) =>
+                                updateEv({
+                                  tags: e.target.value
+                                    .split(",")
+                                    .map((t) => t.trim())
+                                    .filter(Boolean),
+                                })
+                              }
+                            />
+                          </label>
+                        </div>
+                      );
+                    })}
+
+                    <button
+                      type="button"
+                      className="ia-btn-secondary"
+                      onClick={() =>
+                        setData({
+                          ...data,
+                          newsEventsPage: {
+                            ...data.newsEventsPage,
+                            eventItems: [
+                              ...(data.newsEventsPage?.eventItems || []),
+                              {
+                                id: `e-${Date.now()}`,
+                                title: "New Event",
+                                desc: "Enter event details here.",
+                                type: "Annual Event",
+                                tags: ["Cybersecurity"],
+                                image: "",
+                                hidden: false,
+                              },
+                            ],
+                          },
+                        })
+                      }
+                    >
                       + Add Event
                     </button>
-                  </form>
-                  <div className="ia-list">
-                    {data.events.map((ev) => (
-                      <div key={ev.id} className="ia-list-row">
-                        <div>
-                          <span className="ia-tag">
-                            {ev.month} {ev.day}
-                          </span>
-                          <strong>{ev.title}</strong>
-                          <div className="ia-muted">{ev.venue}</div>
-                        </div>
-                        <button
-                          type="button"
-                          className="ia-btn-danger"
-                          onClick={() =>
-                            persistData(
-                              { ...data, events: data.events.filter((item) => item.id !== ev.id) },
-                              "Event removed"
-                            )
-                          }
-                        >
-                          Delete
-                        </button>
-                      </div>
-                    ))}
                   </div>
-                </>
+                </div>
               )}
             </div>
           )}
