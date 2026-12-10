@@ -1097,3 +1097,7 @@
     animation: none;
   }
 }
+/* Research Focus and Inside the Center are not displayed on the home page. */
+.cmu-page > #faculty {
+  display: none;
+}

@@ -47,6 +47,16 @@ const MEGA_MENUS = {
       targetId: 'academics',
     },
   },
+  'research-projects': {
+    title: 'Research & Projects',
+    targetId: 'research-projects',
+    links: [
+      { label: 'Research', url: '/research' },
+      { label: 'Projects', url: '/projects' },
+      { label: 'Publications', url: '/publications' },
+    ],
+    featured: { hidden: true },
+  },
   faculty: {
     title: 'Our Team',
     targetId: 'faculty',
@@ -82,7 +92,7 @@ const NAV_ITEMS = [
   { key: 'home', label: 'Home', targetId: 'home' },
   { key: 'about', label: 'Who We Are', targetId: 'feature', hasMega: true },
   { key: 'academics', label: 'Academics', targetId: 'academics', hasMega: true },
-  { key: 'internships', label: 'Internships', targetId: 'internships', path: '/internships' },
+  { key: 'research-projects', label: 'Research & Projects', targetId: 'research-projects', hasMega: true },
   { key: 'placements', label: 'Placements', targetId: 'placements', path: '/placements' },
   { key: 'faculty', label: 'Our Team', targetId: 'faculty', hasMega: true },
   { key: 'news-events', label: 'News & Events', targetId: 'news', hasMega: true },
@@ -175,8 +185,14 @@ export default function Navbar() {
         setActiveSection('feature')
       } else if (location.pathname === '/news-events') {
         setActiveSection('news')
+      } else if (
+        location.pathname === '/research' ||
+        location.pathname === '/projects' ||
+        location.pathname === '/publications'
+      ) {
+        setActiveSection('research-projects')
       } else if (location.pathname === '/internships') {
-        setActiveSection('internships')
+        setActiveSection('')
       } else if (location.pathname === '/placements') {
         setActiveSection('placements')
       } else if (location.pathname === '/contact') {
@@ -396,7 +412,11 @@ export default function Navbar() {
 
       {/* Seamless Dark Full-Width Mega Menu */}
       {activeMega && (
-        <div className="cmu-megamenu" role="region" aria-label={`${activeMega.title} menu`}>
+        <div
+          className={`cmu-megamenu ${activeMega.featured?.hidden ? 'cmu-megamenu--links-only' : ''}`}
+          role="region"
+          aria-label={`${activeMega.title} menu`}
+        >
           <div className="container cmu-megamenu-inner">
             <div className="cmu-mega-left">
               <h3 className="cmu-mega-title">{activeMega.title}</h3>

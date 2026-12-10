@@ -4,6 +4,11 @@
   gap: 24px;
 }
 
+/* Project details will be published in a future update. */
+.projects-page > .section {
+  display: none;
+}
+
 .project-detail-card {
   background: var(--white);
   border: 1px solid var(--gray-200);

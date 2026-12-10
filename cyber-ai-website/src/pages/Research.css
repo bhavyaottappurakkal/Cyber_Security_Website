@@ -4,6 +4,11 @@
   gap: 16px;
 }
 
+/* Research details will be published in a future update. */
+.research-page > .section {
+  display: none;
+}
+
 .research-overview-card {
   border-radius: var(--radius-lg);
   padding: 22px 18px;

@@ -7,6 +7,7 @@ import About from './pages/About'
 import Academics from './pages/Academics'
 import Research from './pages/Research'
 import Projects from './pages/Projects'
+import Publications from './pages/Publications'
 import Placements from './pages/Placements'
 import Speakers from './pages/Speakers'
 import NewsEvents from './pages/NewsEvents'
@@ -45,6 +46,7 @@ function AppLayout() {
             <Route path="/academics/program/:id" element={<ProgramDetail />} />
             <Route path="/research" element={<Research />} />
             <Route path="/projects" element={<Projects />} />
+            <Route path="/publications" element={<Publications />} />
             <Route path="/placements" element={<Placements />} />
             <Route path="/speakers" element={<Speakers />} />
             <Route path="/news-events" element={<NewsEvents />} />

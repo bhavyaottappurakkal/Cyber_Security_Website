@@ -78,10 +78,7 @@ export default function Projects() {
         <div className="container page-hero-content">
           <span className="page-hero-label">Projects &amp; White Papers</span>
           <h1>Research Projects &amp; Policy Blueprints</h1>
-          <p>
-            Active research projects spanning AI, cloud security, IoT,
-            healthcare, and national policy frameworks.
-          </p>
+          <p>Content will be updated soon.</p>
         </div>
       </section>
 

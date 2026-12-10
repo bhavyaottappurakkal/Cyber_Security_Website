@@ -171,6 +171,10 @@
   align-items: start;
 }
 
+.cmu-megamenu--links-only .cmu-megamenu-inner {
+  grid-template-columns: minmax(280px, 0.45fr);
+}
+
 .cmu-mega-title {
   font-family: var(--font-sans);
   font-size: 1.5rem;

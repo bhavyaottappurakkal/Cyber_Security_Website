@@ -237,10 +237,7 @@ export default function Research() {
         <div className="container page-hero-content">
           <span className="page-hero-label">Research</span>
           <h1>Cutting-Edge Cybersecurity Research</h1>
-          <p>
-            13 active research focus areas spanning AI, Cloud, IoT,
-            Cryptography, Healthcare, Automotive, and more.
-          </p>
+          <p>Content will be updated soon.</p>
         </div>
       </section>
 
