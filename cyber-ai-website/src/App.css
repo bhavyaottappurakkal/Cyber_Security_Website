@@ -7,14 +7,10 @@
 
 .main-content {
   flex: 1;
-  margin-top: 64px;
+  margin-top: 56px;
 }
 
-@media (max-width: 680px) {
-  .main-content {
-    margin-top: 64px;
-  }
-}
+.main-content--home { margin-top: 0; }
 
 @keyframes pageSlideUp {
   from {

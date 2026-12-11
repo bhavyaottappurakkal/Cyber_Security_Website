@@ -32,7 +32,7 @@ function AppLayout() {
   return (
     <div className={hideChrome ? '' : 'app'}>
       {!hideChrome && <Navbar />}
-      <main className={hideChrome ? '' : 'main-content'}>
+      <main className={hideChrome ? '' : `main-content${location.pathname === '/' ? ' main-content--home' : ''}`}>
         <div key={location.pathname} className={hideChrome ? '' : 'page-enter'}>
           <Routes>
             <Route path="/" element={<OnePage />} />

@@ -9,10 +9,10 @@ export const DEFAULT_HOME_PAGE = {
     inside: true,
   },
   hero: {
-    eyebrow: "AMRITA VISHWA VIDYAPEETHAM",
-    title: "Amrita Centre for Cybersecurity Systems and Networks",
+    eyebrow: "RESEARCH · SYSTEMS · SECURITY",
+    title: "Cybersecurity research for a safer digital future.",
     description:
-      "Rigorous engineering, hands-on research and a campus that shapes character as much as careers.",
+      "Research, trusted technology and academic pathways dedicated to protecting digital assets of public and national importance.",
     image: "/cybersecurity-lab.jpg",
   },
   featureRows: [
@@ -28,7 +28,7 @@ export const DEFAULT_HOME_PAGE = {
       hidden: false,
     },
   ],
-  academicsHeading: "Academics",
+  academicsHeading: "Academic Pathways",
   academicsOverview: [
     {
       id: "ha-1",
@@ -67,7 +67,7 @@ export const DEFAULT_HOME_PAGE = {
       hidden: false,
     },
   ],
-  researchHeading: "Research Focus",
+  researchHeading: "Research at the Frontier",
   researchAreas: [
     { id: "hr-1", name: "Agentic AI Systems", hidden: false },
     { id: "hr-2", name: "Physical AI and Intelligent Autonomous Systems", hidden: false },
@@ -81,7 +81,7 @@ export const DEFAULT_HOME_PAGE = {
     { id: "hr-10", name: "Security Data Visualization", hidden: false },
     { id: "hr-11", name: "Security Education", hidden: false },
   ],
-  insideHeading: "Inside the Center",
+  insideHeading: "Research in the Wider World",
   insideCards: [
     {
       id: "hi-1",
@@ -115,7 +115,9 @@ export function normalizeHomePage(raw, legacySaved = null) {
   const base = DEFAULT_HOME_PAGE;
   if (!raw || typeof raw !== "object") {
     const legacyHero = legacySaved?.heroContent;
-    const isOldTemplate = legacyHero?.title === "Research That Moves the World Forward";
+    const isOldTemplate =
+      legacyHero?.title === "Research That Moves the World Forward" ||
+      legacyHero?.title === "Amrita Centre for Cybersecurity Systems and Networks";
     return {
       ...base,
       hero:
@@ -132,7 +134,9 @@ export function normalizeHomePage(raw, legacySaved = null) {
     };
   }
 
-  const isOldTemplate = raw.hero?.title === "Research That Moves the World Forward";
+  const isOldTemplate =
+    raw.hero?.title === "Research That Moves the World Forward" ||
+    raw.hero?.title === "Amrita Centre for Cybersecurity Systems and Networks";
   return {
     ...base,
     ...raw,

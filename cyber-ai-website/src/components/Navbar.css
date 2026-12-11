@@ -1,30 +1,23 @@
-/* ===================================================
-   CMU.EDU SINGLE-BAR HEADER & MEGA MENU
-   =================================================== */
-
 .site-header {
   position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
+  inset: 0 0 auto;
   z-index: 1000;
-  background: #0f172a;
-  border-bottom: 2px solid #c59b27;
+  border-bottom: 1px solid #dce4ee;
+  background: #ffffff;
   transition: box-shadow 0.2s ease;
 }
 
 .site-header.header-scrolled {
-  box-shadow: 0 4px 18px rgba(15, 23, 42, 0.35);
+  box-shadow: 0 8px 24px rgba(22, 39, 67, 0.1);
 }
 
-.cmu-header-bar {
-  height: 64px;
-  background: #0f172a;
+.compact-header-bar {
+  height: 56px;
   display: flex;
   align-items: center;
 }
 
-.cmu-header-inner {
+.compact-header-inner {
   width: 100%;
   max-width: 1248px;
   height: 100%;
@@ -36,299 +29,191 @@
   gap: 24px;
 }
 
-/* Left Logo */
-.cmu-wordmark-logo {
+.compact-brand,
+.compact-university-logo {
   display: inline-flex;
-  align-items: center;
-  text-decoration: none;
   flex-shrink: 0;
+  align-items: center;
   background: #ffffff;
-  padding: 4px 10px;
+  text-decoration: none;
 }
 
-.cmu-header-logo {
-  height: 42px;
-  width: auto;
-  object-fit: contain;
-  display: block;
-}
+.compact-brand { padding: 4px 10px; }
+.compact-brand img { display: block; width: auto; height: 42px; object-fit: contain; }
+.compact-university-logo { padding: 4px 10px; border-radius: 3px; }
+.compact-university-logo img { display: block; width: auto; height: 42px; object-fit: contain; }
 
-.cmu-right-logo {
-  height: auto;
-  padding: 4px 10px;
-  border-radius: 3px;
-}
-
-.cmu-right-logo-img {
-  height: 42px;
-  width: auto;
-  object-fit: contain;
-  display: block;
-}
-
-.cmu-header-right {
+.compact-header-right {
+  height: 100%;
   display: flex;
   align-items: center;
   gap: 18px;
-  height: 100%;
 }
 
-.desktop-nav {
+.desktop-nav.compact-nav {
+  height: 100%;
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 3px;
+}
+
+.nav-menu-slot {
+  position: relative;
   height: 100%;
+  display: flex;
+  align-items: center;
 }
 
 .desk-link {
+  min-height: 38px;
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  font-family: var(--font-sans);
-  font-size: 0.875rem;
-  font-weight: 600;
-  color: #f8fafc;
-  padding: 6px 10px;
+  gap: 8px;
+  padding: 8px 11px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: transparent;
+  color: #1d293d;
+  font-family: 'Plus Jakarta Sans', var(--font-sans);
+  font-size: 0.91rem;
+  font-weight: 750;
+  line-height: 1;
   text-decoration: none;
-  border-bottom: 2px solid transparent;
-  transition: color 0.15s ease, border-color 0.15s ease;
   white-space: nowrap;
+  cursor: pointer;
+  transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
 }
 
 .desk-link:hover,
-.desk-link.is-open {
-  color: #c59b27;
+.desk-link:focus-visible {
+  border-color: #d8e4f5;
+  background: #f4f8fd;
+  color: #174c9d;
+  outline: none;
 }
 
-.desk-link.active {
-  border-bottom-color: #c59b27;
-}
-
+.desk-link.active,
 .desk-link.is-open {
-  border-bottom-color: #c59b27;
+  border-color: #ffcdcd;
+  background: #fff4f4;
+  color: #a92323;
 }
 
 .desk-caret {
-  font-size: 0.72rem;
-  opacity: 0.85;
+  width: 7px;
+  height: 7px;
+  margin-top: -3px;
+  border-right: 1.7px solid currentColor;
+  border-bottom: 1.7px solid currentColor;
+  transform: rotate(45deg);
+  transition: transform 0.18s ease, margin 0.18s ease;
 }
 
-@media (max-width: 860px) {
-  .cmu-header-logo {
-    height: 34px;
-  }
-  .cmu-right-logo {
-    display: none;
-  }
-  .desktop-nav {
-    overflow-x: auto;
-    gap: 2px;
-  }
-  .desk-link {
-    padding: 6px 8px;
-    font-size: 0.78rem;
-  }
-  .cmu-megamenu {
-    display: none;
-  }
+.desk-link.is-open .desk-caret {
+  margin-top: 4px;
+  transform: rotate(225deg);
 }
 
-/* ===================================================
-   CMU-STYLE FULL-WIDTH SLIDE-DOWN MEGA MENU
-   =================================================== */
-@keyframes megaSlideDown {
-  from {
-    opacity: 0;
-    transform: translateY(-10px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-.cmu-megamenu {
+.compact-menu-popover {
   position: absolute;
   top: 100%;
   left: 0;
-  right: 0;
-  background: #1e293b;
-  color: #ffffff;
-  border-top: 2px solid #c59b27;
-  box-shadow: 0 18px 40px rgba(15, 23, 42, 0.45);
-  padding: 40px 0 48px;
-  z-index: 999;
-  animation: megaSlideDown 0.24s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.cmu-megamenu-inner {
-  max-width: 1248px;
-  margin: 0 auto;
-  padding: 0 24px;
-  display: grid;
-  grid-template-columns: 0.9fr 1.25fr;
-  gap: 48px;
-  align-items: start;
-}
-
-.cmu-megamenu--links-only .cmu-megamenu-inner {
-  grid-template-columns: minmax(280px, 0.45fr);
-}
-
-.cmu-mega-title {
-  font-family: var(--font-sans);
-  font-size: 1.5rem;
-  font-weight: 700;
-  color: #ffffff;
-  margin: 0 0 24px;
-}
-
-.cmu-mega-links {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 0 36px;
-}
-
-.cmu-mega-link {
-  display: block;
-  padding: 13px 0;
-  font-family: var(--font-sans);
-  font-size: 0.9rem;
-  font-weight: 600;
-  color: rgba(255, 255, 255, 0.92);
-  text-decoration: none;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.16);
-  transition: color 0.15s ease, border-color 0.15s ease, padding-left 0.15s ease;
-}
-
-.cmu-mega-link:hover {
-  color: #c59b27;
-  border-bottom-color: #c59b27;
-  padding-left: 4px;
-}
-
-.cmu-mega-featured {
-  display: grid;
-  grid-template-columns: 0.9fr 1.2fr;
+  z-index: 1001;
+  width: 368px;
+  padding: 22px 16px 18px;
+  border: 1px solid #dde4ee;
+  border-radius: 0 0 10px 10px;
   background: #ffffff;
-  color: #0f172a;
+  box-shadow: 0 18px 36px rgba(22, 39, 67, 0.15);
+  animation: menuSlideDown 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.compact-menu-label {
+  margin: 0 0 12px;
+  color: #8aa0bc;
+  font-family: 'Plus Jakarta Sans', var(--font-sans);
+  font-size: 0.74rem;
+  font-weight: 800;
+  letter-spacing: 0.09em;
+  line-height: 1.3;
+  text-transform: uppercase;
+}
+
+.compact-menu-list { display: grid; gap: 2px; }
+
+.compact-menu-item {
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr);
+  gap: 14px;
+  align-items: start;
+  padding: 12px 10px;
+  border-radius: 7px;
+  color: #17233a;
   text-decoration: none;
-  height: 290px;
-  overflow: hidden;
-  border-bottom: 4px solid #c59b27;
-  transition: transform 0.2s ease;
+  transition: background 0.15s ease, transform 0.15s ease;
 }
 
-.cmu-mega-featured:hover {
-  transform: translateY(-2px);
+.compact-menu-item:hover,
+.compact-menu-item:focus-visible {
+  background: #f2f6ff;
+  color: #17233a;
+  outline: none;
+  text-decoration: none;
+  transform: translateX(2px);
 }
 
-.cmu-mega-feat-img {
-  position: relative;
-  width: 100%;
-  height: 290px;
-  overflow: hidden;
+.compact-menu-icon {
+  width: 22px;
+  height: 22px;
+  display: inline-grid;
+  place-items: center;
+  color: #008ce0;
 }
 
-.cmu-mega-feat-img img,
-.cmu-mega-video {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
+.compact-menu-icon svg { width: 22px; height: 22px; }
+
+.compact-menu-item strong {
   display: block;
+  color: #17233a;
+  font-family: 'Plus Jakarta Sans', var(--font-sans);
+  font-size: 0.98rem;
+  font-weight: 800;
+  line-height: 1.3;
 }
 
-.cmu-mega-slide-btn {
-  position: absolute;
-  top: 50%;
-  transform: translateY(-50%);
-  width: 28px;
-  height: 36px;
-  border: none;
-  background: rgba(14, 41, 48, 0.7);
-  color: #ffffff;
-  font-size: 1.25rem;
-  line-height: 1;
-  cursor: pointer;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  z-index: 2;
+.compact-menu-item small {
+  display: block;
+  margin-top: 2px;
+  color: #596980;
+  font-family: 'Plus Jakarta Sans', var(--font-sans);
+  font-size: 0.86rem;
+  font-weight: 500;
+  line-height: 1.34;
 }
 
-.cmu-mega-slide-btn:hover {
-  background: #52a9bc;
+@keyframes menuSlideDown {
+  from { opacity: 0; transform: translateY(-8px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
-.cmu-mega-slide-prev { left: 0; }
-.cmu-mega-slide-next { right: 0; }
-
-.cmu-mega-slide-dots {
-  position: absolute;
-  bottom: 10px;
-  left: 50%;
-  transform: translateX(-50%);
-  display: flex;
-  gap: 6px;
-  z-index: 2;
+@media (max-width: 1100px) {
+  .compact-header-inner { padding: 0 16px; gap: 12px; }
+  .compact-header-right { gap: 8px; }
+  .desk-link { padding: 8px 7px; font-size: 0.8rem; }
+  .compact-brand img,
+  .compact-university-logo img { height: 36px; }
 }
 
-.cmu-mega-slide-dot {
-  width: 16px;
-  height: 3px;
-  background: rgba(255, 255, 255, 0.5);
-}
-
-.cmu-mega-slide-dot.is-active {
-  width: 26px;
-  background: #52a9bc;
-}
-
-.cmu-mega-feat-body {
-  padding: 28px 32px;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  gap: 12px;
-}
-
-.cmu-mega-feat-heading {
-  font-family: var(--font-heading);
-  font-size: 1.45rem;
-  font-weight: 600;
-  color: #140903;
-  margin: 0;
-}
-
-.cmu-mega-feat-lead {
-  font-family: var(--font-sans);
-  font-size: 0.9rem;
-  font-weight: 700;
-  color: #140903;
-  line-height: 1.5;
-  margin: 0;
-}
-
-.cmu-mega-feat-text {
-  font-family: var(--font-sans);
-  font-size: 0.875rem;
-  color: #334047;
-  line-height: 1.55;
-  margin: 0;
-}
-
-.cmu-mega-feat-note {
-  font-family: var(--font-sans);
-  font-size: 0.8rem;
-  font-style: italic;
-  color: #64757c;
-  line-height: 1.45;
-  margin: 0;
-}
-
-@media (max-width: 1024px) {
-  .cmu-megamenu-inner {
-    grid-template-columns: 1fr;
-    gap: 28px;
+@media (max-width: 860px) {
+  .compact-university-logo { display: none; }
+  .desktop-nav.compact-nav { max-width: calc(100vw - 160px); overflow-x: auto; scrollbar-width: none; }
+  .desktop-nav.compact-nav::-webkit-scrollbar { display: none; }
+  .compact-menu-popover {
+    position: fixed;
+    top: 56px;
+    left: 12px;
+    width: min(368px, calc(100vw - 24px));
+    max-height: calc(100vh - 80px);
+    overflow-y: auto;
   }
 }

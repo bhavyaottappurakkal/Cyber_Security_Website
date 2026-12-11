@@ -1,158 +1,98 @@
-import { useState, useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useLocation, useNavigate } from 'react-router-dom'
-import { resolveMediaUrl } from '../utils/mediaStore'
 import './Navbar.css'
 
-const SECTION_IDS = [
-  'home',
-  'news',
-  'feature',
-  'faculty',
-  'academics',
-]
-
-const MEGA_MENUS = {
-  about: {
-    title: 'Who We Are',
-    targetId: 'feature',
-    links: [
-      { label: 'About Us', url: '/about', targetId: 'home' },
-      { label: 'Leadership', url: '/leadership', targetId: 'faculty' },
-      { label: 'Vision & Mission', url: '/about#vision-mission', targetId: 'feature' },
-    ],
-    featured: {
-      image: '/sample_hero_img.jpg',
-      heading: 'Campus & Vision',
-      lead: 'Meet our boldest initiative yet: reimagining interdisciplinary learning.',
-      body: 'Designed to bring together researchers, students, and industry partners in collaborative spaces.',
-      note: 'Conceptual overview. Explore our latest milestones and strategic roadmap.',
-      targetId: 'feature',
-    },
-  },
-  academics: {
-    title: 'Academics',
-    targetId: 'academics',
-    links: [
-      { label: 'Undergraduate Programs', url: '/academics', targetId: 'academics' },
-      { label: 'Online Programme', url: '/academics/online-mca', targetId: 'academics' },
-      { label: 'Post Graduate Programme', url: '/academics/postgraduate', targetId: 'academics' },
-      { label: 'PhD Programme', url: '/academics/phd', targetId: 'academics' },
-    ],
-    featured: {
-      image: '/hero-students.jpg',
-      heading: 'Interdisciplinary Degrees',
-      lead: 'Rigorous academic programs built for emerging global challenges.',
-      body: 'Combining foundational theory with hands-on research laboratories and mentorship.',
-      note: 'Open for upcoming academic sessions across all degree levels.',
-      targetId: 'academics',
-    },
-  },
-  'research-projects': {
-    title: 'Research & Projects',
-    targetId: 'research-projects',
-    links: [
-      { label: 'Research', url: '/research' },
-      { label: 'Projects', url: '/projects' },
-      { label: 'Publications', url: '/publications' },
-    ],
-    featured: { hidden: true },
-  },
-  faculty: {
-    title: 'Our Team',
-    targetId: 'faculty',
-    links: [],
-    featured: {
-      image: '/hero-students.jpg',
-      heading: 'Leaders in Their Fields',
-      lead: '1,400+ faculty & researchers driving discovery across 20+ centers.',
-      body: 'Empowering students and scholars to tackle defining global challenges.',
-      note: 'Discover faculty profiles and research impact.',
-      targetId: 'faculty',
-    },
-  },
-  'news-events': {
-    title: 'News & Events',
-    targetId: 'news',
-    links: [
-      { label: 'Featured News', targetId: 'news' },
-      { label: 'Upcoming Events', targetId: 'events' },
-    ],
-    featured: {
-      image: '/sample_headline.jpg',
-      heading: 'News & Events',
-      lead: 'Stay updated with featured stories, symposiums, and campus events.',
-      body: 'Highlighting collaborative research breakthroughs, lectures, and upcoming gatherings.',
-      note: 'Read the latest announcements and view upcoming event dates.',
-      targetId: 'news',
-    },
-  },
-}
+const SECTION_IDS = ['home', 'news', 'feature', 'faculty', 'academics']
 
 const NAV_ITEMS = [
   { key: 'home', label: 'Home', targetId: 'home' },
-  { key: 'about', label: 'Who We Are', targetId: 'feature', hasMega: true },
-  { key: 'academics', label: 'Academics', targetId: 'academics', hasMega: true },
-  { key: 'research-projects', label: 'Research & Projects', targetId: 'research-projects', hasMega: true },
-  { key: 'placements', label: 'Placements', targetId: 'placements', path: '/placements' },
-  { key: 'faculty', label: 'Our Team', targetId: 'faculty', hasMega: true },
-  { key: 'news-events', label: 'News & Events', targetId: 'news', hasMega: true },
+  { key: 'about', label: 'The Centre', targetId: 'feature', hasMenu: true },
+  { key: 'research-projects', label: 'Research', targetId: 'research-projects', hasMenu: true },
+  { key: 'academics', label: 'Academics', targetId: 'academics', hasMenu: true },
+  { key: 'faculty', label: 'People', targetId: 'faculty', hasMenu: true },
+  { key: 'news-events', label: 'News & Events', targetId: 'news', hasMenu: true },
   { key: 'contact', label: 'Contact Us', targetId: 'contact', path: '/contact' },
 ]
+
+const DROPDOWN_MENUS = {
+  about: {
+    eyebrow: 'Discover the centre',
+    items: [
+      { icon: 'centre', title: 'About the Centre', description: 'Mission, expertise and national cybersecurity mandate', path: '/about' },
+      { icon: 'leadership', title: 'Leadership', description: 'Meet the academic and research leadership team', path: '/leadership' },
+      { icon: 'vision', title: 'Vision & Mission', description: 'Building trusted digital systems for society', path: '/about#vision-mission' },
+    ],
+  },
+  'research-projects': {
+    eyebrow: 'Primary research portfolio',
+    items: [
+      { icon: 'grant', title: 'Funded Projects & Grants', description: 'MeitY, DST-SERB, DRDO, ISRO & industry grants', path: '/projects' },
+      { icon: 'verticals', title: 'Research Verticals', description: 'ICS/SCADA, post-quantum crypto, AI & network defense', path: '/research' },
+      { icon: 'publications', title: 'Publications & Patents', description: 'IEEE TIFS, ACM CCS, NDSS & granted Indian patents', path: '/publications' },
+      { icon: 'labs', title: 'Research Labs & Testbeds', description: 'Hardware-in-the-loop ranges & side-channel rigs', path: '/research' },
+    ],
+  },
+  academics: {
+    eyebrow: 'Learn with us',
+    items: [
+      { icon: 'degree', title: 'Undergraduate Programmes', description: 'B.Tech pathways with a cybersecurity foundation', path: '/academics' },
+      { icon: 'masters', title: 'Postgraduate Programme', description: 'Advanced study in cybersecurity systems', path: '/academics/postgraduate' },
+      { icon: 'online', title: 'Amrita Online', description: 'Flexible online cybersecurity learning', path: '/academics/online-mca' },
+      { icon: 'doctoral', title: 'PhD Programme', description: 'Research-led doctoral opportunities', path: '/academics/phd' },
+      { icon: 'internship', title: 'Internships & Placements', description: 'Industry exposure, research internships and careers', path: '/placements' },
+    ],
+  },
+  faculty: {
+    eyebrow: 'People and community',
+    items: [
+      { icon: 'leadership', title: 'Leadership', description: 'The people guiding the centre’s strategic direction', path: '/leadership' },
+      { icon: 'people', title: 'Faculty & Researchers', description: 'Cybersecurity experts across disciplines', targetId: 'faculty' },
+      { icon: 'scholars', title: 'Research Scholars', description: 'Emerging researchers advancing the field', targetId: 'faculty' },
+      { icon: 'community', title: 'Student Communities', description: 'Team bi0s, amFOSS and active security communities', targetId: 'faculty' },
+    ],
+  },
+  'news-events': {
+    eyebrow: 'Stay connected',
+    items: [
+      { icon: 'news', title: 'Latest News', description: 'Research breakthroughs, recognitions and stories', targetId: 'news' },
+      { icon: 'calendar', title: 'Upcoming Events', description: 'Conferences, workshops, talks and competitions', targetId: 'events' },
+      { icon: 'talk', title: 'Seminars & Colloquia', description: 'Ideas and conversations with cybersecurity leaders', targetId: 'news' },
+    ],
+  },
+}
+
+function MenuIcon({ type }) {
+  const common = { fill: 'none', stroke: 'currentColor', strokeWidth: 1.8, strokeLinecap: 'round', strokeLinejoin: 'round' }
+  const icons = {
+    centre: <><path d="M4 20V9l8-5 8 5v11" {...common} /><path d="M8 20v-6h8v6M12 8v2m-3 0h6" {...common} /></>,
+    leadership: <><circle cx="12" cy="8" r="3.5" {...common} /><path d="M5.5 21a6.5 6.5 0 0 1 13 0M4 7v5m16-5v5M2.5 12h3m13 0h3" {...common} /></>,
+    vision: <><path d="M3 12s3.2-5 9-5 9 5 9 5-3.2 5-9 5-9-5-9-5Z" {...common} /><circle cx="12" cy="12" r="2.4" {...common} /></>,
+    grant: <><circle cx="12" cy="9" r="4.5" {...common} /><path d="m8.7 12.1-1.3 8.9 4.6-2.4 4.6 2.4-1.3-8.9" {...common} /></>,
+    verticals: <><rect x="6" y="6" width="12" height="12" rx="1.5" {...common} /><path d="M9 3v3m6-3v3m-6 12v3m6-3v3M3 9h3m12 0h3M3 15h3m12 0h3M10 10h4v4h-4z" {...common} /></>,
+    publications: <><path d="M5 19V7.5A2.5 2.5 0 0 1 7.5 5H11v14H7.5A2.5 2.5 0 0 0 5 21.5M19 19V7.5A2.5 2.5 0 0 0 16.5 5H13v14h3.5a2.5 2.5 0 0 1 2.5 2.5" {...common} /><path d="M8 9h1m6 0h1M8 12h1m6 0h1" {...common} /></>,
+    labs: <><rect x="4" y="5" width="16" height="6" rx="1.2" {...common} /><rect x="4" y="14" width="16" height="6" rx="1.2" {...common} /><path d="M8 8h.01M8 17h.01M12 8h5M12 17h5" {...common} /></>,
+    degree: <><path d="m3 10 9-5 9 5-9 5-9-5Z" {...common} /><path d="M7 12.2V16c2.7 2 7.3 2 10 0v-3.8M21 10v6" {...common} /></>,
+    masters: <><path d="m3 10 9-5 9 5-9 5-9-5Z" {...common} /><path d="M8 13v3.5c2.2 1.5 5.8 1.5 8 0V13M18 8v4" {...common} /></>,
+    online: <><rect x="3.5" y="5" width="17" height="12" rx="1.5" {...common} /><path d="M9 21h6m-3-4v4M8.5 9.5h7M8.5 12.5H13" {...common} /></>,
+    doctoral: <><circle cx="12" cy="12" r="8" {...common} /><path d="m9 12 2 2 4-4M12 4v2m0 12v2m8-8h-2M6 12H4" {...common} /></>,
+    internship: <><rect x="4" y="7" width="16" height="12" rx="1.5" {...common} /><path d="M9 7V5.5C9 4.7 9.7 4 10.5 4h3c.8 0 1.5.7 1.5 1.5V7M4 12h16M10 12v2h4v-2" {...common} /></>,
+    people: <><circle cx="9" cy="9" r="3" {...common} /><circle cx="17" cy="10" r="2.2" {...common} /><path d="M3.5 20a5.5 5.5 0 0 1 11 0m.7-4.7a4.4 4.4 0 0 1 5.3 4.2" {...common} /></>,
+    scholars: <><circle cx="12" cy="8" r="3" {...common} /><path d="M6.5 20a5.5 5.5 0 0 1 11 0M4 4h16M7 4v2m10-2v2" {...common} /></>,
+    community: <><circle cx="7" cy="9" r="2.4" {...common} /><circle cx="17" cy="9" r="2.4" {...common} /><path d="M2.5 20a4.5 4.5 0 0 1 9 0m1-1a4.5 4.5 0 0 1 9 1M12 11.5v3" {...common} /></>,
+    news: <><rect x="4" y="4" width="16" height="16" rx="1.5" {...common} /><path d="M8 8h8M8 12h8M8 16h4" {...common} /></>,
+    calendar: <><rect x="4" y="5" width="16" height="15" rx="1.5" {...common} /><path d="M8 3v4m8-4v4M4 10h16M8 14h.01m4 0h.01m4 0h.01M8 17h.01m4 0h.01" {...common} /></>,
+    talk: <><path d="M5 5h14v10H9l-4 4V5Z" {...common} /><path d="M9 9h6m-6 3h4" {...common} /></>,
+  }
+  return <svg viewBox="0 0 24 24" aria-hidden="true">{icons[type]}</svg>
+}
 
 export default function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false)
   const [activeSection, setActiveSection] = useState('home')
   const [openMenu, setOpenMenu] = useState(null)
-  const [spotSlide, setSpotSlide] = useState(0)
-  const [resolvedMediaSrc, setResolvedMediaSrc] = useState('')
-  const [cmsAcademics, setCmsAcademics] = useState(() => {
-    try {
-      const saved = JSON.parse(localStorage.getItem('adminSiteData') || 'null')
-      return saved?.academicsContent || null
-    } catch {
-      return null
-    }
-  })
-  const [cmsNewsMenu, setCmsNewsMenu] = useState(() => {
-    try {
-      const saved = JSON.parse(localStorage.getItem('adminSiteData') || 'null')
-      return saved?.newsEventsMenu || null
-    } catch {
-      return null
-    }
-  })
-  const [cmsFacultyMenu, setCmsFacultyMenu] = useState(() => {
-    try {
-      const saved = JSON.parse(localStorage.getItem('adminSiteData') || 'null')
-      return saved?.facultyMenu || null
-    } catch {
-      return null
-    }
-  })
   const headerRef = useRef(null)
   const location = useLocation()
   const navigate = useNavigate()
-
-  useEffect(() => {
-    const syncCms = () => {
-      try {
-        const saved = JSON.parse(localStorage.getItem('adminSiteData') || 'null')
-        setCmsAcademics(saved?.academicsContent || null)
-        setCmsNewsMenu(saved?.newsEventsMenu || null)
-        setCmsFacultyMenu(saved?.facultyMenu || null)
-      } catch {
-        setCmsAcademics(null)
-        setCmsNewsMenu(null)
-        setCmsFacultyMenu(null)
-      }
-    }
-    window.addEventListener('adminSiteDataUpdated', syncCms)
-    window.addEventListener('storage', syncCms)
-    return () => {
-      window.removeEventListener('adminSiteDataUpdated', syncCms)
-      window.removeEventListener('storage', syncCms)
-    }
-  }, [])
 
   useEffect(() => {
     const handleScroll = () => setIsScrolled(window.scrollY > 20)
@@ -161,13 +101,11 @@ export default function Navbar() {
   }, [])
 
   useEffect(() => {
-    const onKeyDown = (e) => {
-      if (e.key === 'Escape') setOpenMenu(null)
+    const onKeyDown = (event) => {
+      if (event.key === 'Escape') setOpenMenu(null)
     }
-    const onClickOutside = (e) => {
-      if (headerRef.current && !headerRef.current.contains(e.target)) {
-        setOpenMenu(null)
-      }
+    const onClickOutside = (event) => {
+      if (headerRef.current && !headerRef.current.contains(event.target)) setOpenMenu(null)
     }
     window.addEventListener('keydown', onKeyDown)
     document.addEventListener('mousedown', onClickOutside)
@@ -179,343 +117,130 @@ export default function Navbar() {
 
   useEffect(() => {
     if (location.pathname !== '/') {
-      if (location.pathname.startsWith('/academics')) {
-        setActiveSection('academics')
-      } else if (location.pathname === '/about' || location.pathname === '/leadership') {
-        setActiveSection('feature')
-      } else if (location.pathname === '/news-events') {
-        setActiveSection('news')
-      } else if (
-        location.pathname === '/research' ||
-        location.pathname === '/projects' ||
-        location.pathname === '/publications'
-      ) {
-        setActiveSection('research-projects')
-      } else if (location.pathname === '/internships') {
-        setActiveSection('')
-      } else if (location.pathname === '/placements') {
-        setActiveSection('placements')
-      } else if (location.pathname === '/contact') {
-        setActiveSection('contact')
-      } else {
-        setActiveSection('')
-      }
+      if (location.pathname.startsWith('/academics')) setActiveSection('academics')
+      else if (location.pathname === '/about' || location.pathname === '/leadership') setActiveSection('feature')
+      else if (location.pathname === '/news-events') setActiveSection('news')
+      else if (['/research', '/projects', '/publications'].includes(location.pathname)) setActiveSection('research-projects')
+      else if (location.pathname === '/placements' || location.pathname === '/internships') setActiveSection('academics')
+      else if (location.pathname === '/contact') setActiveSection('contact')
+      else setActiveSection('')
       return
     }
 
-    if (location.hash) {
-      setActiveSection(location.hash.slice(1))
-    } else {
-      setActiveSection('home')
-    }
-
+    setActiveSection(location.hash ? location.hash.slice(1) : 'home')
     const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            setActiveSection(entry.target.id)
-          }
-        })
-      },
-      { rootMargin: '-35% 0px -55% 0px' }
+      (entries) => entries.forEach((entry) => entry.isIntersecting && setActiveSection(entry.target.id)),
+      { rootMargin: '-35% 0px -55% 0px' },
     )
-
     SECTION_IDS.forEach((id) => {
-      const el = document.getElementById(id)
-      if (el) observer.observe(el)
+      const element = document.getElementById(id)
+      if (element) observer.observe(element)
     })
-
     return () => observer.disconnect()
   }, [location.pathname, location.hash])
 
-  const handleNavClick = (e, id) => {
-    e.preventDefault()
+  const handleSectionNavigation = (event, id) => {
+    event.preventDefault()
     setActiveSection(id)
     setOpenMenu(null)
-
     if (location.pathname !== '/') {
       navigate(id === 'home' ? '/' : `/#${id}`)
       return
     }
-
     window.history.replaceState(null, '', id === 'home' ? '/' : `#${id}`)
-    const el = document.getElementById(id)
-    if (el) {
-      el.scrollIntoView({ behavior: 'smooth', block: 'start' })
-    }
+    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' })
     window.dispatchEvent(new CustomEvent('section-navigate', { detail: { id } }))
   }
 
-  const activeMega = openMenu
-    ? openMenu === 'academics' && cmsAcademics
-      ? {
-          ...MEGA_MENUS.academics,
-          links: cmsAcademics.menuLinks?.length
-            ? cmsAcademics.menuLinks.map((lnk, idx) => {
-                if (lnk.url && (lnk.url.startsWith('/') || lnk.url.startsWith('http'))) return lnk
-                const lower = (lnk.label || '').toLowerCase()
-                if (lower.includes('online')) return { ...lnk, url: '/academics/online-mca' }
-                if (lower.includes('post') || lower.includes('master')) return { ...lnk, url: '/academics/postgraduate' }
-                if (lower.includes('phd') || lower.includes('doctor')) return { ...lnk, url: '/academics/phd' }
-                if (lower.includes('undergrad') || lower.includes('under grad')) return { ...lnk, url: '/academics' }
-                return { ...lnk, url: `/academics/program/${lnk.id ?? idx}` }
-              })
-            : MEGA_MENUS.academics.links,
-          featured: {
-            ...MEGA_MENUS.academics.featured,
-            ...(cmsAcademics.featured || {}),
-          },
-        }
-      : openMenu === 'news-events' && cmsNewsMenu
-        ? cmsNewsMenu.hidden
-          ? null
-          : {
-              ...MEGA_MENUS['news-events'],
-              title: cmsNewsMenu.title || MEGA_MENUS['news-events'].title,
-              links: (cmsNewsMenu.links || []).filter((lnk) => !lnk.hidden),
-              featured: {
-                ...MEGA_MENUS['news-events'].featured,
-                ...(cmsNewsMenu.featured || {}),
-              },
-            }
-        : openMenu === 'faculty' && cmsFacultyMenu
-          ? cmsFacultyMenu.hidden
-            ? null
-            : {
-                ...MEGA_MENUS.faculty,
-                title: cmsFacultyMenu.title || MEGA_MENUS.faculty.title,
-                links: (cmsFacultyMenu.links || []).filter((lnk) => !lnk.hidden),
-                featured: {
-                  ...MEGA_MENUS.faculty.featured,
-                  ...(cmsFacultyMenu.featured || {}),
-                },
-              }
-          : MEGA_MENUS[openMenu]
-    : null
-
-  const featuredMedia = activeMega?.featured?.mediaItems?.length
-    ? activeMega.featured.mediaItems
-    : activeMega?.featured?.image
-      ? [{ id: 1, type: 'image', src: activeMega.featured.image }]
-      : []
-
-  const currentMedia = featuredMedia.length
-    ? featuredMedia[spotSlide % featuredMedia.length]
-    : null
-
-  useEffect(() => {
-    let active = true
-    const raw = currentMedia?.src || activeMega?.featured?.image || ''
-    if (!raw.startsWith('idb://')) {
-      setResolvedMediaSrc(raw)
+  const handleMenuNavigation = (event, item) => {
+    if (item.path) {
+      event.preventDefault()
+      setOpenMenu(null)
+      navigate(item.path)
       return
     }
-    resolveMediaUrl(raw).then((url) => {
-      if (active) setResolvedMediaSrc(url)
-    })
-    return () => {
-      active = false
-    }
-  }, [currentMedia?.src, activeMega?.featured?.image])
-
-  useEffect(() => {
-    setSpotSlide(0)
-  }, [openMenu])
-
-  useEffect(() => {
-    if (!activeMega || featuredMedia.length <= 1) return
-    if (currentMedia?.type === 'video') return
-    const timer = setTimeout(() => {
-      setSpotSlide((prev) => (prev + 1) % featuredMedia.length)
-    }, 4000)
-    return () => clearTimeout(timer)
-  }, [activeMega, spotSlide, featuredMedia.length, currentMedia?.type])
+    handleSectionNavigation(event, item.targetId)
+  }
 
   return (
     <header
       ref={headerRef}
-      className={`site-header cmu-header ${isScrolled ? 'header-scrolled' : ''}`}
+      className={`site-header compact-header ${isScrolled ? 'header-scrolled' : ''}`}
       onMouseLeave={() => setOpenMenu(null)}
     >
-      <div className="cmu-header-bar">
-        <div className="container cmu-header-inner">
-          {/* Left Logo */}
-          <a
-            href="#home"
-            onClick={(e) => handleNavClick(e, 'home')}
-            className="cmu-wordmark-logo"
-            aria-label="Amrita Center for Cybersecurity Systems and Networks home"
-          >
-            <img
-              src="/amrita-cyber-logo.jpg"
-              alt="Amrita Center for Cybersecurity Systems and Networks"
-              className="cmu-header-logo"
-            />
+      <div className="compact-header-bar">
+        <div className="container compact-header-inner">
+          <a href="#home" onClick={(event) => handleSectionNavigation(event, 'home')} className="compact-brand" aria-label="Amrita Center for Cybersecurity Systems and Networks home">
+            <img src="/amrita-cyber-logo.jpg" alt="Amrita Center for Cybersecurity Systems and Networks" />
           </a>
 
-          {/* Right Navigation Links + Search Button */}
-          <div className="cmu-header-right">
-            <nav className="desktop-nav" aria-label="Main navigation">
+          <div className="compact-header-right">
+            <nav className="desktop-nav compact-nav" aria-label="Main navigation">
               {NAV_ITEMS.map((item) => {
                 const isOpen = openMenu === item.key
-                const isActive =
-                  isOpen || (!openMenu && activeSection === item.targetId)
+                const isActive = isOpen || (!openMenu && activeSection === item.targetId)
+                const menu = item.hasMenu ? DROPDOWN_MENUS[item.key] : null
+
+                if (!item.hasMenu) {
+                  return (
+                    <a
+                      key={item.key}
+                      href={item.path || `#${item.targetId}`}
+                      onClick={(event) => {
+                        if (item.path) {
+                          event.preventDefault()
+                          setOpenMenu(null)
+                          setActiveSection(item.targetId)
+                          navigate(item.path)
+                        } else handleSectionNavigation(event, item.targetId)
+                      }}
+                      className={`desk-link ${isActive ? 'active' : ''}`}
+                    >
+                      {item.label}
+                    </a>
+                  )
+                }
+
                 return (
-                  <a
-                    key={item.key}
-                    href={item.path || `#${item.targetId}`}
-                    onMouseEnter={() => setOpenMenu(item.hasMega ? item.key : null)}
-                    onClick={(e) => {
-                      if (item.hasMega) {
-                        e.preventDefault()
-                        setOpenMenu(isOpen ? null : item.key)
-                      } else if (item.path) {
-                        e.preventDefault()
-                        setOpenMenu(null)
-                        setActiveSection(item.targetId)
-                        navigate(item.path)
-                      } else {
-                        handleNavClick(e, item.targetId)
-                      }
-                    }}
-                    className={`desk-link ${isActive ? 'active' : ''} ${isOpen ? 'is-open' : ''}`}
-                    aria-expanded={item.hasMega ? isOpen : undefined}
-                  >
-                    <span>{item.label}</span>
-                    {item.hasMega && (
-                      <span className="desk-caret" aria-hidden="true">
-                        {isOpen ? '▴' : '▾'}
-                      </span>
+                  <div key={item.key} className="nav-menu-slot" onMouseEnter={() => setOpenMenu(item.key)} onFocus={() => setOpenMenu(item.key)}>
+                    <button
+                      type="button"
+                      className={`desk-link ${isActive ? 'active' : ''} ${isOpen ? 'is-open' : ''}`}
+                      onClick={() => setOpenMenu(isOpen ? null : item.key)}
+                      aria-expanded={isOpen}
+                      aria-haspopup="true"
+                    >
+                      <span>{item.label}</span>
+                      <span className="desk-caret" aria-hidden="true" />
+                    </button>
+
+                    {isOpen && (
+                      <div className="compact-menu-popover" role="region" aria-label={`${item.label} menu`}>
+                        <p className="compact-menu-label">{menu.eyebrow}</p>
+                        <div className="compact-menu-list">
+                          {menu.items.map((menuItem) => (
+                            <a key={menuItem.title} href={menuItem.path || `#${menuItem.targetId}`} className="compact-menu-item" onClick={(event) => handleMenuNavigation(event, menuItem)}>
+                              <span className="compact-menu-icon"><MenuIcon type={menuItem.icon} /></span>
+                              <span>
+                                <strong>{menuItem.title}</strong>
+                                <small>{menuItem.description}</small>
+                              </span>
+                            </a>
+                          ))}
+                        </div>
+                      </div>
                     )}
-                  </a>
+                  </div>
                 )
               })}
             </nav>
 
-            {/* Right Amrita University Logo */}
-            <a
-              href="https://www.amrita.edu/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="cmu-wordmark-logo cmu-right-logo"
-              aria-label="Amrita Vishwa Vidyapeetham"
-            >
-              <img
-                src="/amrita-vishwa-vidyapeetham-logo.jpg"
-                alt="Amrita Vishwa Vidyapeetham"
-                className="cmu-right-logo-img"
-              />
+            <a href="https://www.amrita.edu/" target="_blank" rel="noopener noreferrer" className="compact-university-logo" aria-label="Amrita Vishwa Vidyapeetham">
+              <img src="/amrita-vishwa-vidyapeetham-logo.jpg" alt="Amrita Vishwa Vidyapeetham" />
             </a>
           </div>
         </div>
       </div>
-
-      {/* Seamless Dark Full-Width Mega Menu */}
-      {activeMega && (
-        <div
-          className={`cmu-megamenu ${activeMega.featured?.hidden ? 'cmu-megamenu--links-only' : ''}`}
-          role="region"
-          aria-label={`${activeMega.title} menu`}
-        >
-          <div className="container cmu-megamenu-inner">
-            <div className="cmu-mega-left">
-              <h3 className="cmu-mega-title">{activeMega.title}</h3>
-              <div className="cmu-mega-links">
-                {activeMega.links.map((link, idx) => (
-                  <a
-                    key={idx}
-                    href={link.url || `#${link.targetId || 'academics'}`}
-                    onClick={(e) => {
-                      if (link.url && link.url.startsWith('/')) {
-                        e.preventDefault()
-                        setOpenMenu(null)
-                        navigate(link.url)
-                      } else if (link.url && link.url.startsWith('http')) {
-                        setOpenMenu(null)
-                      } else {
-                        handleNavClick(e, link.targetId || 'academics')
-                      }
-                    }}
-                    className="cmu-mega-link"
-                  >
-                    {link.label}
-                  </a>
-                ))}
-              </div>
-            </div>
-
-            {!activeMega.featured?.hidden && (
-            <a
-              href={`#${activeMega.featured.targetId}`}
-              onClick={(e) => handleNavClick(e, activeMega.featured.targetId)}
-              className="cmu-mega-featured"
-            >
-              <div className="cmu-mega-feat-img">
-                {currentMedia?.type === 'video' ? (
-                  <video
-                    key={`${resolvedMediaSrc}-${spotSlide}`}
-                    src={resolvedMediaSrc}
-                    autoPlay
-                    muted
-                    playsInline
-                    loop={featuredMedia.length === 1}
-                    onEnded={() => setSpotSlide((prev) => (prev + 1) % featuredMedia.length)}
-                    className="cmu-mega-video"
-                  />
-                ) : (
-                  <img
-                    src={resolvedMediaSrc || activeMega.featured.image}
-                    alt={activeMega.featured.heading}
-                  />
-                )}
-                {featuredMedia.length > 1 && (
-                  <>
-                    <button
-                      type="button"
-                      className="cmu-mega-slide-btn cmu-mega-slide-prev"
-                      onClick={(e) => {
-                        e.preventDefault()
-                        e.stopPropagation()
-                        setSpotSlide((prev) => (prev - 1 + featuredMedia.length) % featuredMedia.length)
-                      }}
-                      aria-label="Previous media"
-                    >
-                      ‹
-                    </button>
-                    <button
-                      type="button"
-                      className="cmu-mega-slide-btn cmu-mega-slide-next"
-                      onClick={(e) => {
-                        e.preventDefault()
-                        e.stopPropagation()
-                        setSpotSlide((prev) => (prev + 1) % featuredMedia.length)
-                      }}
-                      aria-label="Next media"
-                    >
-                      ›
-                    </button>
-                    <div className="cmu-mega-slide-dots">
-                      {featuredMedia.map((m, idx) => (
-                        <span
-                          key={m.id || idx}
-                          className={`cmu-mega-slide-dot ${spotSlide % featuredMedia.length === idx ? 'is-active' : ''}`}
-                        />
-                      ))}
-                    </div>
-                  </>
-                )}
-              </div>
-              <div className="cmu-mega-feat-body">
-                <h4 className="cmu-mega-feat-heading">{activeMega.featured.heading}</h4>
-                <p className="cmu-mega-feat-lead">{activeMega.featured.lead}</p>
-                <p className="cmu-mega-feat-text">{activeMega.featured.body}</p>
-                <p className="cmu-mega-feat-note">{activeMega.featured.note}</p>
-              </div>
-            </a>
-            )}
-          </div>
-        </div>
-      )}
     </header>
   )
 }
