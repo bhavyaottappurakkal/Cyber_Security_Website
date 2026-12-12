@@ -7,7 +7,7 @@ const SECTION_IDS = ['home', 'news', 'feature', 'faculty', 'academics']
 const NAV_ITEMS = [
   { key: 'home', label: 'Home', targetId: 'home' },
   { key: 'about', label: 'The Centre', targetId: 'feature', hasMenu: true },
-  { key: 'research-projects', label: 'Research', targetId: 'research-projects', hasMenu: true },
+  { key: 'research-projects', label: 'Research & Projects', targetId: 'research-projects', hasMenu: true },
   { key: 'academics', label: 'Academics', targetId: 'academics', hasMenu: true },
   { key: 'faculty', label: 'People', targetId: 'faculty', hasMenu: true },
   { key: 'news-events', label: 'News & Events', targetId: 'news', hasMenu: true },
@@ -39,7 +39,7 @@ const DROPDOWN_MENUS = {
       { icon: 'masters', title: 'Postgraduate Programme', description: 'Advanced study in cybersecurity systems', path: '/academics/postgraduate' },
       { icon: 'online', title: 'Amrita Online', description: 'Flexible online cybersecurity learning', path: '/academics/online-mca' },
       { icon: 'doctoral', title: 'PhD Programme', description: 'Research-led doctoral opportunities', path: '/academics/phd' },
-      { icon: 'internship', title: 'Internships & Placements', description: 'Industry exposure, research internships and careers', path: '/placements' },
+      { icon: 'internship', title: 'Placements', description: 'Industry exposure, career outcomes and placements', path: '/placements' },
     ],
   },
   faculty: {
@@ -121,7 +121,7 @@ export default function Navbar() {
       else if (location.pathname === '/about' || location.pathname === '/leadership') setActiveSection('feature')
       else if (location.pathname === '/news-events') setActiveSection('news')
       else if (['/research', '/projects', '/publications'].includes(location.pathname)) setActiveSection('research-projects')
-      else if (location.pathname === '/placements' || location.pathname === '/internships') setActiveSection('academics')
+      else if (location.pathname === '/placements') setActiveSection('academics')
       else if (location.pathname === '/contact') setActiveSection('contact')
       else setActiveSection('')
       return

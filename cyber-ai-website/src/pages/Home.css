@@ -231,6 +231,17 @@
   background: url('/cybersecurity-centre-hero.png') right bottom / auto calc(100% + 72px) no-repeat;
 }
 
+.sg-hero-network {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, transparent 40%, rgba(0, 0, 0, 0.55) 54%, #000 68%);
+  mask-image: linear-gradient(90deg, transparent 0%, transparent 40%, rgba(0, 0, 0, 0.55) 54%, #000 68%);
+}
+
 .sg-reference-grid {
   position: relative;
   z-index: 2;
@@ -263,31 +274,6 @@
 }
 .sg-reference-hero .sg-hero-collage { display: none; }
 
-.sg-network-svg {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  overflow: visible;
-}
-.sg-network-line {
-  fill: none;
-  stroke: rgba(102, 234, 240, 0.74);
-  stroke-width: 2.6;
-  stroke-dasharray: 10 12;
-  filter: drop-shadow(0 0 5px rgba(97, 232, 242, 0.58));
-  animation: sgConnectionFlow 4.8s linear infinite;
-}
-.sg-network-line--b { animation-delay: -1.2s; }
-.sg-network-line--c { animation-delay: -2.7s; }
-.sg-network-line--d { animation-delay: -3.4s; }
-.sg-network-node { fill: #85edf1; filter: drop-shadow(0 0 7px rgba(119, 244, 246, 0.92)); animation: sgNodePulse 2.7s ease-in-out infinite; }
-.sg-network-signal { fill: #efffff; filter: drop-shadow(0 0 10px #88f9fb); }
-.sg-network-signal--two { fill: #bff6ff; }
-.sg-network-signal--three { fill: #e4ffb6; }
-@keyframes sgConnectionFlow { to { stroke-dashoffset: -88; } }
-@keyframes sgNodePulse { 50% { opacity: 0.46; } }
-
 @media (max-width: 760px) {
   .sg-reference-hero { min-height: 650px; padding-top: 56px; }
   .sg-reference-art {
@@ -295,30 +281,17 @@
     background-size: auto calc(100% + 52px);
     background-position: 79% bottom;
   }
+  .sg-hero-network {
+    -webkit-mask-image: linear-gradient(180deg, transparent 0%, transparent 32%, rgba(0, 0, 0, 0.7) 52%, #000 72%);
+    mask-image: linear-gradient(180deg, transparent 0%, transparent 32%, rgba(0, 0, 0, 0.7) 52%, #000 72%);
+  }
   .sg-reference-hero::after { background: linear-gradient(180deg, #fffef9 0%, rgba(255, 254, 249, 0.98) 37%, rgba(255, 254, 249, 0.48) 68%, rgba(255, 254, 249, 0.08) 100%); }
   .sg-reference-grid { min-height: 586px; align-items: flex-start; padding-top: 42px; }
   .sg-reference-hero .sg-hero-copy { max-width: 100%; }
   .sg-reference-hero .sg-hero-university { margin-bottom: 18px !important; }
   .sg-reference-hero .sg-hero-title { max-width: 510px; font-size: clamp(2.7rem, 10.5vw, 4.5rem); }
   .sg-reference-hero .sg-hero-statement { max-width: 470px; margin-top: 24px; font-size: 1rem; }
-  .sg-network-svg { opacity: 0.62; }
 }
-
-@media (prefers-reduced-motion: reduce) {
-  .sg-network-line { animation: none; }
-  .sg-network-svg animate { display: none; }
-}
-
-/* Mouse-responsive connections above the supplied artwork. */
-.sg-pointer-network { opacity: 0; pointer-events: none; transition: opacity 140ms ease; }
-.sg-pointer-link {
-  fill: none;
-  stroke: rgba(205, 255, 255, 0.96);
-  stroke-width: 2.8;
-  filter: drop-shadow(0 0 9px rgba(116, 246, 250, 0.95));
-}
-.sg-pointer-cursor { fill: #ffffff; stroke: #7df4f6; stroke-width: 3; filter: drop-shadow(0 0 13px #91fbfc); }
-.sg-pointer-signal { fill: #eaffff; filter: drop-shadow(0 0 8px #8ef8fa); }
 
 /* The desktop hero is the supplied image at its original visual proportions. */
 @media (min-width: 761px) {
@@ -346,7 +319,4 @@
     white-space: nowrap;
   }
   .sg-reference-hero .sg-hero-collage { display: none; }
-  .sg-reference-hero .sg-network-line,
-  .sg-reference-hero .sg-network-node,
-  .sg-reference-hero .sg-network-signal { display: none; }
 }

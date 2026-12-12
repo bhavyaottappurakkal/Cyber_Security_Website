@@ -348,7 +348,6 @@ const SIDEBAR_ITEMS = [
   { key: "home", label: "Home", icon: "home" },
   { key: "about", label: "Who We Are", icon: "about" },
   { key: "academics", label: "Academics", icon: "academics" },
-  { key: "internships", label: "Internships", icon: "internships" },
   { key: "placements", label: "Placements", icon: "placements" },
   { key: "faculty", label: "Our Team", icon: "faculty" },
   { key: "newsEvents", label: "News & Events", icon: "newsEvents" },
@@ -361,7 +360,6 @@ const QUICK_CARDS = [
   { key: "home", label: "Home", icon: "dashboard", highlighted: true },
   { key: "about", label: "Who We Are", icon: "about" },
   { key: "academics", label: "Academics", icon: "academics" },
-  { key: "internships", label: "Internships", icon: "internships" },
   { key: "placements", label: "Placements", icon: "placements" },
   { key: "faculty", label: "Our Team", icon: "faculty" },
   { key: "newsEvents", label: "News & Events", icon: "newsEvents" },
@@ -1052,13 +1050,6 @@ export default function AdminDashboard() {
                   onClick={() => setAcademicsSubTab("phd")}
                 >
                   Ph.D.
-                </button>
-                <button
-                  type="button"
-                  className={`ia-tab ${academicsSubTab === "internships" ? "is-active" : ""}`}
-                  onClick={() => setAcademicsSubTab("internships")}
-                >
-                  Internships
                 </button>
               </div>
 
