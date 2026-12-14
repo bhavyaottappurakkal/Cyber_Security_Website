@@ -1,3 +1,4 @@
+import PageBanner from "../components/PageBanner";
 import "./Projects.css";
 
 const projects = [
@@ -73,17 +74,7 @@ const whitepapers = [
 export default function Projects() {
   return (
     <div className="projects-page">
-      <section className="page-hero">
-        <div className="container page-hero-content">
-          <span className="page-hero-label">Projects &amp; White Papers</span>
-          <h1>Research Projects &amp; Policy Blueprints</h1>
-          <p>
-            Funded research initiatives, security platforms, and policy
-            blueprints advancing trustworthy AI and resilient digital
-            infrastructure.
-          </p>
-        </div>
-      </section>
+      <PageBanner title="Projects" crumbs={[{ label: "Projects" }]} />
 
       {/* Key Research Projects */}
       <section className="section">

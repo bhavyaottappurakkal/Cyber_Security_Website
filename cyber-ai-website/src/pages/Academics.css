@@ -63,41 +63,37 @@
 .lan-hero::before {
   content: '';
   position: absolute;
-  left: -14rem;
-  bottom: -18rem;
-  width: 34rem;
-  height: 34rem;
+  right: -10rem;
+  top: -12rem;
+  width: 30rem;
+  height: 30rem;
   border-radius: 50%;
   background: #c8f35a;
-  opacity: 0.34;
+  opacity: 0.32;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.cmu-prog-hero::after,
+.lan-hero::after {
+  content: '';
+  position: absolute;
+  left: -12rem;
+  bottom: -16rem;
+  width: 26rem;
+  height: 26rem;
+  border-radius: 50%;
+  background: #dceef8;
+  opacity: 0.45;
   pointer-events: none;
   z-index: 0;
 }
 
 .cmu-prog-hero-bg,
-.lan-hero-bg {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center;
-  opacity: 0.14;
-  filter: saturate(0.75);
-  z-index: 0;
-}
-
+.lan-hero-bg,
 .cmu-prog-hero-scrim,
 .lan-hero-scrim {
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  background: linear-gradient(
-    95deg,
-    #fbfbf8 0%,
-    rgba(251, 251, 248, 0.94) 48%,
-    rgba(251, 251, 248, 0.72) 100%
-  );
+  display: none;
 }
 
 .cmu-prog-hero-inner,
@@ -253,7 +249,7 @@
    CONTENT BANDS
    =================================================== */
 .cmu-sub-band {
-  padding: clamp(68px, 8vw, 112px) 0;
+  padding: clamp(44px, 5vw, 68px) 0;
   background: #ffffff;
   scroll-margin-top: 112px;
 }

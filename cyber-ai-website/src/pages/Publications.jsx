@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import PageBanner from "../components/PageBanner";
 import "./Projects.css";
 
 const whitePapers = [
@@ -35,17 +36,7 @@ const researchHighlights = [
 export default function Publications() {
   return (
     <div className="publications-page">
-      <section className="page-hero">
-        <div className="container page-hero-content">
-          <span className="page-hero-label">Research &amp; Projects</span>
-          <h1>Publications &amp; Policy Blueprints</h1>
-          <p>
-            Extensive research contributions published in internationally
-            renowned journals, conferences, and national AI &amp; cybersecurity
-            policy blueprints.
-          </p>
-        </div>
-      </section>
+      <PageBanner title="Publications" crumbs={[{ label: "Publications" }]} />
 
       <section className="section">
         <div className="container">

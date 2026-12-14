@@ -12,7 +12,6 @@ import ResearchDetail from './pages/ResearchDetail'
 import Projects from './pages/Projects'
 import Publications from './pages/Publications'
 import Placements from './pages/Placements'
-import Speakers from './pages/Speakers'
 import NewsEvents from './pages/NewsEvents'
 import Contact from './pages/Contact'
 import AdminLogin from './pages/AdminLogin'
@@ -52,7 +51,6 @@ function AppLayout() {
             <Route path="/projects" element={<Projects />} />
             <Route path="/publications" element={<Publications />} />
             <Route path="/placements" element={<Placements />} />
-            <Route path="/speakers" element={<Speakers />} />
             <Route path="/news-events" element={<NewsEvents />} />
             <Route path="/contact" element={<Contact />} />
             {/* Admin login — hidden from public nav */}

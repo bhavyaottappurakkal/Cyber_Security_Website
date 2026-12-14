@@ -16,15 +16,14 @@ const NAV_ITEMS = [
 
 const DROPDOWN_MENUS = {
   about: [
-    { title: 'About the Centre', path: '/about' },
+    { title: 'About', path: '/about' },
     { title: 'Leadership', path: '/leadership' },
     { title: 'Vision & Mission', path: '/about#vision-mission' },
   ],
   'research-projects': [
-    { title: 'Funded Projects & Grants', path: '/projects' },
-    { title: 'Research Verticals', path: '/research' },
-    { title: 'Publications & Patents', path: '/publications' },
-    { title: 'Research Labs & Testbeds', path: '/research' },
+    { title: 'Projects', path: '/projects' },
+    { title: 'Research', path: '/research' },
+    { title: 'Publications', path: '/publications' },
   ],
   academics: [
     { title: 'Undergraduate Programmes', path: '/academics/undergraduate' },
@@ -35,7 +34,6 @@ const DROPDOWN_MENUS = {
   ],
   faculty: [
     { title: 'Faculty & Researchers', path: '/leadership#core-faculty' },
-    { title: 'Distinguished Speakers', path: '/speakers' },
   ],
   'news-events': [
     { title: 'Latest News', path: '/news-events' },

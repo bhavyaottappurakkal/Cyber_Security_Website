@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
+import PageBanner from "../components/PageBanner";
 import { RESEARCH_AREAS, RESEARCH_CATEGORIES } from "../data/researchData";
 import "./Research.css";
 
@@ -13,14 +14,11 @@ export default function Research() {
 
   return (
     <div className="research-page">
+      <PageBanner title="Research" crumbs={[{ label: "Research" }]} />
+
       <section className="section section-alt">
         <div className="container">
           <div className="research-top-bar">
-            <div className="section-header" style={{ marginBottom: 0 }}>
-              <span className="section-label">Research Focus Areas</span>
-              <h2 className="section-title">Our Areas of Research</h2>
-            </div>
-
             <div
               className="research-filters"
               role="tablist"
@@ -53,20 +51,11 @@ export default function Research() {
               >
                 <div className="rdc-media">
                   <img src={area.image} alt={area.title} loading="lazy" />
-                  <span className="rdc-badge">{area.category}</span>
                 </div>
 
                 <div className="rdc-body">
                   <h3 className="rdc-title">{area.title}</h3>
                   <p className="rdc-desc">{area.shortDesc}</p>
-
-                  <div className="rdc-tags">
-                    {area.keyAreas.slice(0, 3).map((tag) => (
-                      <span key={tag} className="rdc-tag">
-                        {tag}
-                      </span>
-                    ))}
-                  </div>
 
                   <span className="rdc-cta">Explore research →</span>
                 </div>

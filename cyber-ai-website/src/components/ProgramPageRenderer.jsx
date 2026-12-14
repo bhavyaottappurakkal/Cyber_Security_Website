@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import { Link, useLocation } from "react-router-dom";
+import PageBanner from "./PageBanner";
 import { useProgramPageData } from "../data/programPagesData";
 import { resolveMediaUrl } from "../utils/mediaStore";
 import "../pages/Academics.css";
@@ -176,98 +177,37 @@ export default function ProgramPageRenderer({ programKey }) {
       }`}
       style={customStyle}
     >
-      {/* 1. Breadcrumbs */}
-      <div className="cmu-sub-breadcrumbs">
-        <div className="cmu-sub-wrap">
-          <Link to="/">Home</Link>
-          <span className="cmu-crumb-sep">/</span>
-          {programKey === "leadership" || programKey === "about" ? (
-            <>
-              <span>Who We Are</span>
-              <span className="cmu-crumb-sep">/</span>
-            </>
-          ) : programKey !== "internships" && programKey !== "placements" ? (
-            <>
-              <span>Academics</span>
-              <span className="cmu-crumb-sep">/</span>
-            </>
-          ) : null}
-          <span className="cmu-crumb-current">{page.breadcrumbLabel}</span>
-        </div>
-      </div>
+      {/* 1. Compact Unified Page Banner */}
+      <PageBanner
+        title={hero?.title || page.breadcrumbLabel}
+        crumbs={[
+          ...(programKey === "leadership" || programKey === "about"
+            ? [{ label: "Who We Are" }]
+            : programKey !== "internships" && programKey !== "placements"
+            ? [{ label: "Academics", to: "/academics" }]
+            : []),
+          { label: page.breadcrumbLabel },
+        ]}
+      />
 
-      {/* 2. Hero Banner */}
-      {hero?.enabled !== false && (
-        isLancaster ? (
-          <>
-            <section className="lan-hero">
-              {heroImg && (
-                <img
-                  src={heroImg}
-                  alt={hero.imageAlt || hero.title}
-                  className="lan-hero-bg"
-                />
-              )}
-              <div className="lan-hero-scrim" />
-              <div className="cmu-sub-wrap lan-hero-wrap">
-                <div className="lan-hero-box">
-                  {hero.eyebrow && <span className="lan-hero-eyebrow">{hero.eyebrow}</span>}
-                  <h1 className="lan-hero-h1">{hero.title}</h1>
-                  {hero.lead && <p className="lan-hero-lead">{hero.lead}</p>}
-                  {hero.body && <p className="lan-hero-body">{hero.body}</p>}
-                  <div className="lan-hero-actions">
-                    <a
-                      href="https://www.amrita.edu/admissions/btech/"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="lan-btn lan-btn--white"
-                    >
-                      Apply for Admissions →
+      {/* Quick-Jump Navigation Strip for UG */}
+      {isLancaster && (
+        <nav className="lan-jump-bar" aria-label="On this page">
+          <div className="cmu-sub-wrap lan-jump-inner">
+            <div className="lan-jump-links">
+              {(bands || [])
+                .filter((b) => !b.hidden && b.title && b.domId !== "curriculum" && b.layout !== "curriculum")
+                .map((b) => {
+                  const targetId = b.domId || b.cards?.[0]?.domId || b.id;
+                  return (
+                    <a key={b.id} href={`#${targetId}`} className="lan-jump-link">
+                      {b.title.split(":")[0]}
                     </a>
-                    <a href="#curriculum" className="lan-btn lan-btn--ghost">
-                      Explore Curriculum ↓
-                    </a>
-                  </div>
-                </div>
-              </div>
-            </section>
-
-            {/* Quick-Jump Navigation Strip */}
-            <nav className="lan-jump-bar" aria-label="On this page">
-              <div className="cmu-sub-wrap lan-jump-inner">
-                <div className="lan-jump-links">
-                  {(bands || [])
-                    .filter((b) => !b.hidden && b.title && b.domId !== "curriculum" && b.layout !== "curriculum")
-                    .map((b) => {
-                      const targetId = b.domId || b.cards?.[0]?.domId || b.id;
-                      return (
-                        <a key={b.id} href={`#${targetId}`} className="lan-jump-link">
-                          {b.title.split(":")[0]}
-                        </a>
-                      );
-                    })}
-                </div>
-              </div>
-            </nav>
-          </>
-        ) : (
-          <section className={`cmu-prog-hero ${isLightHero ? "cmu-prog-hero--light" : ""}`}>
-            {heroImg && (
-              <img
-                src={heroImg}
-                alt={hero.imageAlt || hero.title}
-                className="cmu-prog-hero-bg"
-              />
-            )}
-            <div className="cmu-prog-hero-scrim" />
-            <div className="cmu-sub-wrap cmu-prog-hero-inner">
-              {hero.eyebrow && <span className="cmu-prog-eyebrow">{hero.eyebrow}</span>}
-              <h1 className="cmu-sub-h1">{hero.title}</h1>
-              {hero.lead && <p className="cmu-sub-lead">{hero.lead}</p>}
-              {hero.body && <p className="cmu-sub-body">{hero.body}</p>}
+                  );
+                })}
             </div>
-          </section>
-        )
+          </div>
+        </nav>
       )}
 
       {/* 3. Visual Feature Split Band */}

@@ -1,5 +1,6 @@
 import { useEffect } from "react";
 import { Link, useLocation } from "react-router-dom";
+import PageBanner from "../components/PageBanner";
 import "./About.css";
 
 export const DEFAULT_ABOUT_CONTENT = {
@@ -61,28 +62,14 @@ export default function About() {
 
   return (
     <div className="about-page">
-      {/* Breadcrumbs */}
-      <div className="about-breadcrumbs">
-        <div className="about-shell">
-          <Link to="/">Home</Link>
-          <span className="about-crumb-sep">/</span>
-          <span>Who We Are</span>
-          <span className="about-crumb-sep">/</span>
-          <span className="about-crumb-current">About Us</span>
-        </div>
-      </div>
+      <PageBanner
+        title="About Us"
+        crumbs={[{ label: "Who We Are" }, { label: "About Us" }]}
+      />
 
-      {/* 1. MIT-Inspired Editorial Intro + Full-Width Lab Photo */}
-      <section className="about-hero">
+      {/* 1. Full-Width Lab Photo */}
+      <section className="about-hero" style={{ paddingTop: "40px" }}>
         <div className="about-shell">
-          <div className="about-hero-header">
-            <p className="about-overline">Who We Are · About the Centre</p>
-            <h1 className="about-hero-title">
-              Advancing cybersecurity research and education to protect digital
-              assets of public and national importance.
-            </h1>
-          </div>
-
           <figure className="about-hero-figure">
             <div className="about-hero-photo-wrap">
               <img

@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import PageBanner from "../components/PageBanner";
 import "./Home.css";
 
 export const DEFAULT_ACADEMICS_CONTENT = {
@@ -40,16 +41,7 @@ const academicPathways = [
 export default function Academics() {
   return (
     <div className="sitesgo-home">
-      <section className="page-hero">
-        <div className="container page-hero-content">
-          <span className="page-hero-label">Academic Pathways</span>
-          <h1>Learn in a centre where research is part of the experience.</h1>
-          <p>
-            Choose an academic route connected to real cybersecurity work,
-            technical communities and expert mentorship.
-          </p>
-        </div>
-      </section>
+      <PageBanner title="Academics" crumbs={[{ label: "Academics" }]} />
 
       <section className="sg-programmes" id="academics">
         <div className="sg-shell">

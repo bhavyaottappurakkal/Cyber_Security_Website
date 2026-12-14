@@ -23,8 +23,6 @@ const REVEAL_SELECTOR = [
   '.whitepaper-card',
   '.news-item',
   '.event-card',
-  '.speakers-filter',
-  '.speaker-card',
   '.contact-info',
   '.contact-info-card',
   '.map-placeholder',

@@ -1,4 +1,5 @@
 import { Link, Navigate, useParams } from "react-router-dom";
+import PageBanner from "../components/PageBanner";
 import { RESEARCH_AREAS } from "../data/researchData";
 import "./Research.css";
 
@@ -19,25 +20,16 @@ export default function ResearchDetail() {
 
   return (
     <div className="research-detail-page">
-      {/* Breadcrumbs */}
-      <div className="rd-breadcrumbs">
-        <div className="container">
-          <Link to="/">Home</Link>
-          <span className="rd-crumb-sep">/</span>
-          <Link to="/research">Research</Link>
-          <span className="rd-crumb-sep">/</span>
-          <span className="rd-crumb-current">{area.title}</span>
-        </div>
-      </div>
+      <PageBanner
+        title={area.title}
+        crumbs={[{ label: "Research", to: "/research" }, { label: area.title }]}
+      />
 
       {/* Main Split: Description on Left + Related AI Image on Right */}
       <section className="rd-main-section">
         <div className="container">
           <div className="rd-split">
             <div className="rd-copy">
-              <span className="rd-category-pill">{area.category}</span>
-              <h1 className="rd-title">{area.title}</h1>
-              <p className="rd-lead">{area.shortDesc}</p>
               <p className="rd-full-desc">{area.fullDesc}</p>
 
               <div className="rd-key-areas">
@@ -85,7 +77,6 @@ export default function ResearchDetail() {
               >
                 <div className="rdc-media">
                   <img src={item.image} alt={item.title} loading="lazy" />
-                  <span className="rdc-badge">{item.category}</span>
                 </div>
                 <div className="rdc-body">
                   <h3 className="rdc-title">{item.title}</h3>

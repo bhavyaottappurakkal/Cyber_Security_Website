@@ -130,8 +130,36 @@
 .sg-approach-media::after { content: ''; position: absolute; right: 0; bottom: 0; width: 72%; height: 73%; border-radius: 10px; background: var(--sg-lime); }
 .sg-approach-media img { position: relative; z-index: 1; width: 100%; min-height: 430px; border-radius: 9px; object-fit: cover; filter: saturate(.76); }
 .sg-approach-copy > p:not(.sg-overline) { margin: 23px 0 0; color: var(--sg-body); font-size: 1rem; line-height: 1.78; }
-.sg-approach-list { display: grid; gap: 9px; margin: 28px 0 0; }
-.sg-approach-list span { display: flex; align-items: center; min-height: 45px; padding: 10px 13px; border-left: 3px solid #92c44a; color: #354051; background: #f7f8f4; font-size: .92rem; font-weight: 750; }
+.sg-approach-list { display: grid; gap: 10px; margin: 28px 0 0; }
+.sg-approach-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 48px;
+  padding: 11px 16px;
+  border-left: 3px solid #92c44a;
+  border-radius: 0 8px 8px 0;
+  color: #181a1f;
+  background: #f5f7f1;
+  font-size: .95rem;
+  font-weight: 750;
+  text-decoration: none;
+  transition: background .18s ease, transform .18s ease, color .18s ease;
+}
+.sg-approach-item svg {
+  width: 21px;
+  height: 21px;
+  color: #181a1f;
+  flex-shrink: 0;
+}
+.sg-approach-item:hover {
+  background: #eaf2de;
+  color: #0c5e73;
+  transform: translateX(4px);
+}
+.sg-approach-item:hover svg {
+  color: #0c5e73;
+}
 .sg-approach-copy .sg-button { margin-top: 27px; }
 
 /* Programmes */

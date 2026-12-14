@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import PageBanner from "../components/PageBanner";
 import { resolveMediaUrl } from "../utils/mediaStore";
 import "./NewsEvents.css";
 
@@ -156,16 +157,7 @@ export default function NewsEvents() {
   return (
     <div className="news-page">
       {!cms.heroHidden && (
-        <section className="page-hero">
-          <div className="container page-hero-content">
-            <span className="page-hero-label">News &amp; Events</span>
-            <h1>News &amp; Events</h1>
-            <p>
-              Stay updated with the latest research breakthroughs, achievements,
-              and upcoming events at the Center.
-            </p>
-          </div>
-        </section>
+        <PageBanner title="News & Events" crumbs={[{ label: "News & Events" }]} />
       )}
 
       {/* Latest News */}

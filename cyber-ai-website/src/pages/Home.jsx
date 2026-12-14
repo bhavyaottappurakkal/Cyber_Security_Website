@@ -54,27 +54,6 @@ const valueCards = [
   },
 ]
 
-const programmes = [
-  {
-    title: 'B.Tech. CSE (Cyber Security)',
-    text: 'Build strong computing foundations and apply them through labs, research communities and practical security work.',
-    path: '/academics/undergraduate',
-    image: '/ug-program.jpg',
-  },
-  {
-    title: 'Postgraduate Cybersecurity',
-    text: 'Advance through systems security, cloud defence, cryptography and research-intensive programmes.',
-    path: '/academics/postgraduate',
-    image: '/cybersecurity-lab.jpg',
-  },
-  {
-    title: 'Amrita Online MCA',
-    text: 'A flexible, UGC-entitled cybersecurity pathway for learners and working professionals worldwide.',
-    path: '/academics/online-mca',
-    image: '/campus-life.jpg',
-  },
-]
-
 const collaborators = [
   {
     name: 'DST',
@@ -286,39 +265,49 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="sg-approach" id="funding">
+      <section className="sg-approach" id="academics">
         <div className="sg-shell sg-approach-grid">
           <div className="sg-approach-media sg-reveal">
-            <img src="/sample_hero_img.jpg" alt="Research team collaboration" />
+            <img src="/sample_hero_img.jpg" alt="Cybersecurity students collaborating" />
           </div>
           <div className="sg-approach-copy sg-reveal" data-reveal-delay="1">
-            <p className="sg-overline">A collaborative research model</p>
-            <h2>Good research travels further when people build it together.</h2>
-            <p>We work across disciplines and alongside government, industry and academic partners to create secure technology, stronger evidence and useful outcomes.</p>
+            <p className="sg-overline">Academic programs</p>
+            <h2>Cybersecurity<br />Programs</h2>
+            <p>Undergraduate, postgraduate, doctoral, and online programs in cybersecurity and related fields.</p>
             <div className="sg-approach-list">
-              <span>Government &amp; national research partnerships</span>
-              <span>Industry-led technical challenges</span>
-              <span>Student research communities &amp; labs</span>
-            </div>
-            <Link to="/academics" className="sg-button sg-button--dark">Explore academics</Link>
-          </div>
-        </div>
-      </section>
-
-      <section className="sg-programmes" id="academics">
-        <div className="sg-shell">
-          <div className="sg-programmes-heading sg-reveal">
-            <p className="sg-overline">Academic pathways</p>
-            <h2>Learn in a centre where research is part of the experience.</h2>
-            <p>Choose an academic route connected to real cybersecurity work, technical communities and expert mentorship.</p>
-          </div>
-          <div className="sg-programme-grid">
-            {programmes.map((programme, index) => (
-              <Link to={programme.path} className="sg-programme-card sg-reveal" data-reveal-delay={String(index + 1)} key={programme.title}>
-                <img src={programme.image} alt="" />
-                <div><h3>{programme.title}</h3><p>{programme.text}</p><span>Explore programme</span></div>
+              <Link to="/academics/undergraduate" className="sg-approach-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <path d="m2 10 10-5 10 5-10 5-10-5Z" />
+                  <path d="M6 12v5c3 2 9 2 12 0v-5" />
+                  <path d="M22 10v6" />
+                </svg>
+                <span>Undergraduate Programs</span>
               </Link>
-            ))}
+              <Link to="/academics/postgraduate" className="sg-approach-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <path d="m12 3 9 4.5-9 4.5-9-4.5L12 3Z" />
+                  <path d="m3 12 9 4.5 9-4.5" />
+                  <path d="m3 16.5 9 4.5 9-4.5" />
+                </svg>
+                <span>Postgraduate Programs</span>
+              </Link>
+              <Link to="/academics/phd" className="sg-approach-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <path d="M9 3h6" />
+                  <path d="M10 3v6l-5.2 9.4A2 2 0 0 0 6.5 21h11a2 2 0 0 0 1.7-2.6L14 9V3" />
+                  <path d="M7.5 15h9" />
+                </svg>
+                <span>Doctoral Programs</span>
+              </Link>
+              <Link to="/academics/online-mca" className="sg-approach-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <rect x="3" y="4" width="18" height="12" rx="2" />
+                  <path d="M2 20h20" />
+                </svg>
+                <span>Online Degree Programs</span>
+              </Link>
+            </div>
+            <Link to="/academics" className="sg-button sg-button--dark">Explore Programs →</Link>
           </div>
         </div>
       </section>

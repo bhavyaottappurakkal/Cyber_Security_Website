@@ -1181,7 +1181,7 @@ export const DEFAULT_PROGRAM_PAGES = {
     accentColor: "#c59b27",
     breadcrumbLabel: "Leadership",
     hero: {
-      enabled: false,
+      enabled: true,
       eyebrow: "Who We Are · Chancellor & Visionary Leadership",
       title: "Leadership",
       lead: "Guided by the compassionate vision of Sri Mata Amritanandamayi Devi (Amma), Chancellor of Amrita Vishwa Vidyapeetham — uniting frontier scientific excellence with universal human values.",

@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import PageBanner from '../components/PageBanner'
 import { useContactContent } from '../data/contactData'
 import './Contact.css'
 
@@ -66,6 +67,9 @@ export default function Contact() {
 
   return (
     <div className="contact-page">
+      {!contact.hiddenSections?.hero && (
+        <PageBanner title="Contact Us" crumbs={[{ label: 'Contact Us' }]} />
+      )}
       {!contact.hiddenSections?.contactMain && (
       <section className="section">
         <div className="container contact-layout">
