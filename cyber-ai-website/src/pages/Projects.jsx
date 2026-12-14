@@ -34,7 +34,6 @@ const projects = [
     title: "Advanced Threat Collection Platforms",
     desc: "Designing threat intelligence and malware capture systems to monitor and analyze evolving cyber threats. Builds comprehensive threat databases for proactive defense and research.",
     tags: ["Threat Intelligence", "Malware", "Defense"],
-    icon: "🔍",
   },
   {
     id: 6,
@@ -78,7 +77,11 @@ export default function Projects() {
         <div className="container page-hero-content">
           <span className="page-hero-label">Projects &amp; White Papers</span>
           <h1>Research Projects &amp; Policy Blueprints</h1>
-          <p>Content will be updated soon.</p>
+          <p>
+            Funded research initiatives, security platforms, and policy
+            blueprints advancing trustworthy AI and resilient digital
+            infrastructure.
+          </p>
         </div>
       </section>
 
@@ -94,7 +97,9 @@ export default function Projects() {
             {projects.map((p) => (
               <div key={p.id} className="project-detail-card">
                 <div className="pdc-top">
-                  <div className="pdc-proj-icon">{p.icon}</div>
+                  <span className="roc-num" style={{ marginBottom: 0 }}>
+                    {String(p.id).padStart(2, "0")}
+                  </span>
                   <div className="pdc-tags">
                     {p.tags.map((t, i) => (
                       <span key={i} className="badge badge-blue">
@@ -115,7 +120,7 @@ export default function Projects() {
       <section className="section section-alt">
         <div className="container">
           <div className="section-header">
-            <span className="section-label">Policy & Research</span>
+            <span className="section-label">Policy &amp; Research</span>
             <h2 className="section-title">
               White Papers &amp; Policy Blueprints
             </h2>
@@ -129,7 +134,6 @@ export default function Projects() {
           <div className="whitepapers-list">
             {whitepapers.map((w, i) => (
               <div key={i} className="whitepaper-card">
-                <div className="wp-icon">{w.icon}</div>
                 <div className="wp-content">
                   <span className="badge badge-gold">
                     White Paper · {w.year}
@@ -139,46 +143,6 @@ export default function Projects() {
                 </div>
               </div>
             ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Collaboration CTA */}
-      <section className="section section-dark">
-        <div
-          className="container"
-          style={{ textAlign: "center", maxWidth: "700px", margin: "0 auto" }}
-        >
-          <h2>Collaborate on Research</h2>
-          <p
-            style={{
-              color: "rgba(255,255,255,0.65)",
-              marginTop: "12px",
-              fontSize: "1.05rem",
-            }}
-          >
-            Interested in partnering with us on research projects or
-            contributing to our white paper initiatives? We welcome
-            collaboration from industry, government, and academia.
-          </p>
-          <div
-            style={{
-              display: "flex",
-              gap: "16px",
-              justifyContent: "center",
-              flexWrap: "wrap",
-              marginTop: "32px",
-            }}
-          >
-            <a
-              href="mailto:cyber@am.amrita.edu"
-              className="btn btn-primary btn-lg"
-            >
-              Propose Collaboration
-            </a>
-            <a href="/contact" className="btn btn-secondary btn-lg">
-              Contact Us
-            </a>
           </div>
         </div>
       </section>

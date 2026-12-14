@@ -55,7 +55,7 @@ function CurriculumTabs({ years }) {
         ))}
       </div>
 
-      <div key={currentYear.id || safeIdx} className="cmu-col2-grid cmu-curr-slide">
+      <div key={currentYear.id || activeIdx} className="cmu-col2-grid cmu-curr-slide">
         {(currentYear.semesters || []).map((sem, sIdx) => (
           <div
             key={sem.id || sem.title}
@@ -232,13 +232,12 @@ export default function ProgramPageRenderer({ programKey }) {
               </div>
             </section>
 
-            {/* Lancaster Quick-Jump Navigation Strip */}
+            {/* Quick-Jump Navigation Strip */}
             <nav className="lan-jump-bar" aria-label="On this page">
               <div className="cmu-sub-wrap lan-jump-inner">
-               
                 <div className="lan-jump-links">
                   {(bands || [])
-                    .filter((b) => !b.hidden && b.title)
+                    .filter((b) => !b.hidden && b.title && b.domId !== "curriculum" && b.layout !== "curriculum")
                     .map((b) => {
                       const targetId = b.domId || b.cards?.[0]?.domId || b.id;
                       return (

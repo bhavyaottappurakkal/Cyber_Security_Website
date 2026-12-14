@@ -227,14 +227,14 @@ export default function NewsEvents() {
         </section>
       )}
 
-      {/* Flagship Events */}
+      {/* Events */}
       {!cms.eventsHidden && (
-        <section className="section section-alt">
+        <section className="section section-alt" id="events">
           <div className="container">
             <div className="section-header">
-              <span className="section-label">Flagship Initiatives</span>
+              <span className="section-label">Events</span>
               <h2 className="section-title">
-                Flagship Events &amp; Student Initiatives
+                Events &amp; Student Initiatives
               </h2>
               <div className="divider"></div>
               <p className="section-subtitle">

@@ -2,9 +2,11 @@ import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-route
 import Navbar from './components/Navbar'
 import Footer from './components/Footer'
 import ScrollToTop from './components/ScrollToTop'
+import ScrollRevealManager from './components/ScrollRevealManager'
 import OnePage from './pages/OnePage'
 import About from './pages/About'
 import Academics from './pages/Academics'
+import Undergraduate from './pages/Undergraduate'
 import Research from './pages/Research'
 import Projects from './pages/Projects'
 import Publications from './pages/Publications'
@@ -30,6 +32,7 @@ function AppLayout() {
 
   return (
     <div className={hideChrome ? '' : 'app'}>
+      {!hideChrome && <ScrollRevealManager />}
       {!hideChrome && <Navbar />}
       <main className={hideChrome ? '' : `main-content${location.pathname === '/' ? ' main-content--home' : ''}`}>
         <div key={location.pathname} className={hideChrome ? '' : 'page-enter'}>
@@ -38,6 +41,7 @@ function AppLayout() {
             <Route path="/about" element={<About />} />
             <Route path="/leadership" element={<Leadership />} />
             <Route path="/academics" element={<Academics />} />
+            <Route path="/academics/undergraduate" element={<Undergraduate />} />
             <Route path="/academics/postgraduate" element={<PostGraduate />} />
             <Route path="/academics/phd" element={<PhD />} />
             <Route path="/academics/online-mca" element={<OnlineMCA />} />

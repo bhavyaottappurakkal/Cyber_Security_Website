@@ -51,7 +51,7 @@ export default function Footer() {
           <div>
             <h4 className="cmu-footer-heading">Academics</h4>
             <ul className="cmu-footer-links">
-              <li><Link to="/academics">Undergraduate</Link></li>
+              <li><Link to="/academics/undergraduate">Undergraduate</Link></li>
               <li><Link to="/academics/postgraduate">Postgraduate</Link></li>
               <li><Link to="/academics/online-mca">Online MCA</Link></li>
               <li><Link to="/academics/phd">Doctoral</Link></li>

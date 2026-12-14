@@ -1,431 +1,505 @@
-/* =====================================================
-   ABOUT PAGE — Full Redesign
-   ===================================================== */
+/* ===================================================
+   ABOUT PAGE — MIT-INSPIRED EDITORIAL LAYOUT
+   Harmonized with the Home Page Design System
+   =================================================== */
 
-/* ── Hero Banner (CMU editorial style) ── */
-.about-hero {
-  position: relative;
-  background: #f5f5f5;
-  padding: 48px 0 0;
-  overflow: hidden;
-  border-bottom: 1px solid #e0e0e0;
-}
-
-/* Wave SVG at bottom */
-.about-hero-waves {
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  height: 160px;
-  pointer-events: none;
-}
-
-.about-hero-waves svg {
-  width: 100%;
-  height: 100%;
-}
-
-/* Floating circuit dots */
-.about-hero-dots {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-}
-
-.ah-dot {
-  position: absolute;
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: #c41230;
-  opacity: 0.18;
-}
-
-.ah-dot-1  { top: 20%;  left: 8%;   width: 5px;  height: 5px; }
-.ah-dot-2  { top: 60%;  left: 12%;  width: 4px;  height: 4px; opacity: 0.18; }
-.ah-dot-3  { top: 35%;  left: 25%;  width: 3px;  height: 3px; opacity: 0.15; }
-.ah-dot-4  { top: 15%;  right: 30%; width: 5px;  height: 5px; opacity: 0.2; }
-.ah-dot-5  { top: 70%;  right: 20%; width: 4px;  height: 4px; opacity: 0.15; }
-.ah-dot-6  { top: 50%;  left: 50%;  width: 3px;  height: 3px; opacity: 0.12; }
-.ah-dot-7  { top: 80%;  left: 35%;  width: 5px;  height: 5px; opacity: 0.1; }
-.ah-dot-8  { top: 25%;  right: 10%; width: 4px;  height: 4px; opacity: 0.18; }
-
-/* Inner two-column layout */
-.about-hero-inner {
-  position: relative;
-  z-index: 1;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 40px;
-  min-height: 170px;
-  padding-bottom: 40px;
-}
-
-/* Left text */
-.about-hero-left {
-  flex: 1;
-  max-width: 580px;
-}
-
-.about-hero-label {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  font-size: 0.7rem;
-  font-weight: 800;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: #c41230;
-  margin-bottom: 14px;
-}
-
-.ah-label-line {
-  display: inline-block;
-  width: 28px;
-  height: 2px;
-  background: #c41230;
-  flex-shrink: 0;
-}
-
-.about-hero-title {
-  font-size: clamp(1.6rem, 3vw, 2.3rem);
-  font-weight: 700;
-  color: #000000;
-  line-height: 1.22;
-  margin: 0 0 18px;
-}
-
-.about-hero-teal {
-  color: #c41230;
-}
-
-.ah-title-rule {
-  width: 48px;
-  height: 4px;
-  background: #c41230;
-  border-radius: 0;
-}
-
-/* ── Shared eyebrow / rule ── */
-.aov-eyebrow {
-  display: inline-block;
-  font-size: 0.72rem;
-  font-weight: 800;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: #c41230;
-  margin-bottom: 10px;
-}
-
-.aov-eyebrow-light {
-  color: #e88292;
-}
-
-.aov-title {
-  font-size: clamp(1.6rem, 2.8vw, 2.4rem);
-  font-weight: 700;
-  color: var(--charcoal-950);
-  margin: 6px 0 14px;
-  line-height: 1.2;
-}
-
-.aov-rule {
-  width: 48px;
-  height: 4px;
-  background: #c41230;
-  border-radius: 0;
-  margin-bottom: 28px;
-}
-
-.aov-rule-light {
-  background: linear-gradient(90deg, #c41230, rgba(196, 18, 48, 0.3));
-}
-
-/* ── Overview Section ── */
-.about-overview-section {
+.about-page {
   background: #ffffff;
-  padding: 90px 0;
+  color: #181a1f;
+  font-family: 'Plus Jakarta Sans', var(--font-sans);
+  overflow-x: hidden;
 }
 
-.about-overview-inner {
-  max-width: 900px;
-}
-
-.aov-body {
-  font-size: 0.98rem;
-  color: #4d4d4d;
-  line-height: 1.8;
-  margin-bottom: 18px;
-}
-
-.aov-body strong {
-  color: #000000;
-  font-weight: 700;
-}
-
-/* ── Mission & Vision ── */
-.about-mv-section {
-  position: relative;
-  padding: 90px 0;
-  overflow: hidden;
-}
-
-.about-mv-bg {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(150deg, #0d0d0d 0%, #1a1a1a 55%, #262626 100%);
-  z-index: 0;
-}
-
-.about-mv-bg::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background-image:
-    radial-gradient(circle at 15% 80%, rgba(196, 18, 48, 0.16) 0%, transparent 50%),
-    radial-gradient(circle at 85% 20%, rgba(196, 18, 48, 0.1) 0%, transparent 50%);
-}
-
-.about-mv-inner {
-  position: relative;
-  z-index: 1;
-}
-
-.about-mv-header {
-  text-align: center;
-  margin-bottom: 52px;
-}
-
-.about-mv-header .aov-rule {
-  margin: 0 auto 0;
-}
-
-.mv-cards-row {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 28px;
-}
-
-.mv-panel {
-  position: relative;
-  border-radius: 2px;
-  padding: 46px 40px;
-  overflow: hidden;
-}
-
-.mv-panel-mission {
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  backdrop-filter: blur(4px);
-}
-
-.mv-panel-vision {
-  background: rgba(196, 18, 48, 0.12);
-  border: 1px solid rgba(196, 18, 48, 0.35);
-  backdrop-filter: blur(4px);
-}
-
-.mv-panel-accent {
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 4px;
-  background: #c41230;
-}
-
-.mv-panel-accent-teal {
-  background: #c41230;
-}
-
-.mv-panel-heading {
-  font-size: 1.55rem;
-  font-weight: 800;
-  color: #fff;
-  margin: 0 0 16px;
-}
-
-.mv-panel-text {
-  font-size: 1rem;
-  color: rgba(255, 255, 255, 0.82);
-  line-height: 1.78;
-  margin: 0;
-}
-
-.mv-specifics {
-  margin-top: 26px;
-  padding-top: 22px;
-  border-top: 1px solid rgba(255, 255, 255, 0.15);
-}
-
-.mv-specifics-label {
-  font-size: 0.78rem;
-  font-weight: 800;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: #93cfe0;
-  margin: 0 0 12px;
-}
-
-.mv-ol {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  counter-reset: mv-counter;
-}
-
-.mv-ol li {
-  counter-increment: mv-counter;
-  display: flex;
-  gap: 14px;
-  font-size: 0.9rem;
-  color: rgba(255, 255, 255, 0.78);
-  line-height: 1.6;
-}
-
-.mv-ol li::before {
-  content: counter(mv-counter, decimal-leading-zero);
-  font-size: 0.75rem;
-  font-weight: 800;
-  color: #93cfe0;
-  flex-shrink: 0;
-  margin-top: 2px;
-  min-width: 22px;
-}
-
-/* ── Inside the Center ── */
-.about-inside-section {
-  background: #fff;
-  padding: 90px 0;
-}
-
-.about-section-hd {
-  text-align: center;
-  margin-bottom: 52px;
-}
-
-.about-section-hd .aov-rule {
+.about-shell {
+  width: min(1200px, calc(100% - 48px));
   margin: 0 auto;
 }
 
-.inside-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-  gap: 24px;
+/* Breadcrumb strip */
+.about-breadcrumbs {
+  background: #fbfbf8;
+  border-bottom: 1px solid #e4e5e9;
+  padding: 13px 0;
+  font-size: 0.84rem;
+  color: #6e737d;
 }
 
-.in-card {
-  background: #f7fcfd;
-  border: 1px solid #dff0f6;
-  border-radius: 18px;
-  padding: 36px 28px;
+.about-breadcrumbs a {
+  color: #353840;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.about-breadcrumbs a:hover {
+  color: #0c5e73;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.about-crumb-sep {
+  margin: 0 9px;
+  color: #b4b9c2;
+}
+
+.about-crumb-current {
+  color: #181a1f;
+  font-weight: 800;
+}
+
+/* 1. Editorial Intro Hero + Full-Width Feature Photo (MIT-inspired) */
+.about-hero {
   position: relative;
-  transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+  padding: clamp(56px, 7vw, 92px) 0 clamp(48px, 6vw, 72px);
+  background: #fbfbf8;
+  border-bottom: 1px solid #e4e5e9;
   overflow: hidden;
 }
 
-.in-card::before {
+.about-hero::before {
   content: '';
   position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 3px;
-  background: #c41230;
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: transform 0.3s ease;
+  right: -12rem;
+  top: -12rem;
+  width: 32rem;
+  height: 32rem;
+  border-radius: 50%;
+  background: #c8f35a;
+  opacity: 0.3;
+  pointer-events: none;
 }
 
-.in-card:hover::before {
-  transform: scaleX(1);
-}
-
-.in-card:hover {
-  transform: translateY(-6px);
-  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.1);
-  border-color: #cccccc;
-}
-
-.in-card-num {
-  font-size: 2.8rem;
-  font-weight: 800;
-  color: #f2c2ca;
-  line-height: 1;
-  margin-bottom: 12px;
-  font-family: var(--font-heading, serif);
-}
-
-.in-card-title {
-  font-size: 1.1rem;
-  font-weight: 700;
-  color: #000000;
-  margin: 0 0 10px;
-}
-
-.in-card-desc {
-  font-size: 0.875rem;
-  color: #6d6e71;
-  line-height: 1.65;
-  margin: 0 0 20px;
-}
-
-.in-card-list {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
-.in-card-list li {
-  font-size: 0.82rem;
-  color: #4d4d4d;
-  font-weight: 500;
-  padding-left: 18px;
+.about-hero-header {
   position: relative;
+  z-index: 1;
+  max-width: 960px;
+  margin-bottom: clamp(36px, 4.5vw, 56px);
+}
+
+.about-overline {
+  display: inline-block;
+  margin: 0 0 16px;
+  color: #5e6a3e;
+  font-size: 0.875rem;
+  font-weight: 800;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+
+.about-hero-title {
+  margin: 0;
+  color: #181a1f;
+  font-size: clamp(2.2rem, 4.4vw, 3.85rem);
+  font-weight: 800;
+  letter-spacing: -0.055em;
+  line-height: 1.05;
+}
+
+.about-hero-figure {
+  position: relative;
+  z-index: 1;
+  margin: 0;
+}
+
+.about-hero-photo-wrap {
+  position: relative;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid #e4e5e9;
+  box-shadow: 0 20px 44px rgba(24, 26, 31, 0.08);
+}
+
+.about-hero-photo {
+  width: 100%;
+  height: clamp(280px, 40vw, 490px);
+  object-fit: cover;
+  display: block;
+  filter: saturate(0.88);
+}
+
+.about-hero-caption {
+  margin-top: 14px;
+  color: #6e737d;
+  font-size: 0.86rem;
+  font-weight: 600;
   line-height: 1.5;
 }
 
-.in-card-list li::before {
-  content: '→';
-  position: absolute;
-  left: 0;
-  color: #c41230;
+/* 2. MIT-Style Asymmetric Overview + Directory Links */
+.about-overview-section {
+  padding: clamp(72px, 8vw, 112px) 0;
+  background: #ffffff;
+}
+
+.about-overview-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(280px, 0.65fr);
+  gap: clamp(40px, 7vw, 96px);
+  align-items: start;
+}
+
+.about-overview-lead {
+  margin: 0 0 22px;
+  color: #181a1f;
+  font-size: clamp(1.22rem, 1.8vw, 1.48rem);
   font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.55;
 }
 
-/* ── Responsive ── */
-@media (max-width: 1024px) {
-  .mv-cards-row {
+.about-overview-copy p:not(.about-overview-lead) {
+  margin: 0 0 18px;
+  color: #4f535c;
+  font-size: 1.02rem;
+  line-height: 1.78;
+}
+
+.about-sidebar {
+  padding: 28px;
+  border-radius: 12px;
+  background: #f7f8f6;
+  border: 1px solid #e4e5e9;
+}
+
+.about-sidebar-heading {
+  margin: 0 0 16px;
+  color: #5e6a3e;
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+
+.about-quick-links {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.about-quick-links li {
+  border-top: 1px solid #e4e5e9;
+}
+
+.about-quick-links li:last-child {
+  border-bottom: 1px solid #e4e5e9;
+}
+
+.about-quick-links a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 4px;
+  color: #181a1f;
+  font-size: 0.96rem;
+  font-weight: 750;
+  text-decoration: none;
+  transition: color 0.16s ease, padding-left 0.16s ease;
+}
+
+.about-quick-links a:hover {
+  color: #0c5e73;
+  padding-left: 6px;
+}
+
+.about-quick-arrow {
+  color: #0c5e73;
+  font-weight: 800;
+}
+
+/* 3. Facts Strip (MIT-style institutional numbers) */
+.about-facts-strip {
+  padding: 44px 0;
+  background: #f7f8f6;
+  border-top: 1px solid #e4e5e9;
+  border-bottom: 1px solid #e4e5e9;
+}
+
+.about-facts-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.about-fact-item {
+  padding-left: 18px;
+  border-left: 3px solid #92c44a;
+}
+
+.about-fact-value {
+  display: block;
+  color: #181a1f;
+  font-size: clamp(1.8rem, 3vw, 2.5rem);
+  font-weight: 800;
+  letter-spacing: -0.05em;
+  line-height: 1.05;
+  margin-bottom: 8px;
+}
+
+.about-fact-label {
+  display: block;
+  color: #4f535c;
+  font-size: 0.9rem;
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+/* 4. Mission & Vision Split with Campus Photography */
+.about-vm-section {
+  padding: clamp(76px, 9vw, 120px) 0;
+  background: #ffffff;
+  scroll-margin-top: 72px;
+}
+
+.about-vm-header {
+  max-width: 720px;
+  margin-bottom: 48px;
+}
+
+.about-vm-header h2 {
+  margin: 0;
+  color: #181a1f;
+  font-size: clamp(2rem, 3.8vw, 3.3rem);
+  font-weight: 800;
+  letter-spacing: -0.055em;
+  line-height: 1.05;
+}
+
+.about-vm-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(320px, 0.95fr);
+  gap: clamp(36px, 6vw, 76px);
+  align-items: start;
+}
+
+.about-vm-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.about-vm-card {
+  padding: 32px;
+  border-radius: 12px;
+  border: 1px solid #e4e5e9;
+  background: #fcfcfb;
+}
+
+.about-vm-card--vision {
+  background: #f5f9f1;
+}
+
+.about-vm-badge {
+  display: inline-block;
+  margin-bottom: 12px;
+  padding: 5px 12px;
+  border-radius: 100px;
+  background: #e8f6f9;
+  border: 1px solid #b5dfe9;
+  color: #0c5e73;
+  font-size: 0.76rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.about-vm-card h3 {
+  margin: 0 0 12px;
+  color: #181a1f;
+  font-size: 1.55rem;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+}
+
+.about-vm-card > p {
+  margin: 0;
+  color: #4f535c;
+  font-size: 0.98rem;
+  line-height: 1.74;
+}
+
+.about-vision-pillars {
+  display: grid;
+  gap: 10px;
+  margin: 22px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.about-vision-pillars li {
+  display: flex;
+  gap: 12px;
+  align-items: baseline;
+  padding: 12px 14px;
+  border-radius: 8px;
+  background: #ffffff;
+  border: 1px solid #e4e5e9;
+  color: #2c3038;
+  font-size: 0.93rem;
+  font-weight: 600;
+  line-height: 1.55;
+}
+
+.about-pillar-num {
+  color: #5e6a3e;
+  font-size: 0.8rem;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+
+.about-vm-media {
+  position: relative;
+  display: grid;
+  gap: 18px;
+  padding: 0 24px 24px 0;
+}
+
+.about-vm-media::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 68%;
+  height: 54%;
+  border-radius: 12px;
+  background: #c8f35a;
+  z-index: 0;
+}
+
+.about-vm-photo-main {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 310px;
+  object-fit: cover;
+  border-radius: 12px;
+  border: 1px solid #e4e5e9;
+  filter: saturate(0.86);
+}
+
+.about-vm-photo-secondary {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  border-radius: 12px;
+  border: 1px solid #e4e5e9;
+  filter: saturate(0.86);
+}
+
+/* 5. Explore Further — Photo Story Cards */
+.about-stories-section {
+  padding: clamp(72px, 8vw, 112px) 0;
+  background: #f7f8f6;
+  border-top: 1px solid #e4e5e9;
+}
+
+.about-stories-heading {
+  max-width: 720px;
+  margin-bottom: 42px;
+}
+
+.about-stories-heading h2 {
+  margin: 0;
+  color: #181a1f;
+  font-size: clamp(1.9rem, 3.5vw, 3rem);
+  font-weight: 800;
+  letter-spacing: -0.055em;
+  line-height: 1.06;
+}
+
+.about-stories-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.about-story-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 10px;
+  border: 1px solid #e4e5e9;
+  background: #ffffff;
+  color: #181a1f;
+  text-decoration: none;
+  transition: transform 0.22s ease, box-shadow 0.22s ease;
+}
+
+.about-story-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 18px 35px rgba(24, 26, 31, 0.1);
+}
+
+.about-story-card img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  filter: saturate(0.82);
+  transition: transform 0.35s ease;
+}
+
+.about-story-card:hover img {
+  transform: scale(1.045);
+}
+
+.about-story-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: 26px;
+}
+
+.about-story-body h3 {
+  margin: 0;
+  font-size: 1.32rem;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 1.15;
+}
+
+.about-story-body p {
+  margin: 12px 0 0;
+  color: #4f535c;
+  font-size: 0.93rem;
+  line-height: 1.65;
+}
+
+.about-story-body span {
+  margin-top: auto;
+  padding-top: 20px;
+  color: #0c5e73;
+  font-size: 0.9rem;
+  font-weight: 800;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+@media (max-width: 960px) {
+  .about-overview-grid,
+  .about-vm-layout {
     grid-template-columns: 1fr;
-    gap: 20px;
+  }
+  .about-facts-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .about-stories-grid {
+    grid-template-columns: 1fr;
   }
 }
 
-@media (max-width: 680px) {
-  .about-hero {
-    padding: 36px 0 0;
+@media (max-width: 600px) {
+  .about-shell {
+    width: min(100% - 32px, 1200px);
   }
-
-  .about-hero-inner {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 24px;
-    padding-bottom: 24px;
-  }
-
-  .mv-panel {
-    padding: 32px 24px;
-  }
-
-  .inside-grid {
+  .about-facts-grid {
     grid-template-columns: 1fr;
+  }
+  .about-vm-card {
+    padding: 24px;
+  }
+  .about-vm-media {
+    padding: 0 16px 16px 0;
   }
 }

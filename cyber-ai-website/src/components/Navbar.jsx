@@ -6,7 +6,7 @@ const SECTION_IDS = ['home', 'news', 'feature', 'faculty', 'academics']
 
 const NAV_ITEMS = [
   { key: 'home', label: 'Home', targetId: 'home' },
-  { key: 'about', label: 'The Centre', targetId: 'feature', hasMenu: true },
+  { key: 'about', label: 'Who We Are', targetId: 'feature', hasMenu: true },
   { key: 'research-projects', label: 'Research & Projects', targetId: 'research-projects', hasMenu: true },
   { key: 'academics', label: 'Academics', targetId: 'academics', hasMenu: true },
   { key: 'faculty', label: 'People', targetId: 'faculty', hasMenu: true },
@@ -27,22 +27,19 @@ const DROPDOWN_MENUS = {
     { title: 'Research Labs & Testbeds', path: '/research' },
   ],
   academics: [
-    { title: 'Undergraduate Programmes', path: '/academics' },
+    { title: 'Undergraduate Programmes', path: '/academics/undergraduate' },
     { title: 'Postgraduate Programme', path: '/academics/postgraduate' },
     { title: 'Amrita Online', path: '/academics/online-mca' },
     { title: 'PhD Programme', path: '/academics/phd' },
     { title: 'Placements', path: '/placements' },
   ],
   faculty: [
-    { title: 'Leadership', path: '/leadership' },
-    { title: 'Faculty & Researchers', targetId: 'faculty' },
-    { title: 'Research Scholars', targetId: 'faculty' },
-    { title: 'Student Communities', targetId: 'faculty' },
+    { title: 'Faculty & Researchers', path: '/leadership#core-faculty' },
+    { title: 'Distinguished Speakers', path: '/speakers' },
   ],
   'news-events': [
-    { title: 'Latest News', targetId: 'news' },
-    { title: 'Upcoming Events', targetId: 'events' },
-    { title: 'Seminars & Colloquia', targetId: 'news' },
+    { title: 'Latest News', path: '/news-events' },
+    { title: 'Events', path: '/news-events#events' },
   ],
 }
 

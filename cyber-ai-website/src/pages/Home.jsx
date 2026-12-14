@@ -58,7 +58,7 @@ const programmes = [
   {
     title: 'B.Tech. CSE (Cyber Security)',
     text: 'Build strong computing foundations and apply them through labs, research communities and practical security work.',
-    path: '/academics',
+    path: '/academics/undergraduate',
     image: '/ug-program.jpg',
   },
   {
@@ -75,7 +75,50 @@ const programmes = [
   },
 ]
 
-const partnerNames = ['DST', 'MeitY', 'ISRO', 'DRDO', 'TIFAC', 'CORE Centre', 'team bi0s', 'amFOSS']
+const collaborators = [
+  {
+    name: 'DST',
+    fullName: 'Department of Science & Technology, Government of India',
+    logo: '/logos/dst.png',
+    url: 'https://dst.gov.in/',
+  },
+  {
+    name: 'MeitY',
+    fullName: 'Ministry of Electronics and Information Technology',
+    logo: '/logos/meity.svg',
+    url: 'https://www.meity.gov.in/',
+  },
+  {
+    name: 'ISRO',
+    fullName: 'Indian Space Research Organisation',
+    logo: '/logos/isro.svg',
+    url: 'https://www.isro.gov.in/',
+  },
+  {
+    name: 'DRDO',
+    fullName: 'Defence Research and Development Organisation',
+    logo: '/logos/drdo.png',
+    url: 'https://www.drdo.gov.in/',
+  },
+  {
+    name: 'TIFAC',
+    fullName: 'Technology Information, Forecasting and Assessment Council',
+    logo: '/logos/tifac.png',
+    url: 'https://dst.gov.in/autonomousstinstitutions/technology-information-forecasting-and-assessment-council-tifac',
+  },
+  {
+    name: 'team bi0s',
+    fullName: 'team bi0s — Cybersecurity & CTF Research Team',
+    logo: '/logos/team-bi0s.png',
+    url: 'https://bi0s.in/',
+  },
+  {
+    name: 'amFOSS',
+    fullName: 'amFOSS — Amrita Free and Open Source Software Club',
+    logo: '/logos/amfoss.png',
+    url: 'https://amfoss.in/',
+  },
+]
 
 function SliderControl({ direction, onClick }) {
   return (
@@ -101,22 +144,45 @@ export default function Home() {
   }, [paused])
 
   useEffect(() => {
-    const revealItems = homeRef.current?.querySelectorAll('.sg-reveal')
-    if (!revealItems?.length) return undefined
+    const root = homeRef.current
+    const revealItems = root?.querySelectorAll('.sg-reveal')
+    if (!root || !revealItems?.length) return undefined
+
+    const reveal = (el) => {
+      el.setAttribute('data-revealed', 'true')
+    }
+
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      revealItems.forEach(reveal)
+      return undefined
+    }
+
+    root.classList.add('has-scroll-reveal')
 
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
-          if (!entry.isIntersecting) return
-          entry.target.classList.add('is-visible')
+          if (!entry.isIntersecting && entry.boundingClientRect.top > window.innerHeight) return
+          reveal(entry.target)
           observer.unobserve(entry.target)
         })
       },
-      { rootMargin: '0px 0px -12% 0px', threshold: 0.1 },
+      { rootMargin: '0px 0px -40px 0px', threshold: 0.01 },
     )
 
-    revealItems.forEach((item) => observer.observe(item))
-    return () => observer.disconnect()
+    revealItems.forEach((item) => {
+      const rect = item.getBoundingClientRect()
+      if (rect.top < window.innerHeight * 0.94) {
+        reveal(item)
+      } else {
+        observer.observe(item)
+      }
+    })
+
+    return () => {
+      observer.disconnect()
+      root.classList.remove('has-scroll-reveal')
+    }
   }, [])
 
   const moveSlide = (direction) => {
@@ -126,11 +192,6 @@ export default function Home() {
   return (
     <main className="sitesgo-home" ref={homeRef}>
       <section className="sg-hero sg-reference-hero" id="home" ref={heroRef}>
-        <div
-          className="sg-reference-art"
-          role="img"
-          aria-label="Researchers working in an advanced cybersecurity laboratory"
-        />
         <HeroNetworkOverlay containerRef={heroRef} />
         <div className="sg-shell sg-reference-grid">
           <div className="sg-hero-copy sg-reveal">
@@ -139,23 +200,33 @@ export default function Home() {
             <p className="sg-hero-statement">Rigorous engineering, hands-on research and a campus that shapes character as much as careers.</p>
           </div>
 
-          <div className="sg-hero-collage sg-reveal" data-reveal-delay="1" aria-label="Research at Amrita">
-            <div className="sg-collage-shape sg-collage-shape--one" />
-            <img className="sg-collage-main" src="/cybersecurity-lab.jpg" alt="Cybersecurity research laboratory" />
-            <div className="sg-collage-card">
-              <img src="/amrita-cyber-logo.jpg" alt="Amrita Cybersecurity" />
-              <span>Research · education · impact</span>
-            </div>
-            <img className="sg-collage-small" src="/hero-students.jpg" alt="Students collaborating" />
+          <div className="sg-hero-animation-wrap" aria-label="AI and Cybersecurity Research Architecture">
+            <img
+              className="sg-hero-animation"
+              src="/hero-animation-poster.jpg"
+              alt="AI and Cybersecurity neural network architecture, security shields, and research ecosystem"
+            />
           </div>
         </div>
       </section>
 
-      <section className="sg-partners" aria-label="Research ecosystem">
-        <div className="sg-partners-heading sg-reveal">Part of a connected research ecosystem</div>
-        <div className="sg-marquee sg-reveal" data-reveal-delay="1" aria-label="Research partners and communities">
+      <section className="sg-partners" aria-label="Our Collaborators">
+        <div className="sg-partners-heading sg-reveal">Our Collaborators</div>
+        <div className="sg-marquee sg-reveal" data-reveal-delay="1" aria-label="Collaborators and research partners">
           <div className="sg-marquee-track">
-            {[...partnerNames, ...partnerNames].map((partner, index) => <span key={`${partner}-${index}`}>{partner}</span>)}
+            {[...collaborators, ...collaborators].map((partner, index) => (
+              <a
+                key={`${partner.name}-${index}`}
+                href={partner.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="sg-partner-link"
+                title={partner.fullName}
+                aria-label={`${partner.fullName} (opens in a new tab)`}
+              >
+                <img src={partner.logo} alt={partner.name} className="sg-partner-logo" />
+              </a>
+            ))}
           </div>
         </div>
       </section>
@@ -229,7 +300,7 @@ export default function Home() {
               <span>Industry-led technical challenges</span>
               <span>Student research communities &amp; labs</span>
             </div>
-            <Link to="/contact" className="sg-button sg-button--dark">Start a research conversation</Link>
+            <Link to="/academics" className="sg-button sg-button--dark">Explore academics</Link>
           </div>
         </div>
       </section>
@@ -249,13 +320,6 @@ export default function Home() {
               </Link>
             ))}
           </div>
-        </div>
-      </section>
-
-      <section className="sg-cta">
-        <div className="sg-shell sg-cta-inner">
-          <div className="sg-reveal"><p className="sg-overline">Amrita cybersecurity</p><h2>Research, learning and collaboration—built for a more secure future.</h2></div>
-          <div className="sg-reveal" data-reveal-delay="1"><p>Whether you are a researcher, partner, student or supporter, there is a way to contribute to the centre’s work.</p><div><Link to="/contact" className="sg-button sg-button--dark">Contact the centre</Link><Link to="/internships" className="sg-text-link">Explore internships</Link></div></div>
         </div>
       </section>
     </main>

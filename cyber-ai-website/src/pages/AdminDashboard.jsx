@@ -2852,7 +2852,7 @@ export default function AdminDashboard() {
                 <div className="ia-form">
                   <div className="ia-cms-section">
                     <div className="ia-cms-section-head">
-                      <h3>Flagship Events (Add / Edit / Delete / Swap / Hide / Image)</h3>
+                      <h3>Events (Add / Edit / Delete / Swap / Hide / Image)</h3>
                       <div className="ia-cms-actions">
                         <button
                           type="button"
@@ -2866,7 +2866,7 @@ export default function AdminDashboard() {
                                   eventsHidden: !data.newsEventsPage?.eventsHidden,
                                 },
                               },
-                              `Flagship Events section ${data.newsEventsPage?.eventsHidden ? "shown" : "hidden"}`
+                              `Events section ${data.newsEventsPage?.eventsHidden ? "shown" : "hidden"}`
                             )
                           }
                         >

@@ -1,30 +1,31 @@
+/* ===================================================
+   PROJECTS PAGE — HOME EDITORIAL STYLE
+   =================================================== */
+
 .projects-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
-  gap: 24px;
-}
-
-/* Project details will be published in a future update. */
-.projects-page > .section {
-  display: none;
+  gap: 18px;
 }
 
 .project-detail-card {
-  background: var(--white);
-  border: 1px solid var(--gray-200);
-  border-radius: var(--radius-xl);
+  background: #fcfcfb;
+  border: 1px solid #e4e5e9;
+  border-radius: 10px;
   padding: 30px;
-  box-shadow: var(--shadow-sm);
-  transition: var(--transition);
+  transition: transform 0.22s ease, box-shadow 0.22s ease, background 0.22s ease;
   display: flex;
   flex-direction: column;
   gap: 14px;
 }
 
+.project-detail-card:nth-child(3n + 2) { background: #f5f9f1; }
+.project-detail-card:nth-child(3n + 3) { background: #f4f8ff; }
+
 .project-detail-card:hover {
   transform: translateY(-5px);
-  box-shadow: var(--shadow-xl);
-  border-color: var(--teal-300);
+  background: #ffffff;
+  box-shadow: 0 18px 35px rgba(24, 26, 31, 0.09);
 }
 
 .pdc-top {
@@ -34,58 +35,53 @@
   gap: 12px;
 }
 
-.pdc-proj-icon { font-size: 2.2rem; }
+.pdc-proj-icon { font-size: 2rem; }
 
 .pdc-tags {
   display: flex;
-  gap: 6px;
+  gap: 7px;
   flex-wrap: wrap;
 }
 
 .pdc-proj-title {
-  font-size: 1.05rem;
-  font-weight: 700;
-  color: var(--charcoal-950);
-  line-height: 1.45;
+  font-size: 1.24rem;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  color: #181a1f;
+  line-height: 1.22;
 }
 
 .pdc-proj-desc {
-  font-size: 0.875rem;
-  color: var(--gray-500);
-  line-height: 1.65;
+  font-size: 0.95rem;
+  color: #4f535c;
+  line-height: 1.7;
 }
 
 /* White Papers */
 .whitepapers-list {
   display: flex;
   flex-direction: column;
-  gap: 24px;
+  gap: 18px;
 }
 
 .whitepaper-card {
-  background: var(--white);
-  border: 1px solid var(--gray-200);
-  border-top: 4px solid var(--logo-teal);
-  border-radius: var(--radius-2xl);
-  padding: 40px 36px;
-  box-shadow: var(--shadow-sm);
+  background: #ffffff;
+  border: 1px solid #e4e5e9;
+  border-left: 4px solid #92c44a;
+  border-radius: 12px;
+  padding: 34px 32px;
   display: flex;
-  gap: 32px;
+  gap: 28px;
   align-items: flex-start;
-  transition: var(--transition);
+  transition: transform 0.22s ease, box-shadow 0.22s ease;
 }
 
 .whitepaper-card:hover {
-  transform: translateY(-3px);
-  box-shadow: var(--shadow-xl);
-  border-color: var(--teal-300);
-  border-top-color: var(--logo-teal);
+  transform: translateY(-4px);
+  box-shadow: 0 18px 35px rgba(24, 26, 31, 0.09);
 }
 
-.wp-icon {
-  font-size: 3rem;
-  flex-shrink: 0;
-}
+.wp-icon { font-size: 2.5rem; flex-shrink: 0; }
 
 .wp-content {
   display: flex;
@@ -94,16 +90,17 @@
 }
 
 .wp-title {
-  font-size: 1.3rem;
-  color: var(--charcoal-950);
-  line-height: 1.4;
-  font-weight: 700;
+  font-size: 1.32rem;
+  color: #181a1f;
+  line-height: 1.25;
+  font-weight: 800;
+  letter-spacing: -0.04em;
 }
 
 .wp-desc {
-  font-size: 0.95rem;
-  color: var(--gray-600);
-  line-height: 1.7;
+  font-size: 0.96rem;
+  color: #4f535c;
+  line-height: 1.72;
 }
 
 @media (max-width: 768px) {
