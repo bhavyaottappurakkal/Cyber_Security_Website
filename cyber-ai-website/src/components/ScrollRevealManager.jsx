@@ -22,7 +22,7 @@ const REVEAL_SELECTOR = [
   '.project-visual-card',
   '.project-detail-card',
   '.whitepaper-card',
-  '.news-item',
+  '.news-card',
   '.event-card',
   '.contact-info',
   '.contact-info-card',

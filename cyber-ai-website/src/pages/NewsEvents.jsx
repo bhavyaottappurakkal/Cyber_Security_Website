@@ -12,7 +12,7 @@ export const DEFAULT_NEWS_ITEMS = [
     excerpt:
       "Groundbreaking research from Amrita reveals the systematic use of AI in orchestrating large-scale online scams and exploitation networks, based on first-hand accounts from insiders and survivors.",
     tag: "Research",
-    image: "",
+    image: "/research/ai-sovereignty.jpg",
     hidden: false,
   },
   {
@@ -23,7 +23,7 @@ export const DEFAULT_NEWS_ITEMS = [
     excerpt:
       "Amrita researchers were recognized at the prestigious ACL 2026 Workshop for their innovative study examining how generative AI systems provide moral guidance and the ethical implications therein.",
     tag: "Achievement",
-    image: "",
+    image: "/research/agentic-ai.jpg",
     hidden: false,
   },
   {
@@ -34,7 +34,7 @@ export const DEFAULT_NEWS_ITEMS = [
     excerpt:
       "In a remarkable achievement, Amrita student Surendran from the amFOSS community has been selected to contribute to a United Nations Economic Commission for Europe open-source initiative.",
     tag: "Students",
-    image: "",
+    image: "/campus-life.jpg",
     hidden: false,
   },
   {
@@ -45,7 +45,7 @@ export const DEFAULT_NEWS_ITEMS = [
     excerpt:
       "The AI Safety Conclave held at Amrita produced a landmark white paper outlining frameworks for ethical and safe AI development tailored for India and the Global South.",
     tag: "Events",
-    image: "",
+    image: "/cybersecurity-lab.jpg",
     hidden: false,
   },
   {
@@ -56,7 +56,7 @@ export const DEFAULT_NEWS_ITEMS = [
     excerpt:
       "The Center announces the commencement of Phase III of its comprehensive Student Induction Programme for the new B.Tech. batch, designed to acquaint students with the Center's research and culture.",
     tag: "Academics",
-    image: "",
+    image: "/ug-program.jpg",
     hidden: false,
   },
 ];
@@ -68,7 +68,7 @@ export const DEFAULT_EVENT_ITEMS = [
     desc: "High-level symposium addressing safe, ethical, and sovereign AI frameworks for India and the Global South. Features policy discussions, research presentations, and collaborative white paper development.",
     type: "Annual Event",
     tags: ["AI Safety", "Policy", "Ethics"],
-    image: "",
+    image: "/research/agentic-ai.jpg",
     hidden: false,
   },
   {
@@ -77,7 +77,7 @@ export const DEFAULT_EVENT_ITEMS = [
     desc: "India's premier national Capture the Flag (CTF) cybersecurity competition and training program organized by the Center. Open to students across India to test and develop their hacking skills.",
     type: "Annual Competition",
     tags: ["CTF", "Competition", "Students"],
-    image: "",
+    image: "/research/security-education.jpg",
     hidden: false,
   },
   {
@@ -86,13 +86,29 @@ export const DEFAULT_EVENT_ITEMS = [
     desc: "International cybersecurity conference, trainings, and competition dedicated to empowering women in cybersecurity. Features talks, workshops, and networking opportunities.",
     type: "Annual Conference",
     tags: ["Women in Cybersecurity", "Conference", "Training"],
-    image: "",
+    image: "/cybersecurity-lab.jpg",
     hidden: false,
   },
 ];
 
-function ResolvedNewsImg({ src, alt, style }) {
-  const [url, setUrl] = useState(() => (src && !src.startsWith("idb://") ? src : ""));
+const FALLBACK_EVENT_IMAGES = [
+  "/research/agentic-ai.jpg",
+  "/research/security-education.jpg",
+  "/cybersecurity-lab.jpg",
+];
+
+const FALLBACK_NEWS_IMAGES = [
+  "/research/ai-sovereignty.jpg",
+  "/research/agentic-ai.jpg",
+  "/campus-life.jpg",
+  "/cybersecurity-lab.jpg",
+  "/ug-program.jpg",
+];
+
+function ResolvedNewsImg({ src, alt, className, style }) {
+  const [url, setUrl] = useState(() =>
+    src && !src.startsWith("idb://") ? src : ""
+  );
 
   useEffect(() => {
     let active = true;
@@ -113,7 +129,7 @@ function ResolvedNewsImg({ src, alt, style }) {
   }, [src]);
 
   if (!url) return null;
-  return <img src={url} alt={alt || ""} style={style} />;
+  return <img src={url} alt={alt || ""} className={className} style={style} loading="lazy" />;
 }
 
 function loadNewsEventsCms() {
@@ -140,6 +156,8 @@ function loadNewsEventsCms() {
 
 export default function NewsEvents() {
   const [cms, setCms] = useState(loadNewsEventsCms);
+  const [activeTag, setActiveTag] = useState("All");
+  const [selectedNews, setSelectedNews] = useState(null);
 
   useEffect(() => {
     const sync = () => setCms(loadNewsEventsCms());
@@ -151,8 +169,27 @@ export default function NewsEvents() {
     };
   }, []);
 
+  useEffect(() => {
+    if (!selectedNews) return undefined;
+    const onKeyDown = (e) => {
+      if (e.key === "Escape") setSelectedNews(null);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [selectedNews]);
+
   const visibleNews = (cms.newsItems || []).filter((n) => !n.hidden);
   const visibleEvents = (cms.eventItems || []).filter((e) => !e.hidden);
+
+  const availableTags = [
+    "All",
+    ...Array.from(new Set(visibleNews.map((n) => n.tag).filter(Boolean))),
+  ];
+
+  const filteredNews =
+    activeTag === "All"
+      ? visibleNews
+      : visibleNews.filter((n) => n.tag === activeTag);
 
   return (
     <div className="news-page">
@@ -160,60 +197,59 @@ export default function NewsEvents() {
         <PageBanner title="News & Events" crumbs={[{ label: "News & Events" }]} />
       )}
 
-      {/* Latest News */}
+      {/* News Grid (RAISE Labs inspired) */}
       {!cms.newsHidden && (
-        <section className="section">
+        <section className="section section-alt">
           <div className="container">
-            <div className="section-header">
-              <span className="section-label">Latest Updates</span>
-              <h2 className="section-title">Latest News</h2>
-              <div className="divider"></div>
-            </div>
-            <div className="news-list">
-              {visibleNews.map((n, i) => (
-                <div key={n.id || i} className="news-item">
-                  <div className="ni-icon-wrap">
-                    <div className="ni-icon">{n.icon || "📰"}</div>
-                    {i < visibleNews.length - 1 && <div className="ni-line"></div>}
-                  </div>
-                  <div className="ni-content">
-                    {n.image && (
-                      <ResolvedNewsImg
-                        src={n.image}
-                        alt={n.title}
-                        style={{
-                          width: "100%",
-                          maxHeight: "260px",
-                          objectFit: "cover",
-                          borderRadius: "6px",
-                          marginBottom: "14px",
-                          display: "block",
-                        }}
-                      />
-                    )}
-                    <div className="ni-meta">
-                      {n.date && <span className="ni-date">📅 {n.date}</span>}
-                      {n.tag && (
-                        <span
-                          className={`badge ${
-                            n.tag === "Achievement"
-                              ? "badge-gold"
-                              : n.tag === "Students"
-                                ? "badge-green"
-                                : n.tag === "Events"
-                                  ? "badge-blue"
-                                  : "badge-navy"
-                          }`}
-                        >
-                          {n.tag}
-                        </span>
-                      )}
+            {availableTags.length > 1 && (
+              <div className="news-filters" role="tablist" aria-label="Filter news">
+                {availableTags.map((tag) => (
+                  <button
+                    key={tag}
+                    type="button"
+                    role="tab"
+                    aria-selected={activeTag === tag}
+                    className={`news-filter-pill ${activeTag === tag ? "is-active" : ""}`}
+                    onClick={() => setActiveTag(tag)}
+                  >
+                    {tag}
+                  </button>
+                ))}
+              </div>
+            )}
+
+            <div className="news-cards-grid">
+              {filteredNews.map((n, i) => {
+                const imgSrc =
+                  n.image || FALLBACK_NEWS_IMAGES[i % FALLBACK_NEWS_IMAGES.length];
+                return (
+                  <article
+                    key={n.id || i}
+                    className="news-card"
+                    onClick={() => setSelectedNews({ ...n, resolvedImg: imgSrc })}
+                    onKeyDown={(e) => {
+                      if (e.key === "Enter" || e.key === " ") {
+                        e.preventDefault();
+                        setSelectedNews({ ...n, resolvedImg: imgSrc });
+                      }
+                    }}
+                    tabIndex={0}
+                    role="button"
+                    aria-label={`Read story: ${n.title}`}
+                  >
+                    <div className="nc-media">
+                      <ResolvedNewsImg src={imgSrc} alt={n.title} />
+                      {n.tag && <span className="nc-tag">{n.tag}</span>}
                     </div>
-                    <h3 className="ni-title">{n.title}</h3>
-                    {n.excerpt && <p className="ni-excerpt">{n.excerpt}</p>}
-                  </div>
-                </div>
-              ))}
+                    <div className="nc-body">
+                      {n.date && <span className="nc-date">{n.date}</span>}
+                      <h3 className="nc-title">{n.title}</h3>
+                      {n.excerpt && <p className="nc-excerpt">{n.excerpt}</p>}
+                      <span className="nc-cta">Read full story →</span>
+                    </div>
+                  </article>
+                );
+              })}
             </div>
           </div>
         </section>
@@ -221,7 +257,7 @@ export default function NewsEvents() {
 
       {/* Events */}
       {!cms.eventsHidden && (
-        <section className="section section-alt" id="events">
+        <section className="section" id="events">
           <div className="container">
             <div className="section-header">
               <span className="section-label">Events</span>
@@ -235,42 +271,94 @@ export default function NewsEvents() {
               </p>
             </div>
             <div className="events-grid">
-              {visibleEvents.map((e, i) => (
-                <div key={e.id || i} className="event-card">
-                  {e.image && (
-                    <ResolvedNewsImg
-                      src={e.image}
-                      alt={e.title}
-                      style={{
-                        width: "100%",
-                        height: "180px",
-                        objectFit: "cover",
-                        borderRadius: "6px",
-                        marginBottom: "14px",
-                        display: "block",
-                      }}
-                    />
-                  )}
-                  <div className="ec-top">
-                    <div className="ec-icon">{e.icon || "🎯"}</div>
-                    {e.type && <span className="badge badge-blue">{e.type}</span>}
-                  </div>
-                  <h3 className="ec-title">{e.title}</h3>
-                  {e.desc && <p className="ec-desc">{e.desc}</p>}
-                  {e.tags?.length > 0 && (
-                    <div className="ec-tags">
-                      {e.tags.map((t, j) => (
-                        <span key={j} className="ec-tag">
-                          {t}
-                        </span>
-                      ))}
+              {visibleEvents.map((e, i) => {
+                const eventImg =
+                  e.image || FALLBACK_EVENT_IMAGES[i % FALLBACK_EVENT_IMAGES.length];
+                return (
+                  <article
+                    key={e.id || i}
+                    className="event-card"
+                    onClick={() =>
+                      setSelectedNews({
+                        title: e.title,
+                        excerpt: e.desc,
+                        tag: e.type || "Event",
+                        date: "",
+                        resolvedImg: eventImg,
+                      })
+                    }
+                    onKeyDown={(ev) => {
+                      if (ev.key === "Enter" || ev.key === " ") {
+                        ev.preventDefault();
+                        setSelectedNews({
+                          title: e.title,
+                          excerpt: e.desc,
+                          tag: e.type || "Event",
+                          date: "",
+                          resolvedImg: eventImg,
+                        });
+                      }
+                    }}
+                    tabIndex={0}
+                    role="button"
+                    aria-label={`View details for ${e.title}`}
+                  >
+                    <div className="nc-media">
+                      <ResolvedNewsImg src={eventImg} alt={e.title} />
+                      {e.type && <span className="nc-tag">{e.type}</span>}
                     </div>
-                  )}
-                </div>
-              ))}
+                    <div className="nc-body">
+                      <h3 className="nc-title">{e.title}</h3>
+                      {e.desc && <p className="nc-excerpt">{e.desc}</p>}
+                      <span className="nc-cta">Explore event →</span>
+                    </div>
+                  </article>
+                );
+              })}
             </div>
           </div>
         </section>
+      )}
+
+      {selectedNews && (
+        <div
+          className="news-modal-backdrop"
+          onClick={() => setSelectedNews(null)}
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="news-modal-title"
+        >
+          <div className="news-modal" onClick={(e) => e.stopPropagation()}>
+            <div className="news-modal-media">
+              <ResolvedNewsImg
+                src={selectedNews.resolvedImg}
+                alt={selectedNews.title}
+              />
+              <button
+                type="button"
+                className="news-modal-close"
+                onClick={() => setSelectedNews(null)}
+                aria-label="Close news story"
+              >
+                ✕
+              </button>
+            </div>
+            <div className="news-modal-content">
+              <div className="news-modal-meta">
+                {selectedNews.tag && (
+                  <span className="news-modal-tag">{selectedNews.tag}</span>
+                )}
+                {selectedNews.date && (
+                  <span className="nc-date">{selectedNews.date}</span>
+                )}
+              </div>
+              <h2 id="news-modal-title">{selectedNews.title}</h2>
+              {selectedNews.excerpt && (
+                <p className="news-modal-body">{selectedNews.excerpt}</p>
+              )}
+            </div>
+          </div>
+        </div>
       )}
     </div>
   );
