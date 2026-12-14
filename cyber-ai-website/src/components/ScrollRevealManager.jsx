@@ -19,6 +19,7 @@ const REVEAL_SELECTOR = [
   '.research-filters',
   '.rd-copy',
   '.rd-media-frame',
+  '.project-visual-card',
   '.project-detail-card',
   '.whitepaper-card',
   '.news-item',

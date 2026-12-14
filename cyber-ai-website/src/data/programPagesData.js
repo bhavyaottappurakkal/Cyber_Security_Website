@@ -1199,20 +1199,7 @@ export const DEFAULT_PROGRAM_PAGES = {
       kicker: "Chancellor · Amrita Vishwa Vidyapeetham",
       title: "Sri Mata Amritanandamayi Devi (Amma)",
       body: "Affectionately known across the world as Amma (“Mother”), Sri Mata Amritanandamayi Devi is a globally revered spiritual leader, humanitarian, and Chancellor of Amrita Vishwa Vidyapeetham. Born in Vallikavu, Kerala, Amma has dedicated her life to alleviating suffering through unconditional love, selfless service, and compassion-driven education.",
-      highlights: [
-        {
-          id: "ldr-h1",
-          text: "Founder & Chair of the Mata Amritanandamayi Math (est. 1981), holding Special Consultative Status with the United Nations ECOSOC.",
-        },
-        {
-          id: "ldr-h2",
-          text: "Has personally embraced and comforted over 40 million people worldwide, spreading a universal message of love, compassion, and oneness.",
-        },
-        {
-          id: "ldr-h3",
-          text: "Champions “Education for a Living and Education for Life” — blending cutting-edge scientific research with ethics, humility, and service to society.",
-        },
-      ],
+      highlights: [],
     },
     bands: [],
   },

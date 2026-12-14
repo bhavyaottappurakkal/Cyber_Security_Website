@@ -5,52 +5,76 @@ import './Home.css'
 
 const projectSlides = [
   {
-    eyebrow: 'Trustworthy AI',
+    eyebrow: 'Project 01 · Trustworthy AI',
     title: 'TRACK-LLM',
-    lead: 'Transparency, risk assessment, context and knowledge for large language models.',
-    body: 'A research programme developing principled ways to evaluate and improve the trustworthiness of LLMs for cybersecurity applications.',
-    tags: ['AI safety', 'LLM security', 'Transparency'],
-    image: '/sample_top.jpg',
+    lead: 'Transparency, Risk Assessment, Context & Knowledge for Large Language Models.',
+    body: 'Researching transparency frameworks, risk assessment methodologies, and contextual reliability in Large Language Models.',
+    tags: ['AI safety', 'LLM', 'Transparency'],
+    image: '/research/agentic-ai.jpg',
     tone: 'blue',
   },
   {
-    eyebrow: 'Cloud & systems security',
-    title: 'Trust models for secure cloud platforms',
-    lead: 'Security-enabled infrastructure that returns control to asset owners.',
-    body: 'Research into formal trust models, hypervisor security layers and secure cloud platforms for safer critical digital infrastructure.',
-    tags: ['Cloud security', 'Hypervisors', 'Trust models'],
-    image: '/cybersecurity-lab.jpg',
+    eyebrow: 'Project 02 · AI & Online Safety',
+    title: 'Artificial Intelligence and Online Exploitation',
+    lead: 'Investigating Romance Scams, Messaging Scams, and Recruitment Risks.',
+    body: 'Investigating how AI is utilized in online exploitation, syndicated romance scams, fraudulent messaging, and illicit recruitment pipelines.',
+    tags: ['AI ethics', 'Online safety', 'Cybercrime'],
+    image: '/research/ai-sovereignty.jpg',
     tone: 'green',
   },
   {
-    eyebrow: 'Cyber-physical security',
-    title: 'AIoTm secure IoT platform',
-    lead: 'A scalable, interoperable and secure foundation for connected systems.',
-    body: 'Researching secure device registration, trustworthy middleware and resilient management for heterogeneous IoT deployments.',
-    tags: ['IoT', 'Middleware', 'Connected systems'],
-    image: '/hero-students.jpg',
+    eyebrow: 'Project 03 · Cloud Security',
+    title: 'Threat & Trust Modeling in Cloud Environments',
+    lead: 'Threat Modeling, Trust Modeling, and Development of Secure Platform in Cloud Environments.',
+    body: 'Developing formal trust models, hypervisor security layers (SEDO), and secure cloud platforms.',
+    tags: ['Cloud security', 'SEDO', 'Trust models'],
+    image: '/research/cloud-soft-sensors.jpg',
     tone: 'gold',
   },
-]
-
-const valueCards = [
   {
-    title: 'Research with consequence',
-    body: 'We investigate security challenges where rigorous research can protect systems, data and people at scale.',
-    link: '/research',
-    label: 'Explore research',
+    eyebrow: 'Project 04 · Connected Systems',
+    title: 'AIoTm — Secure IoT Platform',
+    lead: 'Secure, Scalable and Interoperable Platform for Internet of Things.',
+    body: 'Building a secure, scalable, and interoperable middleware and management platform for heterogeneous IoT deployments.',
+    tags: ['IoT', 'Middleware', 'Interoperability'],
+    image: '/research/iot-security.jpg',
+    tone: 'blue',
   },
   {
-    title: 'Funded projects & partnerships',
-    body: 'Government, academic and industry collaboration helps translate research into tools, testbeds and public value.',
-    link: '/projects',
-    label: 'View projects',
+    eyebrow: 'Project 05 · Threat Intelligence',
+    title: 'Advanced Threat Collection Platforms',
+    lead: 'Proactive threat intelligence and malware capture infrastructure.',
+    body: 'Designing threat intelligence and malware capture systems to monitor and analyze evolving cyber threats.',
+    tags: ['Threat intel', 'Malware analysis', 'Defense'],
+    image: '/research/cloud-trust.jpg',
+    tone: 'green',
   },
   {
-    title: 'Research-led learning',
-    body: 'Students learn through cybersecurity labs, technical communities and pathways into advanced research.',
-    link: '/academics',
-    label: 'Discover academics',
+    eyebrow: 'Project 06 · Analytics',
+    title: 'Amrita Big Data Framework',
+    lead: 'Real-time distributed analytics for streaming IoT and security data.',
+    body: 'High-availability distributed parallel database and machine learning analytics engine for streaming IoT and security data.',
+    tags: ['Big data', 'Machine learning', 'IoT'],
+    image: '/research/big-data.jpg',
+    tone: 'gold',
+  },
+  {
+    eyebrow: 'Project 07 · Enterprise Security',
+    title: 'Backdoor Analysis of Enterprise Applications',
+    lead: 'Automated detection of hidden vulnerabilities at enterprise scale.',
+    body: 'Automated vulnerability and backdoor detection across complex enterprise software stacks.',
+    tags: ['Backdoor detection', 'Enterprise', 'Automation'],
+    image: '/research/security-visualization.jpg',
+    tone: 'blue',
+  },
+  {
+    eyebrow: 'Project 08 · Medical Systems',
+    title: 'Healthcare Security',
+    lead: 'Protecting connected medical devices and remote care architectures.',
+    body: 'Securing connected medical devices, wearable sensors, implantable devices, and remote healthcare cloud architectures.',
+    tags: ['Healthcare', 'Medical IoT', 'Patient safety'],
+    image: '/research/healthcare-security.jpg',
+    tone: 'green',
   },
 ]
 
@@ -210,30 +234,11 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="sg-intro" id="research">
-        <div className="sg-shell sg-intro-grid sg-reveal">
-          <div>
-            <p className="sg-overline">Designed for real-world impact</p>
-            <h2>Cybersecurity research, built around the challenges that matter.</h2>
-          </div>
-          <p className="sg-intro-lead">The centre connects curiosity with capability: foundational research, collaborative projects and academic programmes that strengthen the people and systems our digital future depends on.</p>
-        </div>
-        <div className="sg-shell sg-value-grid">
-          {valueCards.map((card, index) => (
-            <article className="sg-value-card sg-reveal" data-reveal-delay={String(index + 1)} key={card.title}>
-              <h3>{card.title}</h3>
-              <p>{card.body}</p>
-              <Link to={card.link}>{card.label}</Link>
-            </article>
-          ))}
-        </div>
-      </section>
-
       <section className="sg-showcase" id="projects">
         <div className="sg-shell">
           <div className="sg-section-heading sg-reveal">
-            <p className="sg-overline">Featured research</p>
-            <h2>From complex questions to useful security knowledge.</h2>
+            <p className="sg-overline">Key Research Projects</p>
+            <h2>Advancing trustworthy AI, cloud resilience, and cyber defense.</h2>
           </div>
           <div
             className={`sg-project-slider sg-project-slider--${currentProject.tone} sg-reveal`}
