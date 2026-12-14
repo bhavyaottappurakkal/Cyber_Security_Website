@@ -286,24 +286,28 @@
   max-width: 580px;
 }
 .sg-reference-hero .sg-hero-university {
-  margin-bottom: 24px !important;
-  color: #263c5a !important;
-  font-size: clamp(1rem, 1.25vw, 1.18rem) !important;
+  margin-bottom: 22px !important;
+  color: #3d8fa1 !important;
+  font-family: 'Plus Jakarta Sans', var(--font-sans);
+  font-size: clamp(0.95rem, 1.15vw, 1.12rem) !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.01em;
 }
 .sg-reference-hero .sg-hero-title {
-  max-width: 600px;
-  color: #12131a;
-  font-family: Georgia, 'Times New Roman', serif;
-  font-size: clamp(2.75rem, 4.7vw, 5.1rem);
-  font-weight: 700;
-  letter-spacing: -0.055em;
-  line-height: 0.95;
+  max-width: 620px;
+  color: #16120f;
+  font-family: 'Plus Jakarta Sans', var(--font-sans);
+  font-size: clamp(2.65rem, 4.5vw, 4.65rem);
+  font-weight: 800;
+  letter-spacing: -0.045em;
+  line-height: 1.03;
 }
 .sg-reference-hero .sg-hero-statement {
   max-width: 520px;
-  margin-top: 28px;
-  color: #454852;
-  font-size: clamp(1rem, 1.2vw, 1.16rem);
+  margin-top: 26px;
+  color: #4f535c;
+  font-family: 'Plus Jakarta Sans', var(--font-sans);
+  font-size: clamp(1rem, 1.15vw, 1.12rem);
   line-height: 1.7;
 }
 

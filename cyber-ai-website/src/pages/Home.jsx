@@ -196,7 +196,7 @@ export default function Home() {
         <div className="sg-shell sg-reference-grid">
           <div className="sg-hero-copy sg-reveal">
             <p className="sg-hero-university">Amrita Vishwa Vidyapeetham</p>
-            <h1 className="sg-hero-title">Amrita Centre for<br />Cybersecurity<br />Systems and<br />Networks</h1>
+            <h1 className="sg-hero-title">Amrita Center for<br />Cybersecurity<br />Systems and<br />Networks</h1>
             <p className="sg-hero-statement">Rigorous engineering, hands-on research and a campus that shapes character as much as careers.</p>
           </div>
 

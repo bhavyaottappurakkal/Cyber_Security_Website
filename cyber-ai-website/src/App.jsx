@@ -8,6 +8,7 @@ import About from './pages/About'
 import Academics from './pages/Academics'
 import Undergraduate from './pages/Undergraduate'
 import Research from './pages/Research'
+import ResearchDetail from './pages/ResearchDetail'
 import Projects from './pages/Projects'
 import Publications from './pages/Publications'
 import Placements from './pages/Placements'
@@ -47,6 +48,7 @@ function AppLayout() {
             <Route path="/academics/online-mca" element={<OnlineMCA />} />
             <Route path="/academics/program/:id" element={<ProgramDetail />} />
             <Route path="/research" element={<Research />} />
+            <Route path="/research/:slug" element={<ResearchDetail />} />
             <Route path="/projects" element={<Projects />} />
             <Route path="/publications" element={<Publications />} />
             <Route path="/placements" element={<Placements />} />

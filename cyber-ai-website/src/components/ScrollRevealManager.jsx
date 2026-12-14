@@ -17,6 +17,8 @@ const REVEAL_SELECTOR = [
   '.sg-programme-card:not(.sg-reveal)',
   '.research-domain-card',
   '.research-filters',
+  '.rd-copy',
+  '.rd-media-frame',
   '.project-detail-card',
   '.whitepaper-card',
   '.news-item',

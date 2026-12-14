@@ -1,8 +1,8 @@
 .cmu-footer {
-  background: #f7f8f6;
-  color: #4f535c;
+  background: linear-gradient(180deg, #0d1d24 0%, #09141a 100%);
+  color: #b9cdd6;
   margin-top: auto;
-  border-top: 1px solid #e4e5e9;
+  border-top: 3px solid #52a9bc;
   font-family: 'Plus Jakarta Sans', var(--font-sans);
 }
 
@@ -23,14 +23,14 @@
   font-size: 1.28rem;
   font-weight: 800;
   letter-spacing: -0.04em;
-  color: #181a1f;
+  color: #ffffff;
   margin-bottom: 14px;
 }
 
 .cmu-footer-address {
   font-size: 0.92rem;
   line-height: 1.72;
-  color: #4f535c;
+  color: #a9c0ca;
   margin: 0;
 }
 
@@ -40,7 +40,7 @@
   font-weight: 800;
   text-transform: uppercase;
   letter-spacing: 0.09em;
-  color: #5e6a3e;
+  color: #52a9bc;
   margin: 0 0 16px;
 }
 
@@ -56,21 +56,21 @@
 .cmu-footer-links a {
   font-size: 0.92rem;
   font-weight: 600;
-  color: #353840;
+  color: #dce9ef;
   text-decoration: none;
   transition: color 0.16s ease;
 }
 
 .cmu-footer-links a:hover {
-  color: #0c5e73;
+  color: #79ccde;
   text-decoration: underline;
   text-underline-offset: 4px;
 }
 
 .cmu-footer-bottom {
-  background: #fbfbf8;
+  background: #071015;
   padding: 20px 0;
-  border-top: 1px solid #e4e5e9;
+  border-top: 1px solid rgba(82, 169, 188, 0.2);
 }
 
 .cmu-footer-bottom-inner {
@@ -85,7 +85,7 @@
 
 .cmu-footer-bottom p {
   font-size: 0.84rem;
-  color: #6e737d;
+  color: #8ca6b2;
   margin: 0;
 }
 
@@ -97,12 +97,12 @@
 .cmu-footer-legal a {
   font-size: 0.84rem;
   font-weight: 600;
-  color: #4f535c;
+  color: #a9c0ca;
   text-decoration: none;
 }
 
 .cmu-footer-legal a:hover {
-  color: #181a1f;
+  color: #79ccde;
   text-decoration: underline;
 }
 
