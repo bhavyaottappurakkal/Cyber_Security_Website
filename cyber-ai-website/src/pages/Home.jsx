@@ -237,7 +237,7 @@ export default function Home() {
       <section className="sg-showcase" id="projects">
         <div className="sg-shell">
           <div className="sg-section-heading sg-reveal">
-            <p className="sg-overline">Key Research Projects</p>
+            <p className="sg-overline">Research Projects</p>
             <h2>Advancing trustworthy AI, cloud resilience, and cyber defense.</h2>
           </div>
           <div

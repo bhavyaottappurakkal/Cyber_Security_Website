@@ -32,14 +32,16 @@ export default function ResearchDetail() {
             <div className="rd-copy">
               <p className="rd-full-desc">{area.fullDesc}</p>
 
-              <div className="rd-key-areas">
-                <h2>Key Areas of Research</h2>
-                <ul>
-                  {area.keyAreas.map((item) => (
-                    <li key={item}>{item}</li>
-                  ))}
-                </ul>
-              </div>
+              {area.keyAreas && area.keyAreas.length > 0 && (
+                <div className="rd-key-areas">
+                  <h2>{area.keyAreasHeading || "Key Areas of Research"}</h2>
+                  <ul>
+                    {area.keyAreas.map((item) => (
+                      <li key={item}>{item}</li>
+                    ))}
+                  </ul>
+                </div>
+              )}
 
               <div className="rd-actions">
                 <Link to="/research" className="btn btn-outline">
