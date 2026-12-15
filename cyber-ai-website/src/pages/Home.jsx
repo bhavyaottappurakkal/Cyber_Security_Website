@@ -217,19 +217,65 @@ export default function Home() {
   return (
     <main className="sitesgo-home" ref={homeRef}>
       <section className="sg-hero sg-reference-hero" id="home" ref={heroRef}>
+        <div className="sg-hero-waves" aria-hidden="true">
+          <svg viewBox="0 0 1440 200" fill="none" preserveAspectRatio="none">
+            <path
+              d="M0 95C190 155 390 190 640 152C860 118 1060 58 1265 68C1350 72 1405 56 1440 42V200H0V95Z"
+              fill="url(#heroWaveBack)"
+            />
+            <path
+              d="M0 142C195 102 385 154 615 168C845 182 1030 105 1245 86C1340 78 1400 66 1440 54V200H0V142Z"
+              fill="url(#heroWaveMid)"
+            />
+            <path
+              d="M0 172C220 138 430 186 690 184C945 182 1150 132 1350 108C1388 103 1418 98 1440 94V200H0V172Z"
+              fill="url(#heroWaveFront)"
+            />
+            <defs>
+              <linearGradient id="heroWaveBack" x1="0" y1="80" x2="1440" y2="160" gradientUnits="userSpaceOnUse">
+                <stop stopColor="#cdebfb" stopOpacity="0.55" />
+                <stop offset="0.55" stopColor="#e4f5fd" stopOpacity="0.4" />
+                <stop offset="1" stopColor="#77daf2" stopOpacity="0.55" />
+              </linearGradient>
+              <linearGradient id="heroWaveMid" x1="0" y1="130" x2="1440" y2="130" gradientUnits="userSpaceOnUse">
+                <stop stopColor="#85ddf4" stopOpacity="0.45" />
+                <stop offset="0.5" stopColor="#c0ebfa" stopOpacity="0.42" />
+                <stop offset="1" stopColor="#32c3ea" stopOpacity="0.62" />
+              </linearGradient>
+              <linearGradient id="heroWaveFront" x1="0" y1="170" x2="1440" y2="140" gradientUnits="userSpaceOnUse">
+                <stop stopColor="#e8f7fd" stopOpacity="0.72" />
+                <stop offset="0.6" stopColor="#d2f0fc" stopOpacity="0.5" />
+                <stop offset="1" stopColor="#58d2f0" stopOpacity="0.55" />
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
         <HeroNetworkOverlay containerRef={heroRef} />
+
         <div className="sg-shell sg-reference-grid">
           <div className="sg-hero-copy sg-reveal">
-            <p className="sg-hero-university">Amrita Vishwa Vidyapeetham</p>
-            <h1 className="sg-hero-title">Amrita Center for<br />Cybersecurity<br />Systems and<br />Networks</h1>
-            <p className="sg-hero-statement">Rigorous engineering, hands-on research and a campus that shapes character as much as careers.</p>
+            <div className="sg-hero-brand-row">
+              <span className="sg-hero-vline" aria-hidden="true" />
+              <div className="sg-hero-text-col">
+                <h1 className="sg-hero-title">
+                  <span className="sg-hero-line">Amrita Center for</span>
+                  <span className="sg-hero-line sg-hero-title-accent">Cybersecurity</span>
+                  <span className="sg-hero-line">Systems and</span>
+                  <span className="sg-hero-line">Networks</span>
+                </h1>
+                <p className="sg-hero-statement">
+                  Rigorous engineering, hands-on research and a campus that shapes character as much as careers.
+                </p>
+                <span className="sg-hero-accent-line" aria-hidden="true" />
+              </div>
+            </div>
           </div>
 
           <div className="sg-hero-animation-wrap" aria-label="AI and Cybersecurity Research Architecture">
             <img
               className="sg-hero-animation"
-              src="/hero-animation-poster.jpg"
-              alt="AI and Cybersecurity neural network architecture, security shields, and research ecosystem"
+              src="/hero-cyber-brain-3d.png"
+              alt="3D holographic AI neural brain on glowing pedestal with orbiting cybersecurity icons"
             />
           </div>
         </div>
