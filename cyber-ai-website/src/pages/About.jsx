@@ -14,6 +14,35 @@ export const DEFAULT_ABOUT_CONTENT = {
   },
 };
 
+const VISION_PILLAR_ICONS = [
+  // Network nodes
+  (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+      <circle cx="12" cy="12" r="2.2" />
+      <circle cx="5.5" cy="7.5" r="1.8" />
+      <circle cx="18.5" cy="7.5" r="1.8" />
+      <circle cx="6.5" cy="17.5" r="1.8" />
+      <circle cx="17.5" cy="17.5" r="1.8" />
+      <path d="M10.2 10.8 7 8.6M13.8 10.8 17 8.6M10.5 13.7 7.8 16.2M13.5 13.7 16.2 16.2" />
+    </svg>
+  ),
+  // Graduation cap
+  (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+      <path d="m2 10 10-5 10 5-10 5-10-5Z" />
+      <path d="M6 12v5c3 2 9 2 12 0v-5" />
+      <path d="M22 10v5" />
+    </svg>
+  ),
+  // Gear / Solutions
+  (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+      <circle cx="12" cy="12" r="3.2" />
+      <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z" />
+    </svg>
+  ),
+];
+
 const VM_SLIDES = [
   {
     id: "mission",
@@ -21,6 +50,8 @@ const VM_SLIDES = [
     title: "Our Mission",
     description:
       "Promoting partnership among industry, academia, and the government to foster innovative research and education in Cybersecurity, thus enhancing knowledge, building solutions, and mitigating risks to benefit society.",
+    image: "/mission-3d.png",
+    imageAlt: "Cybersecurity mission target and security shield",
     pillars: null,
   },
   {
@@ -29,6 +60,8 @@ const VM_SLIDES = [
     title: "Our Vision",
     description:
       "By way of research and academics, develop an ecosystem to pursue interdisciplinary research to protect digital assets of public and national importance.",
+    image: "/vision-3d.png",
+    imageAlt: "Cybersecurity vision laptop shield, books, and global network",
     pillarsHeading: "Specifically:",
     pillars: [
       "Explore basic and applied research in Cybersecurity Systems & Networks.",
@@ -158,11 +191,36 @@ export default function About() {
                 <article
                   key={slide.id}
                   id={slide.id}
-                  className="about-vm-slide"
+                  className={`about-vm-slide${slide.image ? " about-vm-slide--with-art" : ""}`}
                 >
+                  <div className="about-vm-wave" aria-hidden="true">
+                    <svg viewBox="0 0 1200 130" fill="none" preserveAspectRatio="none">
+                      <path
+                        d="M0 32C150 6 285 95 495 92C720 88 945 78 1200 10V130H0V32Z"
+                        fill="url(#vmWave1)"
+                      />
+                      <path
+                        d="M0 78C185 38 355 112 585 110C825 108 1020 74 1200 42V130H0V78Z"
+                        fill="url(#vmWave2)"
+                      />
+                      <defs>
+                        <linearGradient id="vmWave1" x1="0" y1="65" x2="1200" y2="65" gradientUnits="userSpaceOnUse">
+                          <stop stopColor="#e2e8ff" stopOpacity="0.65" />
+                          <stop offset="0.5" stopColor="#eef4ff" stopOpacity="0.4" />
+                          <stop offset="1" stopColor="#d8e3ff" stopOpacity="0.7" />
+                        </linearGradient>
+                        <linearGradient id="vmWave2" x1="0" y1="90" x2="1200" y2="90" gradientUnits="userSpaceOnUse">
+                          <stop stopColor="#cdd8ff" stopOpacity="0.58" />
+                          <stop offset="0.5" stopColor="#e5ecff" stopOpacity="0.35" />
+                          <stop offset="1" stopColor="#c5d4ff" stopOpacity="0.68" />
+                        </linearGradient>
+                      </defs>
+                    </svg>
+                  </div>
+
                   <div className="about-vm-slide-copy">
-                    <span className="about-vm-badge">{slide.label}</span>
                     <h2>{slide.title}</h2>
+                    <span className="about-vm-accent-bar" aria-hidden="true" />
                     <p className="about-vm-desc">{slide.description}</p>
 
                     {slide.pillars && (
@@ -170,17 +228,26 @@ export default function About() {
                         <p className="about-vm-spec-label">
                           {slide.pillarsHeading}
                         </p>
-                        <ol className="about-vision-pillars">
+                        <ul className="about-vision-pillars">
                           {slide.pillars.map((pillar, idx) => (
                             <li key={pillar}>
-                              <span className="about-pillar-num">{idx + 1}.</span>
+                              <span className="about-pillar-icon" aria-hidden="true">
+                                {VISION_PILLAR_ICONS[idx % VISION_PILLAR_ICONS.length]}
+                              </span>
+                              <span className="about-pillar-divider" aria-hidden="true" />
                               <span>{pillar}</span>
                             </li>
                           ))}
-                        </ol>
+                        </ul>
                       </div>
                     )}
                   </div>
+
+                  {slide.image && (
+                    <div className="about-vm-art-col">
+                      <img src={slide.image} alt={slide.imageAlt} />
+                    </div>
+                  )}
                 </article>
               ))}
             </div>

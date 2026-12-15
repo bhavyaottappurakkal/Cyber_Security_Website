@@ -6,24 +6,26 @@ import "./NewsEvents.css";
 export const DEFAULT_NEWS_ITEMS = [
   {
     id: "n-1",
-    date: "30 Jul 2026",
+    date: "29 Jul 2026",
     title:
-      "Amrita Vishwa Vidyapeetham Reveals How AI is Industrialising Online Scams After Interviews with Insiders and Trafficking Survivors",
+      "Amrita Vishwa Vidyapeetham Reveals how AI is Industrialising Online Scams after Interviews with Insiders and Trafficking Survivors",
     excerpt:
-      "Groundbreaking research from Amrita reveals the systematic use of AI in orchestrating large-scale online scams and exploitation networks, based on first-hand accounts from insiders and survivors.",
+      "International research shows how organized scam compounds use forced labour to build online relationships, and how artificial intelligence is making deception faster, more persuasive and harder to detect.",
     tag: "Research",
     image: "/research/ai-sovereignty.jpg",
+    url: "https://www.amrita.edu/news/amrita-vishwa-vidyapeetham-reveals-how-ai-is-industrialising-online-scams-after-interviews-with-insiders-and-trafficking-survivors/",
     hidden: false,
   },
   {
     id: "n-2",
     date: "28 Jul 2026",
     title:
-      "Amrita Vishwa Vidyapeetham Researchers Win Best Paper Award at ACL 2026 Workshop for Study on Generative AI's Moral Advice",
+      "Amrita Vishwa Vidyapeetham Researchers win Best Paper Award at ACL 2026 workshop for Study on Generative AI’s Moral Advice",
     excerpt:
-      "Amrita researchers were recognized at the prestigious ACL 2026 Workshop for their innovative study examining how generative AI systems provide moral guidance and the ethical implications therein.",
+      "A research paper from Amrita Vishwa Vidyapeetham has received the Best Paper Award at the 4th Workshop on Cross-Cultural Considerations in NLP (C3NLP), held at the Annual Meeting of the Association for Computational Linguistics.",
     tag: "Achievement",
     image: "/research/agentic-ai.jpg",
+    url: "https://www.amrita.edu/news/amrita-vishwa-vidyapeetham-researchers-win-best-paper-award-at-acl-2026-workshop-for-study-on-generative-ais-moral-advice/",
     hidden: false,
   },
   {
@@ -32,9 +34,10 @@ export const DEFAULT_NEWS_ITEMS = [
     title:
       "Campus to the United Nations: amFOSS Student Surendran Selected for UNECE Open Source Assignment",
     excerpt:
-      "In a remarkable achievement, Amrita student Surendran from the amFOSS community has been selected to contribute to a United Nations Economic Commission for Europe open-source initiative.",
+      "Amrita Vishwa Vidyapeetham student and amFOSS contributor KK Surendran is among the selected candidates for a prestigious United Nations Online Volunteer assignment under the United Nations Economic Commission for Europe.",
     tag: "Students",
     image: "/campus-life.jpg",
+    url: "https://www.amrita.edu/news/campus-to-the-united-nations-amfoss-student-surendran-selected-for-unece-open-source-assignment/",
     hidden: false,
   },
   {
@@ -43,20 +46,58 @@ export const DEFAULT_NEWS_ITEMS = [
     title:
       "AI Safety Conclave at Amrita Releases White Paper on Ethical and Safe AI for the Global South",
     excerpt:
-      "The AI Safety Conclave held at Amrita produced a landmark white paper outlining frameworks for ethical and safe AI development tailored for India and the Global South.",
+      "Amrita reaffirms its leadership in responsible and human-centric artificial intelligence through its AI Safety Research Lab with a landmark white paper on Principles for Ethical and Safe Agentic AI Orchestration.",
     tag: "Events",
     image: "/cybersecurity-lab.jpg",
+    url: "https://www.amrita.edu/news/ai-safety-conclave-at-amrita-releases-white-paper-on-ethical-and-safe-ai-for-the-global-south/",
     hidden: false,
   },
   {
     id: "n-5",
     date: "09 Jul 2024",
     title:
-      "Announcement of Phase III of Student Induction Programme for B.Tech. Batch",
+      "Announcement of Phase III of Student Induction Programme for 2024 B.Tech. Batch",
     excerpt:
-      "The Center announces the commencement of Phase III of its comprehensive Student Induction Programme for the new B.Tech. batch, designed to acquaint students with the Center's research and culture.",
+      "The Phase III of Student Induction Programme, “Deeksharambh – 2024,” for the new B.Tech. students introduces incoming cohorts to the Center's academic pathways, research labs, and campus culture.",
     tag: "Academics",
     image: "/ug-program.jpg",
+    url: "https://www.amrita.edu/news/announcement-deeksharambh-phase3-2024/",
+    hidden: false,
+  },
+  {
+    id: "n-6",
+    date: "06 Apr 2024",
+    title:
+      "Civil 20 Brazil Inception: The Vision of C20 India Carries Forward",
+    excerpt:
+      "As Civil 20 Brazil continues for 2024, the extensive work done by C20 India’s 16 working groups—including digital safety, cybersecurity, and technology initiatives—was taken as the starting point at the Inception Meeting in Recife.",
+    tag: "Global",
+    image: "/about-cyber-shield.jpg",
+    url: "https://www.amrita.edu/news/civil-20-brazil-inception-the-vision-of-c20-india-carries-forward/",
+    hidden: false,
+  },
+  {
+    id: "n-7",
+    date: "24 Oct 2023",
+    title:
+      "Team bi0s from Amrita Vishwa Vidyapeetham Emerges Victorious at the Trust Lab CTF Competition held at IIT Bombay",
+    excerpt:
+      "Amrita Vishwa Vidyapeetham’s cybersecurity research club, Team bi0s, achieved a remarkable triumph at India’s premier cybersecurity competition, Trust Lab CTF, organized in collaboration with IIT Bombay.",
+    tag: "Achievement",
+    image: "/research/cloud-trust.jpg",
+    url: "https://www.amrita.edu/news/team-bi0s-from-amrita-vishwa-vidyapeetham-emerges-victorious-at-the-trust-lab-ctf-competition-held-at-iit-bombay/",
+    hidden: false,
+  },
+  {
+    id: "n-8",
+    date: "26 May 2023",
+    title:
+      "Empowering School Students in Cybersecurity: Register Now for the Amrita InCTF Junior",
+    excerpt:
+      "Amrita InCTF Junior empowers high-school students across India with hands-on cybersecurity skills, guided Capture The Flag challenges, and mentorship to build safe digital habits and future careers.",
+    tag: "Events",
+    image: "/research/security-education.jpg",
+    url: "https://www.amrita.edu/news/amrita-inctf-junior/",
     hidden: false,
   },
 ];
@@ -355,6 +396,18 @@ export default function NewsEvents() {
               <h2 id="news-modal-title">{selectedNews.title}</h2>
               {selectedNews.excerpt && (
                 <p className="news-modal-body">{selectedNews.excerpt}</p>
+              )}
+              {selectedNews.url && (
+                <div style={{ marginTop: "20px" }}>
+                  <a
+                    href={selectedNews.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn btn-primary btn-sm"
+                  >
+                    Read full article on amrita.edu ↗
+                  </a>
+                </div>
               )}
             </div>
           </div>
