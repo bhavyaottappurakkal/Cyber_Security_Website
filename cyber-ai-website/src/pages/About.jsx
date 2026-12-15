@@ -81,32 +81,29 @@ export default function About() {
         crumbs={[{ label: "Who We Are" }, { label: "About Us" }]}
       />
 
-      {/* 1. Center Overview */}
+      {/* 1. Center Overview (RAISE Labs–inspired Split: Text Left + 3D Visual Right) */}
       <section className="about-overview-section">
         <div className="about-shell">
-          <div className="about-overview-copy">
-            <p className="about-overview-lead">
-              Amrita Center for Cybersecurity Systems and Networks at Amrita
-              Vishwa Vidyapeetham (Amritapuri Campus) leads interdisciplinary
-              research and academic training to protect digital assets of public
-              and national importance.
-            </p>
-            <div className="about-overview-cols">
-              <p>
-                Located at Amrita Vishwa Vidyapeetham&apos;s Amritapuri Campus,
-                the Center is supported by the Government of India through its
-                Departments and Mission REACH programs. As a designated Center of
-                Relevance and Excellence (CORE) for cybersecurity in India, the
-                Center fosters a core group of experts who disseminate knowledge
-                across the ever-expanding frontiers of cybersecurity and
-                artificial intelligence.
+          <div className="about-overview-split">
+            <div className="about-overview-copy">
+              <p className="about-overline">About the Center</p>
+              <h2 className="about-overview-heading">
+                Amrita Center for Cybersecurity Systems and Networks
+              </h2>
+              <p className="about-overview-lead">
+                Amrita Center for Cybersecurity Systems and Networks at Amrita
+                Vishwa Vidyapeetham (Amritapuri Campus) leads interdisciplinary
+                research and academic training to protect digital assets of
+                public and national importance.
               </p>
-              <p>
-                Alongside its on-campus undergraduate, postgraduate, and doctoral
-                programmes, the Center also offers the globally recognized Online
-                MCA Cybersecurity program through Amrita Online, attracting
-                students and working professionals from around the world.
-              </p>
+              <span className="about-overview-accent" aria-hidden="true" />
+            </div>
+
+            <div className="about-overview-media">
+              <img
+                src="/about-cyber-shield.jpg"
+                alt="Amrita Center for Cybersecurity Systems and Networks — global digital protection"
+              />
             </div>
           </div>
         </div>
