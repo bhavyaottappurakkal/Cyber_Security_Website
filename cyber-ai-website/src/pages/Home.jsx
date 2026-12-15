@@ -1,7 +1,27 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import HeroNetworkOverlay from '../components/HeroNetworkOverlay'
+import { DEFAULT_EVENT_ITEMS, DEFAULT_NEWS_ITEMS } from './NewsEvents'
 import './Home.css'
+
+const homeNewsItems = DEFAULT_NEWS_ITEMS.filter((item) => !item.hidden).slice(0, 3)
+const homeEventItems = DEFAULT_EVENT_ITEMS.filter((item) => !item.hidden).slice(0, 3)
+
+const homeResearchAreas = [
+  { title: 'Agentic AI Systems & Autonomous Cyber Defense', slug: 'agentic-ai-autonomous-cyber-defense', image: '/research/agentic-ai.jpg' },
+  { title: 'Physical AI and Embodied Intelligence', slug: 'physical-ai-embodied-intelligence', image: '/research/physical-ai.jpg' },
+  { title: 'AI Sovereignty and Trusted AI Infrastructure', slug: 'ai-sovereignty-trusted-ai-infrastructure', image: '/research/ai-sovereignty.jpg' },
+  { title: 'Cloud-Based Soft Sensors & Hypervisor Re-Architecture', slug: 'cloud-based-soft-sensors-hypervisor-re-architecture', image: '/research/cloud-soft-sensors.jpg' },
+  { title: 'Scalable, Secure, and Resilient Cloud Platforms', slug: 'scalable-secure-resilient-cloud-platforms', image: '/research/resilient-cloud.jpg' },
+  { title: 'Formal Models for Trust in Cloud Computing', slug: 'formal-models-trust-cloud-computing', image: '/research/cloud-trust.jpg' },
+  { title: 'Internet of Things (IoT) and Security', slug: 'internet-of-things-iot-security', image: '/research/iot-security.jpg' },
+  { title: 'Cryptography & Boolean Functions', slug: 'cryptography-boolean-functions', image: '/research/cryptography.jpg' },
+  { title: 'Healthcare Security', slug: 'healthcare-security', image: '/research/healthcare-security.jpg' },
+  { title: 'Big Data Analytics Platform', slug: 'big-data-analytics-platform', image: '/research/big-data.jpg' },
+  { title: 'Automotive Security', slug: 'automotive-security', image: '/research/automotive-security.jpg' },
+  { title: 'Security Data Visualization & Cyber-Physical Embedded Systems', slug: 'security-data-visualization-cyber-physical-embedded-systems', image: '/research/security-visualization.jpg' },
+  { title: 'Security Education', slug: 'security-education', image: '/research/security-education.jpg' },
+]
 
 const projectSlides = [
   {
@@ -134,6 +154,8 @@ function SliderControl({ direction, onClick }) {
 export default function Home() {
   const [activeSlide, setActiveSlide] = useState(0)
   const [paused, setPaused] = useState(false)
+  const [newsTab, setNewsTab] = useState('news')
+  const [activeResearchIdx, setActiveResearchIdx] = useState(0)
   const homeRef = useRef(null)
   const heroRef = useRef(null)
   const currentProject = projectSlides[activeSlide]
@@ -234,6 +256,36 @@ export default function Home() {
         </div>
       </section>
 
+      <section className="sg-approach sg-approach--research" id="research">
+        <div className="sg-shell sg-approach-grid sg-approach-grid--research">
+          <div className="sg-approach-copy sg-reveal">
+            <p className="sg-overline">Research Focus Areas</p>
+            <h2>Cybersecurity &amp; AI<br />Research</h2>
+            <p>Our areas of research focus across AI, cloud resilience, connected systems, cryptography, and security education.</p>
+            <div className="sg-research-areas-list">
+              {homeResearchAreas.map((area, idx) => (
+                <Link
+                  key={area.slug}
+                  to={`/research/${area.slug}`}
+                  className={`sg-approach-item sg-research-area-item${activeResearchIdx === idx ? ' is-active' : ''}`}
+                  onMouseEnter={() => setActiveResearchIdx(idx)}
+                  onFocus={() => setActiveResearchIdx(idx)}
+                >
+                  <span>{area.title}</span>
+                </Link>
+              ))}
+            </div>
+            <Link to="/research" className="sg-button sg-button--dark">Explore Research →</Link>
+          </div>
+          <div className="sg-approach-media sg-reveal" data-reveal-delay="1">
+            <img
+              src={homeResearchAreas[activeResearchIdx].image}
+              alt={homeResearchAreas[activeResearchIdx].title}
+            />
+          </div>
+        </div>
+      </section>
+
       <section className="sg-showcase" id="projects">
         <div className="sg-shell">
           <div className="sg-section-heading sg-reveal">
@@ -273,7 +325,7 @@ export default function Home() {
       <section className="sg-approach" id="academics">
         <div className="sg-shell sg-approach-grid">
           <div className="sg-approach-media sg-reveal">
-            <img src="/sample_hero_img.jpg" alt="Cybersecurity students collaborating" />
+            <img src="/academic-programs.jpg" alt="Cybersecurity academic programs" />
           </div>
           <div className="sg-approach-copy sg-reveal" data-reveal-delay="1">
             <p className="sg-overline">Academic programs</p>
@@ -314,6 +366,76 @@ export default function Home() {
             </div>
             <Link to="/academics" className="sg-button sg-button--dark">Explore Programs →</Link>
           </div>
+        </div>
+      </section>
+      <section className="sg-news-section" id="news-events">
+        <div className="sg-shell">
+          <div className="sg-news-header sg-reveal">
+            <div>
+              <p className="sg-overline">News &amp; Events</p>
+              <h2>Latest News and Events</h2>
+            </div>
+            <div className="sg-news-controls">
+              <div className="sg-news-tabs" role="tablist" aria-label="News and Events">
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={newsTab === 'news'}
+                  className={`sg-news-tab${newsTab === 'news' ? ' is-active' : ''}`}
+                  onClick={() => setNewsTab('news')}
+                >
+                  Latest News
+                </button>
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={newsTab === 'events'}
+                  className={`sg-news-tab${newsTab === 'events' ? ' is-active' : ''}`}
+                  onClick={() => setNewsTab('events')}
+                >
+                  Events
+                </button>
+              </div>
+              <Link to="/news-events" className="sg-button sg-button--dark">
+                View All →
+              </Link>
+            </div>
+          </div>
+
+          {newsTab === 'news' ? (
+            <div className="sg-news-grid">
+              {homeNewsItems.map((item) => (
+                <Link key={item.id} to="/news-events" className="sg-news-card">
+                  <div className="sg-news-media">
+                    <img src={item.image} alt={item.title} loading="lazy" />
+                    <span className="sg-news-badge">{item.tag}</span>
+                  </div>
+                  <div className="sg-news-body">
+                    <span className="sg-news-date">{item.date}</span>
+                    <h3>{item.title}</h3>
+                    <p>{item.excerpt}</p>
+                    <span className="sg-news-cta">Read story →</span>
+                  </div>
+                </Link>
+              ))}
+            </div>
+          ) : (
+            <div className="sg-news-grid">
+              {homeEventItems.map((ev) => (
+                <Link key={ev.id} to="/news-events" className="sg-news-card">
+                  <div className="sg-news-media">
+                    <img src={ev.image} alt={ev.title} loading="lazy" />
+                    <span className="sg-news-badge">{ev.type}</span>
+                  </div>
+                  <div className="sg-news-body">
+                    <h3>{ev.title}</h3>
+                    <p>{ev.desc}</p>
+                    <span className="sg-news-cta">Explore event →</span>
+                  </div>
+                </Link>
+              ))}
+            </div>
+          )}
         </div>
       </section>
     </main>

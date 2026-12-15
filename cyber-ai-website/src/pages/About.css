@@ -137,268 +137,257 @@
   line-height: 1.5;
 }
 
-/* 2. MIT-Style Asymmetric Overview + Directory Links */
+/* 1. Editorial Overview */
 .about-overview-section {
-  padding: clamp(72px, 8vw, 112px) 0;
+  padding: clamp(52px, 6vw, 84px) 0 clamp(44px, 5vw, 68px);
   background: #ffffff;
 }
 
-.about-overview-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1.35fr) minmax(280px, 0.65fr);
-  gap: clamp(40px, 7vw, 96px);
-  align-items: start;
+.about-overview-copy {
+  max-width: 100%;
 }
 
 .about-overview-lead {
-  margin: 0 0 22px;
-  color: #181a1f;
-  font-size: clamp(1.22rem, 1.8vw, 1.48rem);
-  font-weight: 700;
+  margin: 0 0 28px;
+  max-width: 960px;
+  color: #102438;
+  font-size: clamp(1.24rem, 1.9vw, 1.56rem);
+  font-weight: 750;
   letter-spacing: -0.025em;
-  line-height: 1.55;
+  line-height: 1.52;
+  padding-left: 18px;
+  border-left: 4px solid #52a9bc;
 }
 
-.about-overview-copy p:not(.about-overview-lead) {
-  margin: 0 0 18px;
+.about-overview-cols {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(24px, 4vw, 48px);
+}
+
+.about-overview-cols p {
+  margin: 0;
   color: #4f535c;
-  font-size: 1.02rem;
+  font-size: 1rem;
   line-height: 1.78;
 }
 
-.about-sidebar {
-  padding: 28px;
-  border-radius: 12px;
-  background: #f7f8f6;
-  border: 1px solid #e4e5e9;
-}
-
-.about-sidebar-heading {
-  margin: 0 0 16px;
-  color: #5e6a3e;
-  font-size: 0.8rem;
-  font-weight: 800;
-  letter-spacing: 0.09em;
-  text-transform: uppercase;
-}
-
-.about-quick-links {
-  display: flex;
-  flex-direction: column;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.about-quick-links li {
-  border-top: 1px solid #e4e5e9;
-}
-
-.about-quick-links li:last-child {
-  border-bottom: 1px solid #e4e5e9;
-}
-
-.about-quick-links a {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 14px 4px;
-  color: #181a1f;
-  font-size: 0.96rem;
-  font-weight: 750;
-  text-decoration: none;
-  transition: color 0.16s ease, padding-left 0.16s ease;
-}
-
-.about-quick-links a:hover {
-  color: #0c5e73;
-  padding-left: 6px;
-}
-
-.about-quick-arrow {
-  color: #0c5e73;
-  font-weight: 800;
-}
-
-/* 3. Facts Strip (MIT-style institutional numbers) */
-.about-facts-strip {
-  padding: 44px 0;
-  background: #f7f8f6;
-  border-top: 1px solid #e4e5e9;
-  border-bottom: 1px solid #e4e5e9;
-}
-
-.about-facts-grid {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 24px;
-}
-
-.about-fact-item {
-  padding-left: 18px;
-  border-left: 3px solid #92c44a;
-}
-
-.about-fact-value {
-  display: block;
-  color: #181a1f;
-  font-size: clamp(1.8rem, 3vw, 2.5rem);
-  font-weight: 800;
-  letter-spacing: -0.05em;
-  line-height: 1.05;
-  margin-bottom: 8px;
-}
-
-.about-fact-label {
-  display: block;
-  color: #4f535c;
-  font-size: 0.9rem;
-  font-weight: 600;
-  line-height: 1.45;
-}
-
-/* 4. Mission & Vision Split with Campus Photography */
+/* 2. Interactive Mission & Vision Slider (RAISE Labs–inspired slide movement) */
 .about-vm-section {
-  padding: clamp(76px, 9vw, 120px) 0;
-  background: #ffffff;
+  padding: clamp(56px, 7vw, 88px) 0;
+  background: linear-gradient(180deg, #f6fbfe 0%, #f9fcff 100%);
+  border-top: 1px solid #e3eef5;
+  border-bottom: 1px solid #e3eef5;
   scroll-margin-top: 72px;
 }
 
-.about-vm-header {
-  max-width: 720px;
-  margin-bottom: 48px;
+.about-vm-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 24px;
 }
 
-.about-vm-header h2 {
-  margin: 0;
-  color: #181a1f;
-  font-size: clamp(1.6rem, 2.5vw, 2.25rem);
-  font-weight: 800;
-  letter-spacing: -0.035em;
-  line-height: 1.12;
+.about-vm-tabs {
+  display: inline-flex;
+  gap: 8px;
+  padding: 5px;
+  border-radius: 999px;
+  background: #ffffff;
+  border: 1px solid #dceaf3;
+  box-shadow: 0 4px 14px rgba(12, 60, 100, 0.05);
 }
 
-.about-vm-layout {
+.about-vm-tab {
+  padding: 9px 22px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: #3f5568;
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 750;
+  cursor: pointer;
+  transition: background 0.22s ease, color 0.22s ease, box-shadow 0.22s ease;
+}
+
+.about-vm-tab:hover {
+  color: #0c5e73;
+}
+
+.about-vm-tab.is-active {
+  background: linear-gradient(135deg, #0b5d73 0%, #0e748f 100%);
+  color: #ffffff;
+  box-shadow: 0 6px 16px rgba(11, 93, 115, 0.24);
+}
+
+.about-vm-nav {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.about-vm-arrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1px solid #cfe3ee;
+  background: #ffffff;
+  color: #0e2239;
+  font-size: 1.05rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.about-vm-arrow:hover {
+  background: #0c5e73;
+  border-color: #0c5e73;
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+.about-vm-viewport {
+  overflow: hidden;
+  border-radius: 22px;
+  background: #ffffff;
+  border: 1px solid #dceaf3;
+  box-shadow: 0 20px 46px rgba(12, 46, 74, 0.08);
+}
+
+.about-vm-track {
+  display: flex;
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.about-vm-slide {
+  flex: 0 0 100%;
+  min-width: 100%;
   display: grid;
-  grid-template-columns: minmax(0, 1.05fr) minmax(320px, 0.95fr);
-  gap: clamp(36px, 6vw, 76px);
-  align-items: start;
+  grid-template-columns: minmax(0, 1.1fr) minmax(320px, 0.9fr);
+  align-items: stretch;
 }
 
-.about-vm-cards {
+.about-vm-slide-copy {
   display: flex;
   flex-direction: column;
-  gap: 18px;
-}
-
-.about-vm-card {
-  padding: 32px;
-  border-radius: 12px;
-  border: 1px solid #e4e5e9;
-  background: #fcfcfb;
-}
-
-.about-vm-card--vision {
-  background: #f5f9f1;
+  justify-content: center;
+  padding: clamp(30px, 4vw, 52px);
 }
 
 .about-vm-badge {
   display: inline-block;
-  margin-bottom: 12px;
-  padding: 5px 12px;
+  align-self: flex-start;
+  margin-bottom: 14px;
+  padding: 5px 13px;
   border-radius: 100px;
   background: #e8f6f9;
   border: 1px solid #b5dfe9;
   color: #0c5e73;
   font-size: 0.76rem;
   font-weight: 800;
-  letter-spacing: 0.05em;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
 }
 
-.about-vm-card h3 {
-  margin: 0 0 12px;
-  color: #181a1f;
-  font-size: 1.55rem;
+.about-vm-slide-copy h2 {
+  margin: 0 0 16px;
+  color: #0c1e36;
+  font-size: clamp(1.65rem, 2.6vw, 2.25rem);
   font-weight: 800;
-  letter-spacing: -0.04em;
+  letter-spacing: -0.03em;
+  line-height: 1.12;
 }
 
-.about-vm-card > p {
+.about-vm-desc {
   margin: 0;
-  color: #4f535c;
-  font-size: 0.98rem;
-  line-height: 1.74;
+  color: #334155;
+  font-size: 1.03rem;
+  line-height: 1.78;
+}
+
+.about-vm-specifically {
+  margin-top: 22px;
+}
+
+.about-vm-spec-label {
+  margin: 0 0 12px;
+  color: #0c5e73;
+  font-size: 0.88rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
 }
 
 .about-vision-pillars {
   display: grid;
   gap: 10px;
-  margin: 22px 0 0;
+  margin: 0;
   padding: 0;
   list-style: none;
 }
 
 .about-vision-pillars li {
   display: flex;
-  gap: 12px;
+  gap: 10px;
   align-items: baseline;
-  padding: 12px 14px;
-  border-radius: 8px;
-  background: #ffffff;
-  border: 1px solid #e4e5e9;
-  color: #2c3038;
+  padding: 11px 14px;
+  border-radius: 10px;
+  background: #f4fafe;
+  border: 1px solid #dfeef7;
+  color: #16293d;
   font-size: 0.93rem;
   font-weight: 600;
   line-height: 1.55;
 }
 
 .about-pillar-num {
-  color: #5e6a3e;
-  font-size: 0.8rem;
+  color: #0c5e73;
+  font-size: 0.88rem;
   font-weight: 800;
   flex-shrink: 0;
 }
 
-.about-vm-media {
+.about-vm-slide-media {
   position: relative;
-  display: grid;
-  gap: 18px;
-  padding: 0 24px 24px 0;
+  min-height: 380px;
+  overflow: hidden;
+  background: #0d1d24;
 }
 
-.about-vm-media::after {
-  content: '';
-  position: absolute;
-  right: 0;
-  bottom: 0;
-  width: 68%;
-  height: 54%;
-  border-radius: 12px;
-  background: #c8f35a;
-  z-index: 0;
-}
-
-.about-vm-photo-main {
-  position: relative;
-  z-index: 1;
+.about-vm-slide-media img {
+  display: block;
   width: 100%;
-  height: 310px;
+  height: 100%;
   object-fit: cover;
-  border-radius: 12px;
-  border: 1px solid #e4e5e9;
-  filter: saturate(0.86);
 }
 
-.about-vm-photo-secondary {
-  position: relative;
-  z-index: 1;
-  width: 100%;
-  height: 220px;
-  object-fit: cover;
-  border-radius: 12px;
-  border: 1px solid #e4e5e9;
-  filter: saturate(0.86);
+.about-vm-dots {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 20px;
+}
+
+.about-vm-dot {
+  width: 26px;
+  height: 5px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: #c7dde8;
+  cursor: pointer;
+  transition: width 0.25s ease, background 0.25s ease;
+}
+
+.about-vm-dot.is-active {
+  width: 48px;
+  background: #0c5e73;
 }
 
 /* 5. Explore Further — Photo Story Cards */
@@ -490,12 +479,13 @@
 }
 
 @media (max-width: 960px) {
-  .about-overview-grid,
-  .about-vm-layout {
+  .about-overview-cols,
+  .about-vm-slide {
     grid-template-columns: 1fr;
   }
-  .about-facts-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+  .about-vm-slide-media {
+    min-height: 260px;
+    order: -1;
   }
   .about-stories-grid {
     grid-template-columns: 1fr;
@@ -506,13 +496,10 @@
   .about-shell {
     width: min(100% - 32px, 1200px);
   }
-  .about-facts-grid {
-    grid-template-columns: 1fr;
+  .about-vm-toolbar {
+    flex-wrap: wrap;
   }
-  .about-vm-card {
-    padding: 24px;
-  }
-  .about-vm-media {
-    padding: 0 16px 16px 0;
+  .about-vm-slide-copy {
+    padding: 24px 20px;
   }
 }
