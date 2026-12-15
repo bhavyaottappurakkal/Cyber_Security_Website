@@ -21,8 +21,6 @@ const VM_SLIDES = [
     title: "Our Mission",
     description:
       "Promoting partnership among industry, academia, and the government to foster innovative research and education in Cybersecurity, thus enhancing knowledge, building solutions, and mitigating risks to benefit society.",
-    image: "/campus-life.jpg",
-    imageAlt: "Amrita Vishwa Vidyapeetham Amritapuri Campus",
     pillars: null,
   },
   {
@@ -31,8 +29,6 @@ const VM_SLIDES = [
     title: "Our Vision",
     description:
       "By way of research and academics, develop an ecosystem to pursue interdisciplinary research to protect digital assets of public and national importance.",
-    image: "/cybersecurity-lab.jpg",
-    imageAlt: "Amrita Center for Cybersecurity Systems and Networks research lab",
     pillarsHeading: "Specifically:",
     pillars: [
       "Explore basic and applied research in Cybersecurity Systems & Networks.",
@@ -184,10 +180,6 @@ export default function About() {
                         </ol>
                       </div>
                     )}
-                  </div>
-
-                  <div className="about-vm-slide-media">
-                    <img src={slide.image} alt={slide.imageAlt} />
                   </div>
                 </article>
               ))}
