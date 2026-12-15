@@ -338,7 +338,7 @@ export const DEFAULT_PROGRAM_PAGES = {
       imageAlt: "Postgraduate researchers collaborating on systems and cloud security",
       caption: "Sponsored Systems Security Labs · ISRO, DST & Mission REACH",
       kicker: "Advanced Specialization",
-      title: "Postgraduate Programmes",
+      title: "",
       body: "Postgraduate scholars master kernel internals, formal trust modeling, cloud hypervisor security (SEDO), cryptography, and AI-driven threat intelligence inside dedicated 24/7 research laboratories.",
       highlights: [
         {

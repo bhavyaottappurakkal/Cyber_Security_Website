@@ -285,18 +285,23 @@ export default function Home() {
         <div className="sg-partners-heading sg-reveal">Our Collaborators</div>
         <div className="sg-marquee sg-reveal" data-reveal-delay="1" aria-label="Collaborators and research partners">
           <div className="sg-marquee-track">
-            {[...collaborators, ...collaborators].map((partner, index) => (
-              <a
-                key={`${partner.name}-${index}`}
-                href={partner.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="sg-partner-link"
-                title={partner.fullName}
-                aria-label={`${partner.fullName} (opens in a new tab)`}
-              >
-                <img src={partner.logo} alt={partner.name} className="sg-partner-logo" />
-              </a>
+            {[0, 1].map((dup) => (
+              <div key={dup} className="sg-marquee-group" aria-hidden={dup === 1}>
+                {[...collaborators, ...collaborators].map((partner, index) => (
+                  <a
+                    key={`${dup}-${partner.name}-${index}`}
+                    href={partner.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="sg-partner-link"
+                    title={partner.fullName}
+                    tabIndex={dup === 1 ? -1 : 0}
+                    aria-label={`${partner.fullName} (opens in a new tab)`}
+                  >
+                    <img src={partner.logo} alt={partner.name} className="sg-partner-logo" />
+                  </a>
+                ))}
+              </div>
             ))}
           </div>
         </div>
@@ -305,7 +310,10 @@ export default function Home() {
       <section className="sg-approach sg-approach--research" id="research">
         <div className="sg-shell sg-approach-grid sg-approach-grid--research">
           <div className="sg-approach-copy sg-reveal">
-            <h2>Research Focus Areas</h2>
+            <h2 className="sg-styled-heading">
+              Research <span className="sg-heading-accent">Focus Areas</span>
+            </h2>
+            <span className="sg-section-bar" aria-hidden="true" />
             <p>Our areas of research focus across AI, cloud resilience, connected systems, cryptography, and security education.</p>
             <div className="sg-research-areas-list">
               {homeResearchAreas.map((area, idx) => (
@@ -334,7 +342,10 @@ export default function Home() {
       <section className="sg-showcase" id="projects">
         <div className="sg-shell">
           <div className="sg-section-heading sg-reveal">
-            <h2>Research Projects</h2>
+            <h2 className="sg-styled-heading">
+              Research <span className="sg-heading-accent">Projects</span>
+            </h2>
+            <span className="sg-section-bar" aria-hidden="true" />
           </div>
           <div
             className={`sg-project-slider sg-project-slider--${currentProject.tone} sg-reveal`}
@@ -372,7 +383,10 @@ export default function Home() {
             <img src="/academic-programs.jpg" alt="Cybersecurity academic programs" />
           </div>
           <div className="sg-approach-copy sg-reveal" data-reveal-delay="1">
-            <h2>Academic Programs</h2>
+            <h2 className="sg-styled-heading">
+              Academic <span className="sg-heading-accent">Programs</span>
+            </h2>
+            <span className="sg-section-bar" aria-hidden="true" />
             <p>Undergraduate, postgraduate, doctoral, and online programs in cybersecurity and related fields.</p>
             <div className="sg-approach-list">
               <Link to="/academics/undergraduate" className="sg-approach-item">
@@ -415,7 +429,10 @@ export default function Home() {
         <div className="sg-shell">
           <div className="sg-news-header sg-reveal">
             <div>
-              <h2>Latest News and Events</h2>
+              <h2 className="sg-styled-heading">
+                Latest <span className="sg-heading-accent">News &amp; Events</span>
+              </h2>
+              <span className="sg-section-bar" aria-hidden="true" />
             </div>
             <div className="sg-news-controls">
               <div className="sg-news-tabs" role="tablist" aria-label="News and Events">

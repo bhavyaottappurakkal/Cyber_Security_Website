@@ -50,7 +50,6 @@ export default function Publications() {
             {whitePapers.map((wp) => (
               <div key={wp.title} className="whitepaper-card">
                 <div className="wp-content">
-                  <span className="badge badge-gold">{wp.badge}</span>
                   <h3 className="wp-title">{wp.title}</h3>
                   <p className="wp-desc">{wp.desc}</p>
                 </div>
@@ -69,9 +68,6 @@ export default function Publications() {
           <div className="projects-grid">
             {researchHighlights.map((item) => (
               <div key={item.title} className="project-detail-card">
-                <div className="pdc-tags">
-                  <span className="badge badge-blue">{item.tag}</span>
-                </div>
                 <h3 className="pdc-proj-title">{item.title}</h3>
                 <p className="pdc-proj-desc">{item.desc}</p>
               </div>

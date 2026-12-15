@@ -187,107 +187,189 @@
   line-height: 1.72;
 }
 
-/* Project Detail Modal */
-.project-modal-backdrop {
-  position: fixed;
-  inset: 0;
-  z-index: 1200;
-  background: rgba(24, 26, 31, 0.56);
-  backdrop-filter: blur(6px);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 24px;
-  animation: fadeInUp 0.2s ease;
-}
-
-.project-modal {
-  width: min(740px, 100%);
-  max-height: 88vh;
-  overflow-y: auto;
-  border-radius: 16px;
+/* ===================================================
+   PROJECT DETAIL PAGE (RAISE Labs–inspired layout)
+   =================================================== */
+.project-detail-page {
   background: #ffffff;
-  border: 1px solid #e4e5e9;
-  box-shadow: 0 28px 64px rgba(15, 23, 42, 0.26);
+  color: #0d2545;
 }
 
-.project-modal-media {
-  position: relative;
-  height: 240px;
-  overflow: hidden;
+.pd-hero-section {
+  background: linear-gradient(180deg, #f8fcff 0%, #ffffff 100%);
 }
 
-.project-modal-media img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.project-modal-close {
-  position: absolute;
-  top: 14px;
-  right: 14px;
-  width: 38px;
-  height: 38px;
-  border-radius: 100px;
-  border: 1px solid rgba(255, 255, 255, 0.7);
-  background: rgba(24, 26, 31, 0.72);
-  color: #ffffff;
-  font-size: 1rem;
-  font-weight: 700;
-  cursor: pointer;
-  display: inline-flex;
+.pd-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(320px, 0.9fr);
+  gap: clamp(32px, 5vw, 68px);
   align-items: center;
-  justify-content: center;
 }
 
-.project-modal-content {
-  padding: 32px;
+.pd-meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 18px;
 }
 
-.project-modal-cat {
-  display: inline-block;
-  margin-bottom: 12px;
-  padding: 5px 12px;
-  border-radius: 100px;
-  background: #e8f6f9;
+.pd-meta-chip {
+  padding: 5px 13px;
+  border-radius: 999px;
+  background: #e6f5fb;
   border: 1px solid #b5dfe9;
   color: #0c5e73;
-  font-size: 0.76rem;
+  font-size: 0.78rem;
   font-weight: 800;
-  letter-spacing: 0.05em;
+  letter-spacing: 0.04em;
   text-transform: uppercase;
 }
 
-.project-modal-content h2 {
-  margin: 0 0 14px;
-  font-size: clamp(1.4rem, 2.4vw, 1.9rem);
-  letter-spacing: -0.04em;
-  line-height: 1.18;
-  color: #181a1f;
+.pd-meta-dot {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: #9bb7cc;
 }
 
-.project-modal-lead {
-  margin: 0 0 14px;
-  color: #242830;
-  font-size: 1.02rem;
-  font-weight: 600;
+.pd-meta-text {
+  color: #36495f;
+  font-size: 0.88rem;
+  font-weight: 700;
+}
+
+.pd-meta-status {
+  color: #0f8a96;
+  font-size: 0.84rem;
+  font-weight: 800;
+}
+
+.pd-lead {
+  margin: 0 0 16px;
+  color: #0d2545;
+  font-size: clamp(1.08rem, 1.45vw, 1.24rem);
+  font-weight: 700;
+  line-height: 1.58;
+}
+
+.pd-overview {
+  margin: 0 0 24px;
+  color: #36495f;
+  font-size: 1rem;
+  line-height: 1.78;
+}
+
+.pd-impact-box {
+  padding: 20px 22px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #f1f8fe 0%, #e9f6fc 100%);
+  border: 1px solid #d4eaf7;
+  border-left: 4px solid #199ec0;
+  margin-bottom: 26px;
+}
+
+.pd-impact-box h3 {
+  margin: 0 0 6px;
+  color: #0d2545;
+  font-size: 0.96rem;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+}
+
+.pd-impact-box p {
+  margin: 0;
+  color: #36495f;
+  font-size: 0.94rem;
   line-height: 1.65;
 }
 
-.project-modal-desc {
+.pd-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.pd-media-frame {
+  border-radius: 22px;
+  overflow: hidden;
+  border: 1px solid #d4eaf7;
+  background: #0d1d24;
+  box-shadow: 0 22px 48px rgba(12, 60, 100, 0.14);
+}
+
+.pd-media-frame img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 11;
+  object-fit: cover;
+}
+
+.pd-objectives-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.pd-objective-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 18px 20px;
+  border-radius: 16px;
+  background: #ffffff;
+  border: 1px solid #dbeaf4;
+  box-shadow: 0 6px 20px rgba(13, 37, 69, 0.045);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.pd-objective-card:hover {
+  transform: translateY(-2px);
+  border-color: #9ed4ea;
+  box-shadow: 0 12px 28px rgba(12, 94, 115, 0.09);
+}
+
+.pd-obj-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
+  border-radius: 11px;
+  background: #e6f5fb;
+  color: #0c5e73;
+}
+
+.pd-obj-icon svg {
+  width: 21px;
+  height: 21px;
+}
+
+.pd-obj-divider {
+  width: 1px;
+  height: 30px;
+  flex-shrink: 0;
+  background: rgba(148, 163, 184, 0.28);
+}
+
+.pd-objective-card p {
   margin: 0;
-  color: #4f535c;
-  font-size: 0.96rem;
-  line-height: 1.76;
+  color: #0d2545;
+  font-size: 0.94rem;
+  font-weight: 650;
+  line-height: 1.5;
 }
 
 @media (max-width: 1024px) {
   .projects-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pd-split { grid-template-columns: 1fr; }
+  .pd-media-col { order: -1; max-width: 620px; }
 }
 
 @media (max-width: 640px) {
   .projects-grid { grid-template-columns: 1fr; }
+  .pd-objectives-grid { grid-template-columns: 1fr; }
   .whitepaper-card { flex-direction: column; gap: 14px; padding: 24px; }
-  .project-modal-content { padding: 24px 20px; }
 }

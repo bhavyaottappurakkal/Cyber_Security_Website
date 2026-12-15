@@ -297,9 +297,6 @@ export default function ProgramPageRenderer({ programKey }) {
                   {card.image && (
                     <ResolvedCardImage src={card.image} alt={card.title} />
                   )}
-                  {card.badge && (
-                    <span className="cmu-card-badge">{card.badge}</span>
-                  )}
                   <h3 className="cmu-col2-title">{card.title}</h3>
                   <p>{renderMultiLine(card.body)}</p>
                   {card.bullets?.length > 0 && (
