@@ -91,7 +91,7 @@
 .about-overline {
   display: inline-block;
   margin: 0 0 16px;
-  color: #5e6a3e;
+  color: #178ea8;
   font-size: 0.875rem;
   font-weight: 800;
   letter-spacing: 0.09em;
@@ -393,8 +393,8 @@
 /* 5. Explore Further — Photo Story Cards */
 .about-stories-section {
   padding: clamp(72px, 8vw, 112px) 0;
-  background: #f7f8f6;
-  border-top: 1px solid #e4e5e9;
+  background: linear-gradient(180deg, #f2f9fe 0%, #f8fcff 100%);
+  border-top: 1px solid #dbeaf4;
 }
 
 .about-stories-heading {

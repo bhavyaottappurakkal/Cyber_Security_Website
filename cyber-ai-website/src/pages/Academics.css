@@ -18,7 +18,7 @@
 
 /* Breadcrumbs */
 .cmu-sub-breadcrumbs {
-  background: #fbfbf8;
+  background: #f3f9fe;
   border-bottom: 1px solid #e4e5e9;
   padding: 13px 0;
   font-size: 0.84rem;
@@ -53,7 +53,7 @@
 .cmu-prog-hero,
 .lan-hero {
   position: relative;
-  background: #fbfbf8;
+  background: #f3f9fe;
   color: #181a1f;
   overflow: hidden;
   border-bottom: 1px solid #e4e5e9;
@@ -68,7 +68,7 @@
   width: 30rem;
   height: 30rem;
   border-radius: 50%;
-  background: #c8f35a;
+  background: rgba(56, 200, 232, 0.3);
   opacity: 0.32;
   pointer-events: none;
   z-index: 0;
@@ -111,7 +111,7 @@
 .lan-hero-eyebrow {
   display: inline-block;
   margin-bottom: 16px;
-  color: #5e6a3e;
+  color: #178ea8;
   font-size: 0.875rem;
   font-weight: 800;
   letter-spacing: 0.09em;
@@ -230,7 +230,7 @@
   padding: 8px 14px;
   border-radius: 100px;
   border: 1px solid #e4e5e9;
-  background: #fbfbf8;
+  background: #f3f9fe;
   color: #353840;
   font-size: 0.84rem;
   font-weight: 700;
@@ -255,7 +255,7 @@
 }
 
 .cmu-sub-band--grey {
-  background: #f7f8f6;
+  background: #f2f9fe;
   border-top: 1px solid #e4e5e9;
   border-bottom: 1px solid #e4e5e9;
 }
@@ -310,7 +310,7 @@
   width: 72%;
   height: 74%;
   border-radius: 10px;
-  background: #c8f35a;
+  background: rgba(56, 200, 232, 0.3);
   z-index: 0;
 }
 
@@ -336,7 +336,7 @@
 .cmu-feature-kicker {
   display: inline-block;
   margin-bottom: 14px;
-  color: #5e6a3e;
+  color: #178ea8;
   font-size: 0.85rem;
   font-weight: 800;
   letter-spacing: 0.09em;
@@ -367,7 +367,7 @@
   align-items: center;
   min-height: 44px;
   padding: 10px 14px;
-  border-left: 3px solid #92c44a;
+  border-left: 3px solid #199ec0;
   border-radius: 0 6px 6px 0;
   background: #ffffff;
   color: #354051;
@@ -483,7 +483,7 @@
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: #92c44a;
+  background: #199ec0;
 }
 
 .cmu-card-tags {
@@ -600,7 +600,7 @@
 .cmu-curr-sem-label {
   display: inline-block;
   margin-bottom: 18px;
-  color: #5e6a3e;
+  color: #178ea8;
   font-size: 0.84rem;
   font-weight: 800;
   letter-spacing: 0.09em;
@@ -621,7 +621,7 @@
   gap: 12px;
   padding: 10px 12px;
   border-radius: 8px;
-  background: #f7f8f6;
+  background: #f2f9fe;
   color: #181a1f;
   font-size: 0.93rem;
   font-weight: 600;

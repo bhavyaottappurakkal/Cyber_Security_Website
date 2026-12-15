@@ -41,7 +41,7 @@
 .contact-info-card h4 {
   font-size: 0.82rem;
   font-weight: 800;
-  color: #5e6a3e;
+  color: #178ea8;
   text-transform: uppercase;
   letter-spacing: 0.08em;
   margin-bottom: 4px;
@@ -66,7 +66,7 @@
 
 /* Location Card (Warm Home Palette) */
 .map-placeholder {
-  background: #e9f2d9;
+  background: #e6f5fb;
   border: 1px solid #d5e4bc;
   border-radius: 12px;
   padding: 40px 28px;
@@ -138,7 +138,7 @@
   font-size: 0.95rem;
   font-family: 'Plus Jakarta Sans', var(--font-sans);
   color: #181a1f;
-  background: #fbfbf8;
+  background: #f3f9fe;
   transition: border-color 0.16s ease, background 0.16s ease, box-shadow 0.16s ease;
   outline: none;
   resize: vertical;

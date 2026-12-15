@@ -2,25 +2,16 @@ import { useEffect, useRef } from 'react'
 
 function createNodes(count) {
   const nodes = []
+  // Distribute nodes evenly across the entire hero background (stratified jitter grid)
+  const cols = Math.ceil(Math.sqrt(count * 1.8))
+  const rows = Math.ceil(count / cols)
   for (let i = 0; i < count; i += 1) {
-    // Concentrate nodes in the right-hand cyber illustration, especially the top-right network region
-    const inTopRightCluster = i < Math.floor(count * 0.58)
-    const inBottomCluster = !inTopRightCluster && i < Math.floor(count * 0.78)
+    const col = i % cols
+    const row = Math.floor(i / cols)
+    const nx = Math.min(0.98, Math.max(0.02, (col + 0.15 + Math.random() * 0.7) / cols))
+    const ny = Math.min(0.96, Math.max(0.04, (row + 0.15 + Math.random() * 0.7) / rows))
 
-    let nx
-    let ny
-    if (inTopRightCluster) {
-      nx = 0.54 + Math.random() * 0.48
-      ny = -0.02 + Math.random() * 0.54
-    } else if (inBottomCluster) {
-      nx = 0.46 + Math.random() * 0.54
-      ny = 0.68 + Math.random() * 0.34
-    } else {
-      nx = 0.44 + Math.random() * 0.56
-      ny = 0.06 + Math.random() * 0.9
-    }
-
-    const isHub = i % 7 === 0
+    const isHub = i % 6 === 0
     nodes.push({
       nx,
       ny,
@@ -30,11 +21,11 @@ function createNodes(count) {
       oy: 0,
       vx: 0,
       vy: 0,
-      radius: isHub ? 4.4 + Math.random() * 2.2 : 2.1 + Math.random() * 2.0,
+      radius: isHub ? 3.8 + Math.random() * 1.6 : 2.0 + Math.random() * 1.4,
       phase: Math.random() * Math.PI * 2,
-      driftSpeed: 0.45 + Math.random() * 0.65,
-      driftAmpX: 6 + Math.random() * 10,
-      driftAmpY: 5 + Math.random() * 9,
+      driftSpeed: 0.42 + Math.random() * 0.6,
+      driftAmpX: 8 + Math.random() * 12,
+      driftAmpY: 6 + Math.random() * 10,
       isHub,
     })
   }
@@ -57,7 +48,7 @@ export default function HeroNetworkOverlay({ containerRef }) {
     let height = container.clientHeight
     let dpr = Math.min(window.devicePixelRatio || 1, 2)
 
-    const nodeCount = width < 760 ? 24 : 44
+    const nodeCount = width < 760 ? 34 : 68
     const nodes = createNodes(nodeCount)
 
     const mouse = {
@@ -179,12 +170,12 @@ export default function HeroNetworkOverlay({ containerRef }) {
             }
           }
 
-          const alpha = Math.min(0.85, proximity * (0.32 + hoverBoost * 0.52))
+          const alpha = Math.min(0.68, proximity * (0.24 + hoverBoost * 0.46))
           ctx.beginPath()
           ctx.moveTo(a.x, a.y)
           ctx.lineTo(b.x, b.y)
-          ctx.strokeStyle = `rgba(124, 240, 246, ${alpha.toFixed(3)})`
-          ctx.lineWidth = 1.05 + hoverBoost * 1.15
+          ctx.strokeStyle = `rgba(18, 134, 172, ${alpha.toFixed(3)})`
+          ctx.lineWidth = 1.0 + hoverBoost * 1.1
           ctx.stroke()
         }
       }
@@ -201,18 +192,18 @@ export default function HeroNetworkOverlay({ containerRef }) {
           ctx.beginPath()
           ctx.moveTo(mouse.x, mouse.y)
           ctx.lineTo(node.x, node.y)
-          ctx.strokeStyle = `rgba(145, 248, 252, ${(proximity * 0.78).toFixed(3)})`
-          ctx.lineWidth = 1.1 + proximity * 1.1
+          ctx.strokeStyle = `rgba(12, 114, 152, ${(proximity * 0.72).toFixed(3)})`
+          ctx.lineWidth = 1.15 + proximity * 1.1
           ctx.stroke()
 
           // Subtle moving data pulse along hovered connection
-          if (!reducedMotion && proximity > 0.22) {
+          if (!reducedMotion && proximity > 0.2) {
             const t = (elapsed * 0.9 + node.phase) % 1
             const px = node.x + dx * t
             const py = node.y + dy * t
             ctx.beginPath()
-            ctx.arc(px, py, 1.8, 0, Math.PI * 2)
-            ctx.fillStyle = `rgba(210, 254, 255, ${(proximity * 0.9).toFixed(3)})`
+            ctx.arc(px, py, 2.0, 0, Math.PI * 2)
+            ctx.fillStyle = `rgba(14, 154, 198, ${(proximity * 0.92).toFixed(3)})`
             ctx.fill()
           }
         }
@@ -221,14 +212,14 @@ export default function HeroNetworkOverlay({ containerRef }) {
         ctx.save()
         ctx.beginPath()
         ctx.arc(mouse.x, mouse.y, 4.2, 0, Math.PI * 2)
-        ctx.shadowColor = 'rgba(116, 242, 248, 0.95)'
-        ctx.shadowBlur = 16
-        ctx.fillStyle = `rgba(165, 250, 255, ${(0.75 * mouse.strength).toFixed(3)})`
+        ctx.shadowColor = 'rgba(20, 156, 198, 0.75)'
+        ctx.shadowBlur = 14
+        ctx.fillStyle = `rgba(18, 148, 190, ${(0.82 * mouse.strength).toFixed(3)})`
         ctx.fill()
         ctx.restore()
       }
 
-      // Draw glowing cyan nodes
+      // Draw crisp cyber-teal nodes
       for (const node of nodes) {
         let hoverBoost = 0
         if (mouse.strength > 0.01) {
@@ -239,14 +230,14 @@ export default function HeroNetworkOverlay({ containerRef }) {
         }
 
         const r = node.radius + hoverBoost * 1.8
-        const alpha = Math.min(0.96, 0.56 + hoverBoost * 0.4)
+        const alpha = Math.min(0.9, 0.42 + hoverBoost * 0.48)
 
         ctx.save()
         ctx.beginPath()
         ctx.arc(node.x, node.y, r, 0, Math.PI * 2)
-        ctx.shadowColor = 'rgba(104, 236, 244, 0.9)'
-        ctx.shadowBlur = (node.isHub ? 14 : 9) + hoverBoost * 10
-        ctx.fillStyle = `rgba(128, 243, 248, ${alpha.toFixed(3)})`
+        ctx.shadowColor = 'rgba(20, 154, 196, 0.65)'
+        ctx.shadowBlur = (node.isHub ? 10 : 6) + hoverBoost * 10
+        ctx.fillStyle = `rgba(18, 142, 182, ${alpha.toFixed(3)})`
         ctx.fill()
         ctx.restore()
       }
