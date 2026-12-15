@@ -301,7 +301,6 @@ export default function NewsEvents() {
         <section className="section" id="events">
           <div className="container">
             <div className="section-header">
-              <span className="section-label">Events</span>
               <h2 className="section-title">
                 Events &amp; Student Initiatives
               </h2>

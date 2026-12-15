@@ -318,15 +318,15 @@ export const DEFAULT_PROGRAM_PAGES = {
     accentColor: "#c59b27",
     breadcrumbLabel: "Post Graduate Programme",
     hero: {
-      eyebrow: "Academics · M.Tech. & M.C.A.",
+      eyebrow: "Academics · M.Tech.",
       title: "Post Graduate Programme",
-      lead: "A 2-year M.Tech. in Cyber Security Systems & Networks and M.C.A. in Cyber Security offering advanced specialization in systems security, network forensics, cloud security, and AI defense.",
+      lead: "A 2-year M.Tech. in Cyber Security Systems & Networks offering advanced specialization in systems security, network forensics, cloud security, and AI defense.",
       body: "Designed at the Amrita Center for Cybersecurity Systems and Networks (Amritapuri Campus), our postgraduate programs combine deep theoretical rigor with sponsored research laboratories, international dual-degree pathways, and year-long industry internships.",
       image: "/cybersecurity-lab.jpg",
       imageAlt: "Postgraduate scholars in the Cyber Security Systems and Networks Research Lab",
       stats: [
         { id: "pg-s1", label: "Duration", value: "2 Years (4 Semesters)" },
-        { id: "pg-s2", label: "Degrees Offered", value: "M.Tech. & M.C.A." },
+        { id: "pg-s2", label: "Degree Offered", value: "M.Tech." },
         { id: "pg-s3", label: "Fellowships", value: "GATE / AICTE & R&D Grants" },
         { id: "pg-s4", label: "International", value: "VU Amsterdam & L’Aquila" },
       ],
@@ -344,10 +344,6 @@ export const DEFAULT_PROGRAM_PAGES = {
         {
           id: "pg-h1",
           text: "M.Tech. in Cyber Security Systems & Networks: 80+ credit engineering degree focused on Systems Security, Cloud Architecture, and AI Defense.",
-        },
-        {
-          id: "pg-h2",
-          text: "M.C.A. in Cyber Security: Specialized postgraduate training in secure enterprise architecture, application security, and digital forensics.",
         },
         {
           id: "pg-h3",

@@ -195,7 +195,6 @@ export default function ResearchDetail() {
       <section className="section section-alt">
         <div className="container">
           <div className="section-header">
-            <span className="section-label">Continue Exploring</span>
             <h2 className="section-title">Other Research Focus Areas</h2>
           </div>
 

@@ -41,7 +41,6 @@ export default function Publications() {
       <section className="section">
         <div className="container">
           <div className="section-header">
-            <span className="section-label">Policy &amp; Research</span>
             <h2 className="section-title">
               White Papers &amp; Policy Blueprints
             </h2>
@@ -64,7 +63,6 @@ export default function Publications() {
       <section className="section section-alt">
         <div className="container">
           <div className="section-header">
-            <span className="section-label">Recognition &amp; Impact</span>
             <h2 className="section-title">Featured Research Publications</h2>
             <div className="divider"></div>
           </div>

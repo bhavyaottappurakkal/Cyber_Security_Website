@@ -182,7 +182,6 @@ export default function Projects() {
       <section className="section">
         <div className="container">
           <div className="section-header">
-            <span className="section-label">Policy &amp; Research</span>
             <h2 className="section-title">
               White Papers &amp; Policy Blueprints
             </h2>

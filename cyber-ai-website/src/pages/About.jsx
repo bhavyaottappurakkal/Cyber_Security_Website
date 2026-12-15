@@ -115,7 +115,6 @@ export default function About() {
         <div className="about-shell">
           <div className="about-overview-split">
             <div className="about-overview-copy">
-              <p className="about-overline">About the Center</p>
               <h2 className="about-overview-heading">
                 Amrita Center for Cybersecurity Systems and Networks
               </h2>

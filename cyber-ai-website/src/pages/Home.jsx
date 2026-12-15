@@ -305,8 +305,7 @@ export default function Home() {
       <section className="sg-approach sg-approach--research" id="research">
         <div className="sg-shell sg-approach-grid sg-approach-grid--research">
           <div className="sg-approach-copy sg-reveal">
-            <p className="sg-overline">Research Focus Areas</p>
-            <h2>Cybersecurity &amp; AI<br />Research</h2>
+            <h2>Research Focus Areas</h2>
             <p>Our areas of research focus across AI, cloud resilience, connected systems, cryptography, and security education.</p>
             <div className="sg-research-areas-list">
               {homeResearchAreas.map((area, idx) => (
@@ -335,8 +334,7 @@ export default function Home() {
       <section className="sg-showcase" id="projects">
         <div className="sg-shell">
           <div className="sg-section-heading sg-reveal">
-            <p className="sg-overline">Research Projects</p>
-            <h2>Advancing trustworthy AI, cloud resilience, and cyber defense.</h2>
+            <h2>Research Projects</h2>
           </div>
           <div
             className={`sg-project-slider sg-project-slider--${currentProject.tone} sg-reveal`}
@@ -374,8 +372,7 @@ export default function Home() {
             <img src="/academic-programs.jpg" alt="Cybersecurity academic programs" />
           </div>
           <div className="sg-approach-copy sg-reveal" data-reveal-delay="1">
-            <p className="sg-overline">Academic programs</p>
-            <h2>Cybersecurity<br />Programs</h2>
+            <h2>Academic Programs</h2>
             <p>Undergraduate, postgraduate, doctoral, and online programs in cybersecurity and related fields.</p>
             <div className="sg-approach-list">
               <Link to="/academics/undergraduate" className="sg-approach-item">
@@ -384,7 +381,7 @@ export default function Home() {
                   <path d="M6 12v5c3 2 9 2 12 0v-5" />
                   <path d="M22 10v6" />
                 </svg>
-                <span>Undergraduate Programs</span>
+                <span>Undergraduate Programs (B.Tech.)</span>
               </Link>
               <Link to="/academics/postgraduate" className="sg-approach-item">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -392,7 +389,7 @@ export default function Home() {
                   <path d="m3 12 9 4.5 9-4.5" />
                   <path d="m3 16.5 9 4.5 9-4.5" />
                 </svg>
-                <span>Postgraduate Programs</span>
+                <span>Postgraduate Programs (M.Tech.)</span>
               </Link>
               <Link to="/academics/phd" className="sg-approach-item">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -400,14 +397,14 @@ export default function Home() {
                   <path d="M10 3v6l-5.2 9.4A2 2 0 0 0 6.5 21h11a2 2 0 0 0 1.7-2.6L14 9V3" />
                   <path d="M7.5 15h9" />
                 </svg>
-                <span>Doctoral Programs</span>
+                <span>Doctoral Programs (Ph.D.)</span>
               </Link>
               <Link to="/academics/online-mca" className="sg-approach-item">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                   <rect x="3" y="4" width="18" height="12" rx="2" />
                   <path d="M2 20h20" />
                 </svg>
-                <span>Online Degree Programs</span>
+                <span>Online Degree Programs (Online MCA)</span>
               </Link>
             </div>
             <Link to="/academics" className="sg-button sg-button--dark">Explore Programs →</Link>
@@ -418,7 +415,6 @@ export default function Home() {
         <div className="sg-shell">
           <div className="sg-news-header sg-reveal">
             <div>
-              <p className="sg-overline">News &amp; Events</p>
               <h2>Latest News and Events</h2>
             </div>
             <div className="sg-news-controls">

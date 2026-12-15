@@ -231,9 +231,6 @@ export default function ProgramPageRenderer({ programKey }) {
                 </div>
               )}
               <div className="cmu-feature-content" data-reveal="up">
-                {feature.kicker && (
-                  <span className="cmu-feature-kicker">{feature.kicker}</span>
-                )}
                 {feature.title && <h2 className="cmu-sub-h2">{feature.title}</h2>}
                 {feature.body && <p>{feature.body}</p>}
                 {feature.highlights?.length > 0 && (
