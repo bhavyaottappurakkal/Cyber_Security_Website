@@ -9,7 +9,7 @@ const NAV_ITEMS = [
   { key: 'about', label: 'Who We Are', targetId: 'feature', hasMenu: true },
   { key: 'research-projects', label: 'Research & Projects', targetId: 'research-projects', hasMenu: true },
   { key: 'academics', label: 'Academics', targetId: 'academics', hasMenu: true },
-  { key: 'faculty', label: 'People', targetId: 'faculty', hasMenu: true },
+  { key: 'faculty', label: 'People', targetId: 'faculty', path: '/leadership' },
   { key: 'news-events', label: 'News & Events', targetId: 'news', hasMenu: true },
   { key: 'contact', label: 'Contact Us', targetId: 'contact', path: '/contact' },
 ]
@@ -31,9 +31,6 @@ const DROPDOWN_MENUS = {
     { title: 'Amrita Online', path: '/academics/online-mca' },
     { title: 'PhD Programme', path: '/academics/phd' },
     { title: 'Placements', path: '/placements' },
-  ],
-  faculty: [
-    { title: 'Faculty & Researchers', path: '/leadership#core-faculty' },
   ],
   'news-events': [
     { title: 'Latest News', path: '/news-events' },
@@ -73,9 +70,14 @@ export default function Navbar() {
   useEffect(() => {
     if (location.pathname !== '/') {
       if (location.pathname.startsWith('/academics')) setActiveSection('academics')
-      else if (location.pathname === '/about' || location.pathname === '/leadership') setActiveSection('feature')
+      else if (location.pathname === '/about') setActiveSection('feature')
+      else if (location.pathname === '/leadership') setActiveSection('faculty')
       else if (location.pathname === '/news-events') setActiveSection('news')
-      else if (['/research', '/projects', '/publications'].includes(location.pathname)) setActiveSection('research-projects')
+      else if (
+        location.pathname.startsWith('/research') ||
+        location.pathname.startsWith('/projects') ||
+        location.pathname === '/publications'
+      ) setActiveSection('research-projects')
       else if (location.pathname === '/placements') setActiveSection('academics')
       else if (location.pathname === '/contact') setActiveSection('contact')
       else setActiveSection('')

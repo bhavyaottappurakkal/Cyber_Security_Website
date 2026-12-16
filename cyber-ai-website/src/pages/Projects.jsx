@@ -69,9 +69,7 @@ export default function Projects() {
       <section className="section">
         <div className="container">
           <div className="section-header">
-            <h2 className="section-title">
-              White Papers &amp; Policy Blueprints
-            </h2>
+            <h2 className="section-title">White Papers</h2>
             <div className="divider"></div>
             <p className="section-subtitle">
               Evidence-based policy frameworks and research blueprints

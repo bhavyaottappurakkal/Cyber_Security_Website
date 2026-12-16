@@ -1,83 +1,218 @@
-import { Link } from "react-router-dom";
+import { useMemo, useState } from "react";
 import PageBanner from "../components/PageBanner";
-import "./Projects.css";
-
-const whitePapers = [
-  {
-    badge: "Policy Blueprint · 2025",
-    title: "Agentic AI Safety Framework for India and the Global South",
-    desc: "A comprehensive framework addressing safety, ethics, and governance of Agentic AI systems tailored to the needs of India and the Global South, released at the AI Safety Conclave (December 2025).",
-  },
-  {
-    badge: "Policy Blueprint · 2025",
-    title: "AI Sovereignty Blueprint for India and the Global South",
-    desc: "A strategic policy blueprint outlining architectures for AI sovereignty, privacy-preserving data governance, indigenous AI infrastructure, and technological self-reliance.",
-  },
-];
-
-const researchHighlights = [
-  {
-    tag: "Best Paper Award · Jul 2026",
-    title: "Study on Generative AI's Moral Advice — ACL 2026 Workshop",
-    desc: "Amrita Vishwa Vidyapeetham researchers won the Best Paper Award at the ACL 2026 Workshop examining how generative AI systems provide moral guidance and its ethical implications.",
-  },
-  {
-    tag: "Research Study · Jul 2026",
-    title: "Artificial Intelligence and Online Exploitation",
-    desc: "First-hand research investigating how AI is industrialising online scams, romance scams, fraudulent messaging, and illicit recruitment pipelines through interviews with insiders and survivors.",
-  },
-  {
-    tag: "Patents & Innovation",
-    title: "100+ Patents Granted Across Amrita Vishwa Vidyapeetham",
-    desc: "Extensive research contributions published in internationally renowned journals and conferences across cybersecurity, cryptography, cloud trust models, IoT, and AI safety.",
-  },
-];
+import {
+  PUBLICATIONS_DATA,
+  PUBLICATION_TYPES,
+  PUBLICATION_YEARS,
+} from "../data/publicationsData";
+import "./Publications.css";
 
 export default function Publications() {
+  const [activeType, setActiveType] = useState("All");
+  const [activeYear, setActiveYear] = useState("All");
+  const [searchQuery, setSearchQuery] = useState("");
+  const [expandedId, setExpandedId] = useState(null);
+
+  const typeCounts = useMemo(() => {
+    const counts = { All: PUBLICATIONS_DATA.length };
+    for (const t of PUBLICATION_TYPES) {
+      if (t !== "All") {
+        counts[t] = PUBLICATIONS_DATA.filter((p) => p.type === t).length;
+      }
+    }
+    return counts;
+  }, []);
+
+  const filteredPublications = useMemo(() => {
+    const q = searchQuery.trim().toLowerCase();
+    return PUBLICATIONS_DATA.filter((pub) => {
+      if (activeType !== "All" && pub.type !== activeType) return false;
+      if (activeYear !== "All" && String(pub.year) !== activeYear) return false;
+      if (!q) return true;
+      return (
+        pub.title.toLowerCase().includes(q) ||
+        pub.authors.toLowerCase().includes(q) ||
+        pub.venue.toLowerCase().includes(q) ||
+        pub.researchArea.toLowerCase().includes(q)
+      );
+    });
+  }, [activeType, activeYear, searchQuery]);
+
+  const hasActiveFilters =
+    activeType !== "All" || activeYear !== "All" || searchQuery.trim() !== "";
+
+  const resetFilters = () => {
+    setActiveType("All");
+    setActiveYear("All");
+    setSearchQuery("");
+  };
+
   return (
     <div className="publications-page">
       <PageBanner title="Publications" crumbs={[{ label: "Publications" }]} />
 
-      <section className="section">
+      <section className="section section-alt pub-section">
         <div className="container">
-          <div className="section-header">
-            <h2 className="section-title">
-              White Papers &amp; Policy Blueprints
-            </h2>
-            <div className="divider"></div>
-          </div>
-          <div className="whitepapers-list">
-            {whitePapers.map((wp) => (
-              <div key={wp.title} className="whitepaper-card">
-                <div className="wp-content">
-                  <h3 className="wp-title">{wp.title}</h3>
-                  <p className="wp-desc">{wp.desc}</p>
-                </div>
+          {/* Search & Type/Year Filters */}
+          <div className="pub-controls-card">
+            <div className="pub-search-row">
+              <div className="pub-search-wrap">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
+                >
+                  <circle cx="11" cy="11" r="8" />
+                  <path d="m21 21-4.3-4.3" />
+                </svg>
+                <input
+                  type="search"
+                  className="pub-search-input"
+                  placeholder="Search by title, author, journal, or topic..."
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  aria-label="Search publications"
+                />
               </div>
-            ))}
-          </div>
-        </div>
-      </section>
 
-      <section className="section section-alt">
-        <div className="container">
-          <div className="section-header">
-            <h2 className="section-title">Featured Research Publications</h2>
-            <div className="divider"></div>
-          </div>
-          <div className="projects-grid">
-            {researchHighlights.map((item) => (
-              <div key={item.title} className="project-detail-card">
-                <h3 className="pdc-proj-title">{item.title}</h3>
-                <p className="pdc-proj-desc">{item.desc}</p>
+              <div className="pub-count-bar">
+                <span>
+                  Showing <strong>{filteredPublications.length}</strong> of{" "}
+                  <strong>{PUBLICATIONS_DATA.length}</strong> publications
+                  (2020–2026)
+                </span>
+                {hasActiveFilters && (
+                  <button
+                    type="button"
+                    className="pub-reset-btn"
+                    onClick={resetFilters}
+                  >
+                    Reset filters
+                  </button>
+                )}
               </div>
-            ))}
+            </div>
+
+            {/* Publication Type Filter */}
+            <div className="pub-filter-group">
+              <span className="pub-filter-label">Type</span>
+              <div
+                className="pub-filter-pills"
+                role="tablist"
+                aria-label="Filter by publication type"
+              >
+                {PUBLICATION_TYPES.map((type) => (
+                  <button
+                    key={type}
+                    type="button"
+                    role="tab"
+                    aria-selected={activeType === type}
+                    className={`pub-filter-pill${
+                      activeType === type ? " is-active" : ""
+                    }`}
+                    onClick={() => setActiveType(type)}
+                  >
+                    <span>{type}</span>
+                    <span className="pub-pill-count">
+                      {typeCounts[type] ?? 0}
+                    </span>
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            {/* Year Filter */}
+            <div className="pub-filter-group">
+              <span className="pub-filter-label">Year</span>
+              <div
+                className="pub-filter-pills"
+                role="tablist"
+                aria-label="Filter by publication year"
+              >
+                {PUBLICATION_YEARS.map((yr) => (
+                  <button
+                    key={yr}
+                    type="button"
+                    role="tab"
+                    aria-selected={activeYear === yr}
+                    className={`pub-filter-pill pub-filter-pill--year${
+                      activeYear === yr ? " is-active" : ""
+                    }`}
+                    onClick={() => setActiveYear(yr)}
+                  >
+                    {yr}
+                  </button>
+                ))}
+              </div>
+            </div>
           </div>
-          <div style={{ marginTop: "36px" }}>
-            <Link to="/projects" className="btn btn-primary">
-              Explore Research Projects →
-            </Link>
-          </div>
+
+          {/* Publications List */}
+          {filteredPublications.length === 0 ? (
+            <div className="pub-empty">
+              <p>No publications match your selected filters.</p>
+              <button
+                type="button"
+                className="btn btn-primary btn-sm"
+                onClick={resetFilters}
+              >
+                Show all publications
+              </button>
+            </div>
+          ) : (
+            <div className="pub-list">
+              {filteredPublications.map((pub) => {
+                const isExpanded = expandedId === pub.id;
+                return (
+                  <article key={pub.id} className="pub-card">
+                    <div className="pub-card-top">
+                      <span className="pub-year-chip">{pub.year}</span>
+                      <span className="pub-type-chip">{pub.type}</span>
+                      {pub.venue && (
+                        <span className="pub-venue-text">{pub.venue}</span>
+                      )}
+                    </div>
+
+                    <h3 className="pub-title">{pub.title}</h3>
+                    <p className="pub-authors">{pub.authors}</p>
+
+                    {isExpanded && pub.abstract && (
+                      <p className="pub-abstract">{pub.abstract}</p>
+                    )}
+
+                    <div className="pub-card-footer">
+                      {pub.abstract && (
+                        <button
+                          type="button"
+                          className="pub-abstract-toggle"
+                          onClick={() =>
+                            setExpandedId(isExpanded ? null : pub.id)
+                          }
+                        >
+                          {isExpanded ? "Hide abstract ↑" : "Read abstract ↓"}
+                        </button>
+                      )}
+
+                      {pub.url && (
+                        <a
+                          href={pub.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="pub-doi-link"
+                        >
+                          {pub.doi ? `DOI: ${pub.doi} ↗` : "View publication ↗"}
+                        </a>
+                      )}
+                    </div>
+                  </article>
+                );
+              })}
+            </div>
+          )}
         </div>
       </section>
     </div>

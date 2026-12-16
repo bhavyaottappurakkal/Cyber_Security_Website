@@ -1,0 +1,101 @@
+/* ===================================================
+   LEADERSHIP PAGE — DIRECTOR SHOWCASE
+   Inspired by raiselabs.amrita.edu/people
+   =================================================== */
+.director-section {
+  background: linear-gradient(180deg, #f3f9fe 0%, #f9fcff 100%);
+  border-top: 1px solid #dbeaf4;
+}
+
+.director-header {
+  margin-bottom: 32px;
+}
+
+.director-card {
+  display: grid;
+  grid-template-columns: minmax(260px, 340px) minmax(0, 1fr);
+  gap: clamp(28px, 4.5vw, 56px);
+  align-items: center;
+  padding: clamp(28px, 4vw, 44px);
+  border-radius: 22px;
+  background: #ffffff;
+  border: 1px solid #dbeaf4;
+  box-shadow: 0 20px 48px rgba(12, 60, 100, 0.08);
+}
+
+.director-photo-frame {
+  border-radius: 18px;
+  overflow: hidden;
+  border: 1px solid #d4e8f5;
+  background: #edf6fc;
+  box-shadow: 0 14px 32px rgba(13, 37, 69, 0.12);
+}
+
+.director-photo {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 4.4;
+  object-fit: cover;
+  object-position: top center;
+}
+
+.director-name {
+  margin: 0 0 8px;
+  color: #0d2545;
+  font-size: clamp(1.5rem, 2.4vw, 2.05rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+}
+
+.director-role {
+  margin: 0 0 18px;
+  color: #178ea8;
+  font-size: 1.02rem;
+  font-weight: 750;
+  line-height: 1.45;
+}
+
+.director-affiliations {
+  display: grid;
+  gap: 8px;
+  margin: 0 0 20px;
+  padding: 0;
+  list-style: none;
+}
+
+.director-affiliations li {
+  padding: 9px 14px;
+  border-left: 3px solid #199ec0;
+  border-radius: 0 10px 10px 0;
+  background: #f3f9fe;
+  color: #17304d;
+  font-size: 0.9rem;
+  font-weight: 650;
+  line-height: 1.4;
+}
+
+.director-bio {
+  margin: 0 0 24px;
+  color: #36495f;
+  font-size: 0.98rem;
+  line-height: 1.76;
+}
+
+.director-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+@media (max-width: 860px) {
+  .director-card {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  .director-photo-col {
+    max-width: 300px;
+  }
+}
+
