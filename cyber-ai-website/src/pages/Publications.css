@@ -579,3 +579,64 @@
   }
 }
 
+
+/* Additional Mobile Refinements for Controls, Pagination & Abstract Modal */
+@media (max-width: 640px) {
+  .pub-controls-card {
+    padding: 16px;
+    gap: 14px;
+  }
+
+  .pub-search-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .pub-search-wrap {
+    max-width: 100%;
+    min-width: 0;
+  }
+
+  .pub-search-meta {
+    justify-content: space-between;
+    width: 100%;
+  }
+
+  .pub-filter-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .pub-pagination {
+    gap: 6px;
+  }
+
+  .pub-page-btn {
+    padding: 7px 12px;
+    font-size: 0.82rem;
+  }
+
+  .pub-modal-backdrop {
+    padding: 12px;
+  }
+
+  .pub-modal-head {
+    padding: 16px 18px 12px;
+  }
+
+  .pub-modal-body {
+    padding: 16px 18px 18px;
+  }
+
+  .pub-modal-footer {
+    padding: 14px 18px;
+    justify-content: stretch;
+  }
+
+  .pub-modal-footer > * {
+    flex: 1;
+    justify-content: center;
+    text-align: center;
+  }
+}

@@ -255,3 +255,10 @@
 @media (max-width: 480px) {
   .po-stats { grid-template-columns: 1fr; }
 }
+
+@media (max-width: 480px) {
+  .testimonials-grid,
+  .recruiters-grid {
+    grid-template-columns: 1fr;
+  }
+}

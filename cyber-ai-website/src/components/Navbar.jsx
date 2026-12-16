@@ -11,6 +11,8 @@ export default function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false)
   const [activeSection, setActiveSection] = useState('home')
   const [openMenu, setOpenMenu] = useState(null)
+  const [mobileOpen, setMobileOpen] = useState(false)
+  const [mobileAccordion, setMobileAccordion] = useState(null)
   const headerRef = useRef(null)
   const location = useLocation()
   const navigate = useNavigate()
@@ -22,16 +24,33 @@ export default function Navbar() {
   }, [])
 
   useEffect(() => {
+    setMobileOpen(false)
+    setMobileAccordion(null)
+    setOpenMenu(null)
+  }, [location.pathname, location.hash])
+
+  useEffect(() => {
     const onKeyDown = (event) => {
-      if (event.key === 'Escape') setOpenMenu(null)
+      if (event.key === 'Escape') {
+        setOpenMenu(null)
+        setMobileOpen(false)
+      }
     }
     const onClickOutside = (event) => {
-      if (headerRef.current && !headerRef.current.contains(event.target)) setOpenMenu(null)
+      if (headerRef.current && !headerRef.current.contains(event.target)) {
+        setOpenMenu(null)
+        setMobileOpen(false)
+      }
+    }
+    const onResize = () => {
+      if (window.innerWidth > 960) setMobileOpen(false)
     }
     window.addEventListener('keydown', onKeyDown)
+    window.addEventListener('resize', onResize)
     document.addEventListener('mousedown', onClickOutside)
     return () => {
       window.removeEventListener('keydown', onKeyDown)
+      window.removeEventListener('resize', onResize)
       document.removeEventListener('mousedown', onClickOutside)
     }
   }, [])
@@ -45,7 +64,8 @@ export default function Navbar() {
       else if (
         location.pathname.startsWith('/research') ||
         location.pathname.startsWith('/projects') ||
-        location.pathname === '/publications'
+        location.pathname === '/publications' ||
+        location.pathname === '/whitepapers'
       ) setActiveSection('research-projects')
       else if (location.pathname === '/placements') setActiveSection('academics')
       else if (location.pathname === '/contact') setActiveSection('contact')
@@ -69,6 +89,7 @@ export default function Navbar() {
     event.preventDefault()
     setActiveSection(id)
     setOpenMenu(null)
+    setMobileOpen(false)
     if (location.pathname !== '/') {
       navigate(id === 'home' ? '/' : `/#${id}`)
       return
@@ -82,6 +103,7 @@ export default function Navbar() {
     if (item.path) {
       event.preventDefault()
       setOpenMenu(null)
+      setMobileOpen(false)
       navigate(item.path)
       return
     }
@@ -169,9 +191,87 @@ export default function Navbar() {
             <a href="https://www.amrita.edu/" target="_blank" rel="noopener noreferrer" className="compact-university-logo" aria-label="Amrita Vishwa Vidyapeetham">
               <img src="/amrita-vishwa-vidyapeetham-logo.jpg" alt="Amrita Vishwa Vidyapeetham" />
             </a>
+
+            <button
+              type="button"
+              className={`mobile-menu-toggle ${mobileOpen ? 'is-open' : ''}`}
+              onClick={() => setMobileOpen((prev) => !prev)}
+              aria-expanded={mobileOpen}
+              aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
+            >
+              <span />
+              <span />
+              <span />
+            </button>
           </div>
         </div>
       </div>
+
+      {/* Mobile Slide-Down Drawer */}
+      {mobileOpen && (
+        <nav className="mobile-drawer" aria-label="Mobile navigation">
+          <div className="mobile-drawer-inner">
+            {navItems.map((item) => {
+              const menu = Array.isArray(item.children) ? item.children : []
+              const hasMenu = menu.length > 0
+              const isExpanded = mobileAccordion === item.key
+              const isActive = activeSection === item.targetId
+
+              if (!hasMenu) {
+                return (
+                  <a
+                    key={item.key}
+                    href={item.path || `#${item.targetId}`}
+                    className={`mobile-nav-link ${isActive ? 'active' : ''}`}
+                    onClick={(event) => {
+                      if (item.path === '/' || item.key === 'home') {
+                        handleSectionNavigation(event, 'home')
+                      } else if (item.path) {
+                        event.preventDefault()
+                        setMobileOpen(false)
+                        setActiveSection(item.targetId)
+                        navigate(item.path)
+                      } else {
+                        handleSectionNavigation(event, item.targetId)
+                      }
+                    }}
+                  >
+                    {item.label}
+                  </a>
+                )
+              }
+
+              return (
+                <div key={item.key} className="mobile-nav-group">
+                  <button
+                    type="button"
+                    className={`mobile-nav-trigger ${isActive ? 'active' : ''} ${isExpanded ? 'is-open' : ''}`}
+                    onClick={() => setMobileAccordion(isExpanded ? null : item.key)}
+                    aria-expanded={isExpanded}
+                  >
+                    <span>{item.label}</span>
+                    <span className="desk-caret" aria-hidden="true" />
+                  </button>
+                  {isExpanded && (
+                    <div className="mobile-nav-sublist">
+                      {menu.map((menuItem) => (
+                        <a
+                          key={menuItem.id || menuItem.title}
+                          href={menuItem.path || `#${menuItem.targetId}`}
+                          className="mobile-nav-sublink"
+                          onClick={(event) => handleMenuNavigation(event, menuItem)}
+                        >
+                          {menuItem.title}
+                        </a>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              )
+            })}
+          </div>
+        </nav>
+      )}
     </header>
   )
 }

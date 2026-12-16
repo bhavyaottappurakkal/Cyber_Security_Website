@@ -652,3 +652,33 @@
     grid-template-columns: 1fr;
   }
 }
+
+@media (max-width: 768px) {
+  .adm-grid-2,
+  .adm-grid-3 {
+    grid-template-columns: 1fr;
+  }
+
+  .adm-topbar {
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 14px 16px;
+  }
+
+  .adm-content {
+    padding: 16px;
+  }
+
+  .adm-sidebar-nav {
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    gap: 6px;
+    padding-bottom: 6px;
+  }
+
+  .adm-nav-btn {
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+}

@@ -19,14 +19,14 @@
 
 .compact-header-inner {
   width: 100%;
-  max-width: 1248px;
+  max-width: 1400px;
   height: 100%;
   margin: 0 auto;
   padding: 0 24px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 24px;
+  gap: 20px;
 }
 
 .compact-brand,
@@ -172,25 +172,149 @@
   to { opacity: 1; transform: translateY(0); }
 }
 
-@media (max-width: 1100px) {
-  .compact-header-inner { padding: 0 16px; gap: 12px; }
-  .compact-header-right { gap: 8px; }
-  .desk-link { padding: 8px 7px; font-size: 0.8rem; }
+/* Mobile Hamburger Toggle & Drawer */
+.mobile-menu-toggle {
+  display: none;
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  border: 1px solid #d4e4f1;
+  border-radius: 10px;
+  background: #f5fafe;
+  cursor: pointer;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  transition: background 0.16s ease, border-color 0.16s ease;
+}
+
+.mobile-menu-toggle:hover {
+  background: #e8f5fc;
+  border-color: #93c9e0;
+}
+
+.mobile-menu-toggle span {
+  display: block;
+  width: 20px;
+  height: 2px;
+  border-radius: 999px;
+  background: #0d2545;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.mobile-menu-toggle.is-open span:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+
+.mobile-menu-toggle.is-open span:nth-child(2) {
+  opacity: 0;
+}
+
+.mobile-menu-toggle.is-open span:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+.mobile-drawer {
+  position: fixed;
+  top: 56px;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 999;
+  background: rgba(13, 37, 69, 0.36);
+  backdrop-filter: blur(4px);
+  overflow-y: auto;
+}
+
+.mobile-drawer-inner {
+  background: #ffffff;
+  border-bottom: 1px solid #d4e4f1;
+  padding: 12px 16px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  box-shadow: 0 18px 36px rgba(13, 37, 69, 0.16);
+}
+
+.mobile-nav-link,
+.mobile-nav-trigger {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 13px 14px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  background: transparent;
+  color: #0d2545;
+  font-family: 'Plus Jakarta Sans', var(--font-sans);
+  font-size: 0.96rem;
+  font-weight: 700;
+  text-decoration: none;
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.mobile-nav-link:hover,
+.mobile-nav-trigger:hover,
+.mobile-nav-link.active,
+.mobile-nav-trigger.active {
+  background: #edf7fc;
+  color: #0c5e73;
+}
+
+.mobile-nav-trigger.is-open .desk-caret {
+  margin-top: 4px;
+  transform: rotate(225deg);
+}
+
+.mobile-nav-sublist {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 4px 0 8px 16px;
+  margin-left: 12px;
+  border-left: 2px solid #cbe7f5;
+}
+
+.mobile-nav-sublink {
+  display: block;
+  padding: 10px 12px;
+  border-radius: 8px;
+  color: #36495f;
+  font-family: 'Plus Jakarta Sans', var(--font-sans);
+  font-size: 0.92rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.mobile-nav-sublink:hover {
+  background: #f0f9fd;
+  color: #0c5e73;
+}
+
+@media (max-width: 1180px) {
+  .compact-header-inner { padding: 0 16px; gap: 10px; }
+  .compact-header-right { gap: 10px; }
+  .desk-link { padding: 8px 8px; font-size: 0.84rem; gap: 6px; }
+  .compact-brand { padding: 4px 4px; }
+  .compact-university-logo { padding: 4px 4px; }
   .compact-brand img,
   .compact-university-logo img { height: 36px; }
 }
 
-@media (max-width: 860px) {
+@media (max-width: 960px) {
+  .desktop-nav.compact-nav { display: none; }
+  .mobile-menu-toggle { display: inline-flex; }
+  .compact-header-inner { padding: 0 16px; }
+  .compact-brand img { height: 36px; }
+  .compact-university-logo img { height: 34px; }
+}
+
+@media (max-width: 520px) {
   .compact-university-logo { display: none; }
-  .desktop-nav.compact-nav { max-width: calc(100vw - 160px); overflow-x: auto; scrollbar-width: none; }
-  .desktop-nav.compact-nav::-webkit-scrollbar { display: none; }
-  .compact-menu-popover {
-    position: fixed;
-    top: 60px;
-    left: 12px;
-    min-width: 0;
-    width: min(260px, calc(100vw - 24px));
-    max-height: calc(100vh - 80px);
-    overflow-y: auto;
-  }
+  .compact-brand img { height: 34px; }
 }

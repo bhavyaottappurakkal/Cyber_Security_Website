@@ -301,21 +301,33 @@ export default function ProgramPageRenderer({ programKey }) {
       )}
 
       {/* 4. Dynamic 2-Column Content Bands */}
-      {(bands || []).filter((band) => !band.hidden).map((band) => (
+      {(bands || []).filter((band) => !band.hidden).map((band) => {
+        const isPrideBand =
+          band.domId === "our-pride" ||
+          (band.title || "").toLowerCase().startsWith("our pride");
+        const isCommunitiesBand = (band.title || "")
+          .toLowerCase()
+          .includes("communities");
+
+        return (
         <section
           key={band.id}
           id={band.domId || undefined}
           className={`cmu-sub-band ${band.greyBg ? "cmu-sub-band--grey" : ""} ${
             band.layout === "curriculum" ? "cmu-sub-band--curriculum" : ""
+          } ${isPrideBand ? "cmu-sub-band--pride" : ""} ${
+            isCommunitiesBand ? "cmu-sub-band--communities" : ""
           }`}
         >
           <div className="cmu-sub-wrap">
             {band.title && (
               <h2
-                className={`cmu-sub-h2 ${band.subtitle ? "cmu-sub-h2--with-sub" : ""}`}
+                className={`cmu-sub-h2 ${band.subtitle ? "cmu-sub-h2--with-sub" : ""} ${
+                  isPrideBand ? "cmu-pride-heading" : ""
+                } ${isCommunitiesBand ? "cmu-comm-heading" : ""}`}
                 data-reveal="up"
               >
-                {band.title}
+                {isPrideBand ? "Our Pride" : band.title}
               </h2>
             )}
             {band.subtitle && (
@@ -323,7 +335,150 @@ export default function ProgramPageRenderer({ programKey }) {
                 {band.subtitle}
               </p>
             )}
-            {band.layout === "curriculum" && band.years?.length > 0 ? (
+            {isPrideBand ? (
+              <div className="cmu-pride-grid" data-reveal="up">
+                {(band.cards || []).filter((card) => !card.hidden).map((card, cIdx) => {
+                  const isAccomplishment =
+                    cIdx % 2 === 1 ||
+                    (card.title || "").toLowerCase().includes("accomplish");
+                  return (
+                    <article
+                      key={card.id}
+                      id={card.domId || undefined}
+                      className={`cmu-pride-card ${
+                        isAccomplishment
+                          ? "cmu-pride-card--trophy"
+                          : "cmu-pride-card--talent"
+                      }`}
+                    >
+                      <div className="cmu-pride-icon" aria-hidden="true">
+                        {isAccomplishment ? (
+                          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                            <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6" />
+                            <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18" />
+                            <path d="M4 22h16" />
+                            <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22" />
+                            <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22" />
+                            <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z" />
+                          </svg>
+                        ) : (
+                          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                            <path d="M22 10v6M2 10l10-5 10 5-10 5z" />
+                            <path d="M6 12v5c3 3 9 3 12 0v-5" />
+                          </svg>
+                        )}
+                      </div>
+                      <span className="cmu-pride-divider" aria-hidden="true" />
+                      <div className="cmu-pride-body">
+                        <h3 className="cmu-pride-title">{card.title}</h3>
+                        <p>{renderMultiLine(card.body)}</p>
+                      </div>
+                    </article>
+                  );
+                })}
+              </div>
+            ) : isCommunitiesBand ? (
+              <div className="cmu-comm-grid" data-reveal="up">
+                {(band.cards || []).filter((card) => !card.hidden).map((card) => {
+                  const titleLower = (card.title || "").toLowerCase();
+                  const logoSrc = titleLower.includes("bi0s") || titleLower.includes("bios")
+                    ? "/logos/team-bi0s.png"
+                    : titleLower.includes("foss")
+                    ? "/logos/amfoss.png"
+                    : card.image || "";
+                  const cleanLinkLabel = (card.linkLabel || "").replace(/\s*[→↗]\s*$/, "");
+
+                  return (
+                    <article
+                      key={card.id}
+                      id={card.domId || undefined}
+                      className="cmu-comm-card"
+                    >
+                      <svg
+                        className="cmu-comm-accent-tl"
+                        viewBox="0 0 180 60"
+                        preserveAspectRatio="none"
+                        aria-hidden="true"
+                      >
+                        <path
+                          d="M0 0 H140 C90 12 42 26 0 54 Z"
+                          fill="url(#commGradTL)"
+                        />
+                        <defs>
+                          <linearGradient id="commGradTL" x1="0%" y1="0%" x2="100%" y2="0%">
+                            <stop offset="0%" stopColor="#06b6d4" />
+                            <stop offset="100%" stopColor="#38bdf8" stopOpacity="0.45" />
+                          </linearGradient>
+                        </defs>
+                      </svg>
+                      <svg
+                        className="cmu-comm-accent-br"
+                        viewBox="0 0 260 90"
+                        preserveAspectRatio="none"
+                        aria-hidden="true"
+                      >
+                        <path
+                          d="M260 90 H0 C88 86 178 52 260 10 Z"
+                          fill="url(#commGradBR1)"
+                        />
+                        <path
+                          d="M260 90 H70 C145 84 210 60 260 28 Z"
+                          fill="url(#commGradBR2)"
+                        />
+                        <defs>
+                          <linearGradient id="commGradBR1" x1="0%" y1="100%" x2="100%" y2="0%">
+                            <stop offset="0%" stopColor="#bae6fd" stopOpacity="0.45" />
+                            <stop offset="100%" stopColor="#0ea5e9" stopOpacity="0.78" />
+                          </linearGradient>
+                          <linearGradient id="commGradBR2" x1="0%" y1="100%" x2="100%" y2="0%">
+                            <stop offset="0%" stopColor="#38bdf8" stopOpacity="0.55" />
+                            <stop offset="100%" stopColor="#0284c7" stopOpacity="0.95" />
+                          </linearGradient>
+                        </defs>
+                      </svg>
+
+                      <div className="cmu-comm-logo">
+                        {logoSrc ? (
+                          <img src={logoSrc} alt={card.title} />
+                        ) : (
+                          <span className="cmu-comm-logo-fallback">
+                            {(card.title || "C").slice(0, 2).toUpperCase()}
+                          </span>
+                        )}
+                      </div>
+                      <span className="cmu-comm-divider" aria-hidden="true" />
+                      <div className="cmu-comm-content">
+                        <h3 className="cmu-comm-title">{card.title}</h3>
+                        <p className="cmu-comm-desc">{renderMultiLine(card.body)}</p>
+                        {cleanLinkLabel && card.linkUrl && (
+                          <a
+                            href={card.linkUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="cmu-comm-btn"
+                          >
+                            <span>{cleanLinkLabel}</span>
+                            <svg
+                              viewBox="0 0 24 24"
+                              fill="none"
+                              stroke="currentColor"
+                              strokeWidth="2"
+                              strokeLinecap="round"
+                              strokeLinejoin="round"
+                              aria-hidden="true"
+                            >
+                              <path d="M15 3h6v6" />
+                              <path d="M10 14 21 3" />
+                              <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+                            </svg>
+                          </a>
+                        )}
+                      </div>
+                    </article>
+                  );
+                })}
+              </div>
+            ) : band.layout === "curriculum" && band.years?.length > 0 ? (
               <div data-reveal="up">
                 <CurriculumTabs years={band.years} />
               </div>
@@ -393,7 +548,8 @@ export default function ProgramPageRenderer({ programKey }) {
             )}
           </div>
         </section>
-      ))}
+        );
+      })}
 
       {showBackTop && (
         <button

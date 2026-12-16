@@ -355,7 +355,7 @@ export const DEFAULT_PROGRAM_PAGES = {
       {
         id: "pg-b0",
         domId: "our-pride",
-        title: "Our Pride: Student Talent & Accomplishments",
+        title: "Our Pride",
         greyBg: false,
         cards: [
           {
@@ -709,7 +709,7 @@ export const DEFAULT_PROGRAM_PAGES = {
       {
         id: "phd-b0",
         domId: "our-pride",
-        title: "Our Pride: Student Talent & Accomplishments",
+        title: "Our Pride",
         greyBg: false,
         cards: [
           {

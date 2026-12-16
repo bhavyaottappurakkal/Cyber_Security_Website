@@ -831,3 +831,500 @@
 .cmu-feature-cta {
   margin-top: 24px;
 }
+
+/* ===================================================
+   OUR PRIDE — Clean Minimal Horizontal Icon Cards
+   =================================================== */
+.cmu-sub-band--pride .cmu-sub-h2 {
+  text-align: center;
+  color: #0d2545;
+  position: relative;
+  padding-bottom: 14px;
+  margin-bottom: 34px;
+}
+
+.cmu-sub-band--pride .cmu-sub-h2::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  transform: translateX(-50%);
+  width: 72px;
+  height: 3px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #0d2545 0%, #0d2545 70%, #38bdf8 70%, #38bdf8 100%);
+}
+
+.cmu-pride-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.cmu-pride-card {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  padding: 28px 30px;
+  border-radius: 16px;
+  border: 1px solid #dbe8f5;
+  background: #ffffff;
+  box-shadow: 0 8px 24px rgba(13, 37, 69, 0.045);
+  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+}
+
+.cmu-pride-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 30px rgba(13, 37, 69, 0.08);
+}
+
+.cmu-pride-card--talent {
+  background: linear-gradient(135deg, #ffffff 0%, #f3f9fe 100%);
+  border-top: 3px solid #1d6fe2;
+}
+
+.cmu-pride-card--trophy {
+  background: linear-gradient(135deg, #ffffff 0%, #f6f4fe 100%);
+  border-top: 3px solid #6d4aff;
+}
+
+.cmu-pride-icon {
+  width: 60px;
+  height: 60px;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.cmu-pride-icon svg {
+  width: 30px;
+  height: 30px;
+}
+
+.cmu-pride-card--talent .cmu-pride-icon {
+  background: #e6f2fe;
+  color: #1652c8;
+}
+
+.cmu-pride-card--trophy .cmu-pride-icon {
+  background: #efeafc;
+  color: #6d4aff;
+}
+
+.cmu-pride-divider {
+  width: 1px;
+  align-self: stretch;
+  background: #d8e5f2;
+  flex-shrink: 0;
+}
+
+.cmu-pride-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.cmu-pride-title {
+  margin: 0 0 8px;
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #0d2545;
+  letter-spacing: -0.01em;
+}
+
+.cmu-pride-body p {
+  margin: 0;
+  font-size: 0.94rem;
+  line-height: 1.68;
+  color: #36495f;
+}
+
+@media (max-width: 900px) {
+  .cmu-pride-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .cmu-pride-card {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 22px 20px;
+    gap: 14px;
+  }
+
+  .cmu-pride-divider {
+    display: none;
+  }
+}
+
+/* ===================================================
+   OUR PRIDE — Minimal Two-Card Layout
+   =================================================== */
+.cmu-sub-band--pride {
+  background: #ffffff !important;
+}
+
+.cmu-pride-heading {
+  text-align: center;
+  margin-bottom: 36px !important;
+  position: relative;
+  padding-bottom: 14px;
+}
+
+.cmu-pride-heading::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  transform: translateX(-50%);
+  width: 72px;
+  height: 3.5px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #0d2545 0%, #0d2545 68%, #38bdf8 68%, #38bdf8 100%);
+}
+
+.cmu-pride-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.cmu-pride-card {
+  position: relative;
+  display: grid;
+  grid-template-columns: 76px 1px 1fr;
+  align-items: center;
+  gap: 24px;
+  padding: 28px 30px;
+  border-radius: 16px;
+  background: #f8fbff;
+  border: 1px solid #ddeaf6;
+  border-top: 3px solid #1976d2;
+  box-shadow: 0 6px 20px rgba(13, 37, 69, 0.045);
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.cmu-pride-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px rgba(13, 37, 69, 0.08);
+}
+
+.cmu-pride-card--trophy {
+  background: #faf9ff;
+  border-color: #e4e1f6;
+  border-top-color: #6366f1;
+}
+
+.cmu-pride-icon {
+  width: 68px;
+  height: 68px;
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #e8f3fe;
+  color: #1565c0;
+  justify-self: center;
+}
+
+.cmu-pride-card--trophy .cmu-pride-icon {
+  background: #efeaff;
+  color: #5b45d8;
+}
+
+.cmu-pride-icon svg {
+  width: 32px;
+  height: 32px;
+}
+
+.cmu-pride-divider {
+  width: 1px;
+  align-self: stretch;
+  background: #d8e5f2;
+  min-height: 72px;
+}
+
+.cmu-pride-card--trophy .cmu-pride-divider {
+  background: #e1dcf3;
+}
+
+.cmu-pride-body {
+  min-width: 0;
+}
+
+.cmu-pride-title {
+  margin: 0 0 8px;
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #0d2545;
+  letter-spacing: -0.01em;
+}
+
+.cmu-pride-body p {
+  margin: 0;
+  font-size: 0.93rem;
+  line-height: 1.68;
+  color: #36495f;
+}
+
+@media (max-width: 900px) {
+  .cmu-pride-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .cmu-pride-card {
+    grid-template-columns: 1fr;
+    gap: 14px;
+    padding: 22px 20px;
+  }
+
+  .cmu-pride-icon {
+    justify-self: start;
+    width: 56px;
+    height: 56px;
+  }
+
+  .cmu-pride-divider {
+    display: none;
+  }
+}
+
+/* ===================================================
+   STUDENT-RUN COMMUNITIES — Cyan Wave Accent Cards
+   =================================================== */
+.cmu-sub-band--communities {
+  background:
+    radial-gradient(640px 280px at 88% 8%, rgba(56, 189, 248, 0.12), transparent 72%),
+    linear-gradient(180deg, #fafdff 0%, #eef8fe 100%) !important;
+}
+
+.cmu-comm-heading {
+  position: relative;
+  padding-bottom: 14px;
+  margin-bottom: 30px !important;
+  color: #10326b !important;
+}
+
+.cmu-comm-heading::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 68px;
+  height: 3.5px;
+  border-radius: 999px;
+  background: #06b6d4;
+}
+
+.cmu-comm-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.cmu-comm-card {
+  position: relative;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: 112px 1px 1fr;
+  align-items: center;
+  gap: 24px;
+  padding: 30px 32px 32px;
+  border-radius: 16px;
+  background: #ffffff;
+  border: 1px solid #cce7f7;
+  box-shadow: 0 12px 30px rgba(14, 116, 144, 0.08);
+  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+}
+
+.cmu-comm-card:hover {
+  transform: translateY(-3px);
+  border-color: #7dd3fc;
+  box-shadow: 0 18px 38px rgba(14, 116, 144, 0.13);
+}
+
+.cmu-comm-accent-tl {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 150px;
+  height: 46px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.cmu-comm-accent-br {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 240px;
+  height: 76px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.cmu-comm-logo {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px;
+}
+
+.cmu-comm-logo img {
+  max-width: 96px;
+  max-height: 76px;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  display: block;
+}
+
+.cmu-comm-logo-fallback {
+  width: 68px;
+  height: 68px;
+  border-radius: 14px;
+  background: #e6f6fc;
+  color: #0c5e73;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 1.2rem;
+}
+
+.cmu-comm-divider {
+  position: relative;
+  z-index: 1;
+  width: 1px;
+  align-self: stretch;
+  min-height: 110px;
+  background: #c8def0;
+}
+
+.cmu-comm-content {
+  position: relative;
+  z-index: 1;
+  min-width: 0;
+}
+
+.cmu-comm-title {
+  margin: 0 0 10px;
+  font-size: 1.32rem;
+  font-weight: 700;
+  color: #10326b;
+  letter-spacing: -0.012em;
+}
+
+.cmu-comm-desc {
+  margin: 0 0 20px;
+  font-size: 0.93rem;
+  line-height: 1.66;
+  color: #36495f;
+}
+
+.cmu-comm-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 18px;
+  border-radius: 999px;
+  border: 1.5px solid #2b7bb9;
+  background: #ffffff;
+  color: #10326b;
+  font-size: 0.86rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background 0.16s ease, color 0.16s ease, border-color 0.16s ease, transform 0.15s ease;
+}
+
+.cmu-comm-btn svg {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+}
+
+.cmu-comm-btn:hover {
+  background: #0e7490;
+  border-color: #0e7490;
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+@media (max-width: 960px) {
+  .cmu-comm-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .cmu-comm-card {
+    grid-template-columns: 1fr;
+    gap: 14px;
+    padding: 24px 20px 26px;
+  }
+
+  .cmu-comm-logo {
+    justify-content: flex-start;
+    padding: 0;
+  }
+
+  .cmu-comm-divider {
+    display: none;
+  }
+}
+
+/* Additional Tablet & Small Phone Responsive Refinements */
+@media (max-width: 900px) {
+  .cmu-feature-split,
+  .cmu-col2-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .cmu-sub-wrap {
+    width: min(100% - 32px, 1400px);
+  }
+
+  .lan-jump-links {
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding-bottom: 4px;
+  }
+
+  .lan-jump-links::-webkit-scrollbar {
+    display: none;
+  }
+
+  .cmu-curr-card-head {
+    padding: 18px 20px 26px;
+  }
+
+  .cmu-curr-sem-label {
+    font-size: 1.12rem;
+  }
+
+  .cmu-curr-card-body {
+    padding: 16px 14px 18px;
+  }
+
+  .cmu-curr-item {
+    padding: 11px 12px;
+    gap: 10px;
+    font-size: 0.88rem;
+  }
+
+  .cmu-curr-tab {
+    padding: 8px 18px;
+    font-size: 0.85rem;
+  }
+}

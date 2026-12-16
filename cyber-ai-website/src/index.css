@@ -585,3 +585,36 @@ img { max-width: 100%; height: auto; display: block; }
 @media (max-width: 480px) {
   .container { width: min(100% - 32px, var(--container-max)); }
 }
+
+/* ===========================
+   GLOBAL RESPONSIVE HARDENING
+   =========================== */
+html,
+body,
+.app,
+.main-content {
+  overflow-x: clip;
+  max-width: 100%;
+}
+
+img,
+video {
+  max-width: 100%;
+}
+
+@media (max-width: 768px) {
+  .page-hero {
+    padding: 20px 0 22px;
+  }
+
+  .page-breadcrumb {
+    flex-wrap: wrap;
+    row-gap: 4px;
+    font-size: 0.8rem;
+  }
+
+  .page-hero h1 {
+    font-size: clamp(1.35rem, 5.8vw, 1.85rem);
+    word-break: break-word;
+  }
+}
