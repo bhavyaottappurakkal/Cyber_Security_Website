@@ -302,12 +302,36 @@ export default function ProgramPageRenderer({ programKey }) {
 
       {/* 4. Dynamic 2-Column Content Bands */}
       {(bands || []).filter((band) => !band.hidden).map((band) => {
+        const titleLower = (band.title || "").trim().toLowerCase();
         const isPrideBand =
-          band.domId === "our-pride" ||
-          (band.title || "").toLowerCase().startsWith("our pride");
-        const isCommunitiesBand = (band.title || "")
-          .toLowerCase()
-          .includes("communities");
+          band.domId === "our-pride" || titleLower.startsWith("our pride");
+        const isScholarshipBand =
+          band.domId === "scholarships" || titleLower === "scholarships";
+        const isOverseasBand = titleLower.includes("overseas");
+        const isShowcaseBand = isPrideBand || isScholarshipBand || isOverseasBand;
+        const isCommunitiesBand = titleLower.includes("communities");
+
+        const renderShowcaseHeading = () => {
+          if (isPrideBand) {
+            return (
+              <>
+                Our <span className="cmu-pride-accent">Pride</span>
+              </>
+            );
+          }
+          if (isOverseasBand) {
+            return (
+              <>
+                Overseas <span className="cmu-pride-accent">Experience</span>
+              </>
+            );
+          }
+          return (
+            <>
+              <span className="cmu-pride-accent">Scholarships</span>
+            </>
+          );
+        };
 
         return (
         <section
@@ -315,7 +339,7 @@ export default function ProgramPageRenderer({ programKey }) {
           id={band.domId || undefined}
           className={`cmu-sub-band ${band.greyBg ? "cmu-sub-band--grey" : ""} ${
             band.layout === "curriculum" ? "cmu-sub-band--curriculum" : ""
-          } ${isPrideBand ? "cmu-sub-band--pride" : ""} ${
+          } ${isShowcaseBand ? "cmu-sub-band--pride" : ""} ${
             isCommunitiesBand ? "cmu-sub-band--communities" : ""
           }`}
         >
@@ -323,55 +347,58 @@ export default function ProgramPageRenderer({ programKey }) {
             {band.title && (
               <h2
                 className={`cmu-sub-h2 ${band.subtitle ? "cmu-sub-h2--with-sub" : ""} ${
-                  isPrideBand ? "cmu-pride-heading" : ""
+                  isShowcaseBand ? "cmu-pride-heading" : ""
                 } ${isCommunitiesBand ? "cmu-comm-heading" : ""}`}
                 data-reveal="up"
               >
-                {isPrideBand ? "Our Pride" : band.title}
+                {isShowcaseBand ? renderShowcaseHeading() : band.title}
               </h2>
             )}
             {band.subtitle && (
-              <p className="cmu-band-subtitle" data-reveal="up">
+              <p
+                className={`cmu-band-subtitle ${
+                  isShowcaseBand ? "cmu-pride-subtitle" : ""
+                }`}
+                data-reveal="up"
+              >
                 {band.subtitle}
               </p>
             )}
-            {isPrideBand ? (
+            {isShowcaseBand ? (
               <div className="cmu-pride-grid" data-reveal="up">
                 {(band.cards || []).filter((card) => !card.hidden).map((card, cIdx) => {
-                  const isAccomplishment =
-                    cIdx % 2 === 1 ||
-                    (card.title || "").toLowerCase().includes("accomplish");
+                  const toneClasses = [
+                    "cmu-pride-card--blue",
+                    "cmu-pride-card--purple",
+                    "cmu-pride-card--cyan",
+                    "cmu-pride-card--indigo",
+                  ];
+                  const toneClass = toneClasses[cIdx % toneClasses.length];
                   return (
                     <article
                       key={card.id}
                       id={card.domId || undefined}
-                      className={`cmu-pride-card ${
-                        isAccomplishment
-                          ? "cmu-pride-card--trophy"
-                          : "cmu-pride-card--talent"
-                      }`}
+                      className={`cmu-pride-card ${toneClass}`}
                     >
-                      <div className="cmu-pride-icon" aria-hidden="true">
-                        {isAccomplishment ? (
-                          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-                            <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6" />
-                            <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18" />
-                            <path d="M4 22h16" />
-                            <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22" />
-                            <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22" />
-                            <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z" />
-                          </svg>
-                        ) : (
-                          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-                            <path d="M22 10v6M2 10l10-5 10 5-10 5z" />
-                            <path d="M6 12v5c3 3 9 3 12 0v-5" />
-                          </svg>
-                        )}
-                      </div>
-                      <span className="cmu-pride-divider" aria-hidden="true" />
                       <div className="cmu-pride-body">
                         <h3 className="cmu-pride-title">{card.title}</h3>
                         <p>{renderMultiLine(card.body)}</p>
+                        {card.bullets?.length > 0 && (
+                          <ul className="cmu-card-bullets cmu-pride-bullets">
+                            {card.bullets.map((item, idx) => (
+                              <li key={idx}>{item}</li>
+                            ))}
+                          </ul>
+                        )}
+                        {card.tags?.length > 0 && (
+                          <div className="cmu-card-tags cmu-pride-tags">
+                            {card.tags.map((tag, idx) => (
+                              <span key={idx} className="cmu-card-tag">
+                                {tag}
+                              </span>
+                            ))}
+                          </div>
+                        )}
                       </div>
                     </article>
                   );
