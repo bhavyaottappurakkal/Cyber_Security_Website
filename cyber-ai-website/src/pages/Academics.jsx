@@ -26,9 +26,9 @@ const academicPathways = [
   },
   {
     title: "Amrita Online MCA",
-    text: "A flexible, UGC-entitled cybersecurity pathway for learners and working professionals worldwide.",
+    text: "Amrita Vishwa Vidyapeetham offers an online Master of Computer Applications (MCA) through Amrita AHEAD for graduates and working professionals.",
     path: "/academics/online-mca",
-    image: "/campus-life.jpg",
+    image: "/online-mca-banner.jpg",
   },
   {
     title: "Ph.D. in Cyber Security",

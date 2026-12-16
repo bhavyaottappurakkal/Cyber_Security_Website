@@ -559,172 +559,34 @@ export const DEFAULT_PROGRAM_PAGES = {
     accentColor: "#c59b27",
     breadcrumbLabel: "Online Programme",
     hero: {
-      eyebrow: "Academics · Amrita Online",
+      eyebrow: "Academics · Amrita AHEAD",
       title: "Online MCA Programme",
-      lead: "A globally recognized, UGC-entitled Online Master of Computer Applications (MCA) in Cybersecurity offered through Amrita Online — designed for domestic and international students as well as working professionals.",
-      body: "Delivered with the academic rigor of Amrita Vishwa Vidyapeetham (NAAC ‘A++’ Grade, World’s Top 100 in THE Impact Rankings) and mentored by faculty at the Center for Cybersecurity Systems and Networks.",
-      image: "/sample_hero_img.jpg",
-      imageAlt: "Amrita Online MCA Cybersecurity digital learning environment",
+      lead: "Amrita Vishwa Vidyapeetham offers an online Master of Computer Applications (MCA) through Amrita AHEAD. It is designed for graduates and working professionals who want to pursue higher education in computer science and information technology without attending regular on-campus classes.",
+      body: "",
+      image: "/online-mca-banner.jpg",
+      imageAlt: "Amrita AHEAD Online MCA Programme",
       stats: [
         { id: "on-s1", label: "Duration", value: "2 Years (4 Semesters)" },
         { id: "on-s2", label: "Recognition", value: "UGC-Entitled Degree" },
-        { id: "on-s3", label: "Delivery Mode", value: "100% Online · Live + Virtual Labs" },
-        { id: "on-s4", label: "Audience", value: "Global & Working Professionals" },
+        { id: "on-s3", label: "Delivery Mode", value: "100% Online · Amrita AHEAD" },
+        { id: "on-s4", label: "Audience", value: "Graduates & Working Professionals" },
       ],
     },
     feature: {
       enabled: true,
       reverse: false,
-      image: "/sample_headline.jpg",
-      imageAlt: "Interactive virtual labs and online cybersecurity mentorship",
-      caption: "Amrita Online · Interactive Weekend Sessions & Cloud Security Labs",
-      kicker: "Flexible Global Delivery",
-      title: "Program Highlights & Learning Experience",
-      body: "Designed for learners across time zones, the Online MCA Cybersecurity program pairs live faculty-led sessions with hands-on virtual security sandboxes and continuous mentorship.",
-      highlights: [
-        {
-          id: "on-h1",
-          text: "Interactive live weekend classes, recorded lectures, and 24/7 virtual cybersecurity labs.",
-        },
-        {
-          id: "on-h2",
-          text: "Equivalent to an on-campus postgraduate degree with industry-aligned training in cloud defense, ethical hacking, and cyber governance.",
-        },
-        {
-          id: "on-h3",
-          text: "Dedicated career advancement support for SOC leadership, DevSecOps, and security engineering roles.",
-        },
-      ],
+      plainImage: true,
+      image: "/online-mca-banner.jpg",
+      imageAlt: "Amrita AHEAD Online MCA Programme",
+      caption: "",
+      kicker: "",
+      title: "Online Master of Computer Applications (MCA)",
+      body: "Amrita Vishwa Vidyapeetham offers an online Master of Computer Applications (MCA) through Amrita AHEAD. It is designed for graduates and working professionals who want to pursue higher education in computer science and information technology without attending regular on-campus classes.",
+      highlights: [],
+      ctaLabel: "Apply for Admission",
+      ctaUrl: "https://onlineamrita.com/program/master-of-computer-applications/?utm_source=chatgpt.com",
     },
     bands: [
-      {
-        id: "on-b0",
-        domId: "our-pride",
-        title: "Our Pride: Student Talent & Accomplishments",
-        greyBg: false,
-        cards: [
-          {
-            id: "on-c0a",
-            domId: "",
-            badge: "Student Talent",
-            title: "Student Talent",
-            body: "Online MCA learners across 50+ countries build deep practical expertise in ethical hacking, cloud defense, SOC operations, and secure software engineering through live weekend mentorship and 24/7 virtual labs.",
-            linkLabel: "",
-            linkUrl: "",
-          },
-          {
-            id: "on-c0b",
-            domId: "",
-            badge: "Student Accomplishments",
-            title: "Student Accomplishments",
-            body: "Graduates earn a UGC-entitled NAAC ‘A++’ degree and advance into Security Analyst, Cloud Security Consultant, Penetration Tester, and SOC leadership roles across top global enterprises.",
-            linkLabel: "",
-            linkUrl: "",
-          },
-        ],
-      },
-      {
-        id: "on-b1",
-        title: "Technical Communities: Bios & Foss",
-        greyBg: true,
-        cards: [
-          {
-            id: "on-c1",
-            domId: "bios",
-            badge: "CTF & Security Research",
-            title: "team bi0s (Bios)",
-            body: "Online learners gain exposure to CTF challenges, security workshops, and national cybersecurity initiatives led by Amrita’s #1 ranked student cybersecurity research team, team bi0s.",
-            linkLabel: "Visit team bi0s (bi0s.in) →",
-            linkUrl: "https://bi0s.in/",
-          },
-          {
-            id: "on-c2",
-            domId: "foss",
-            badge: "Open Source Collective",
-            title: "amFOSS (Foss)",
-            body: "Engage with Amrita’s open-source engineering community, collaborative coding projects, and global open-source mentorship programs alongside amFOSS contributors.",
-            linkLabel: "Visit amFOSS (amfoss.in) →",
-            linkUrl: "https://amfoss.in/",
-          },
-        ],
-      },
-      {
-        id: "on-b2",
-        domId: "scholarships",
-        title: "Scholarships",
-        subtitle: "Making globally recognized online cybersecurity education accessible to every learner.",
-        greyBg: false,
-        cards: [
-          {
-            id: "on-c3",
-            domId: "",
-            badge: "",
-            title: "Merit Scholarship",
-            body: "Merit-based fee concessions for high-achieving graduates and top-performing online learners.",
-            linkLabel: "",
-            linkUrl: "",
-          },
-          {
-            id: "on-c3b",
-            domId: "",
-            badge: "",
-            title: "Need-based Support",
-            body: "Flexible semester-wise fee plans, zero-cost EMI options, and financial support for deserving students.",
-            linkLabel: "",
-            linkUrl: "",
-          },
-          {
-            id: "on-c3c",
-            domId: "",
-            badge: "",
-            title: "Defence & Alumni Concessions",
-            body: "Special fee concessions for defence personnel, differently-abled learners, and Amrita alumni.",
-            linkLabel: "",
-            linkUrl: "",
-          },
-          {
-            id: "on-c3d",
-            domId: "",
-            badge: "",
-            title: "Corporate & Government Schemes",
-            body: "Support for employer-sponsored upskilling and applicable government education assistance schemes.",
-            linkLabel: "",
-            linkUrl: "",
-          },
-        ],
-      },
-      {
-        id: "on-b2b",
-        title: "Overseas Experience",
-        greyBg: true,
-        cards: [
-          {
-            id: "on-c4",
-            domId: "overseas",
-            badge: "",
-            title: "Global Learner Network",
-            body: "Study from anywhere in the world alongside working professionals and international peers, backed by Amrita’s global university recognition.",
-            bullets: [
-              "UGC-Entitled & Globally Recognized Degree",
-              "Live Weekend Sessions Across Time Zones",
-              "International Guest Lectures & Industry Mentors",
-              "24/7 Cloud-Hosted Virtual Cybersecurity Labs",
-            ],
-            linkLabel: "",
-            linkUrl: "",
-          },
-          {
-            id: "on-c4b",
-            domId: "",
-            badge: "",
-            title: "Global Footprint",
-            body: "Our Online MCA Cybersecurity learners connect from major technology hubs worldwide, building an international peer network.",
-            tags: ["India", "USA", "UK", "UAE", "Germany", "Singapore"],
-            linkLabel: "",
-            linkUrl: "",
-          },
-        ],
-      },
       {
         id: "on-b3",
         domId: "curriculum",
@@ -1493,7 +1355,23 @@ export function loadProgramPages() {
     return {
       ug: mergePage(DEFAULT_PROGRAM_PAGES.ug, stored.ug),
       pg: mergePage(DEFAULT_PROGRAM_PAGES.pg, stored.pg),
-      online: mergePage(DEFAULT_PROGRAM_PAGES.online, stored.online),
+      online: mergePage(
+        DEFAULT_PROGRAM_PAGES.online,
+        stored.online
+          ? {
+              ...stored.online,
+              feature:
+                stored.online.feature?.image === "/sample_headline.jpg"
+                  ? DEFAULT_PROGRAM_PAGES.online.feature
+                  : stored.online.feature,
+              bands: Array.isArray(stored.online.bands)
+                ? stored.online.bands.filter(
+                    (b) => !["on-b0", "on-b1", "on-b2", "on-b2b"].includes(b.id)
+                  )
+                : stored.online.bands,
+            }
+          : stored.online
+      ),
       phd: mergePage(DEFAULT_PROGRAM_PAGES.phd, stored.phd),
       internships: mergePage(DEFAULT_PROGRAM_PAGES.internships, stored.internships),
       leadership: mergePage(DEFAULT_PROGRAM_PAGES.leadership, stored.leadership),

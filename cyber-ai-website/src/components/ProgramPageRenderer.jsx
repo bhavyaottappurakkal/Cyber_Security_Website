@@ -34,6 +34,16 @@ function ResolvedCardImage({ src, alt }) {
   );
 }
 
+function formatSemesterTitle(title) {
+  if (!title) return "";
+  if (title === title.toUpperCase()) {
+    return title
+      .toLowerCase()
+      .replace(/\b\w/g, (ch) => ch.toUpperCase());
+  }
+  return title;
+}
+
 function CurriculumTabs({ years }) {
   const [activeIdx, setActiveIdx] = useState(0);
   const currentYear = years?.[activeIdx] || years?.[0];
@@ -60,20 +70,48 @@ function CurriculumTabs({ years }) {
         {(currentYear.semesters || []).map((sem, sIdx) => (
           <div
             key={sem.id || sem.title}
-            className="cmu-col2-card cmu-curr-card"
+            className={`cmu-col2-card cmu-curr-card ${
+              sIdx % 2 === 0 ? "cmu-curr-card--indigo" : "cmu-curr-card--cyan"
+            }`}
             style={{ "--stagger": `${sIdx * 100}ms` }}
           >
-            <span className="cmu-curr-sem-label">{sem.title}</span>
-            <ol className="cmu-curr-list">
-              {(sem.courses || []).map((course, idx) => (
-                <li key={idx} className="cmu-curr-item">
-                  <span className="cmu-curr-num">
-                    {String(idx + 1).padStart(2, "0")}
-                  </span>
-                  <span className="cmu-curr-name">{course}</span>
-                </li>
-              ))}
-            </ol>
+            <div className="cmu-curr-card-head">
+              <svg
+                className="cmu-curr-head-wave"
+                viewBox="0 0 420 90"
+                preserveAspectRatio="none"
+                aria-hidden="true"
+              >
+                <path
+                  d="M0 68 C 95 24, 195 86, 290 42 C 345 16, 388 18, 420 26"
+                  fill="none"
+                  stroke="rgba(255,255,255,0.22)"
+                  strokeWidth="2.2"
+                />
+                <path
+                  d="M0 82 C 120 44, 225 92, 325 54 C 370 36, 400 34, 420 38"
+                  fill="none"
+                  stroke="rgba(255,255,255,0.14)"
+                  strokeWidth="1.6"
+                />
+              </svg>
+              <span className="cmu-curr-sem-label">
+                {formatSemesterTitle(sem.title)}
+              </span>
+            </div>
+            <div className="cmu-curr-card-body">
+              <ol className="cmu-curr-list">
+                {(sem.courses || []).map((course, idx) => (
+                  <li key={idx} className="cmu-curr-item">
+                    <span className="cmu-curr-num">
+                      {String(idx + 1).padStart(2, "0")}
+                    </span>
+                    <span className="cmu-curr-sep" aria-hidden="true" />
+                    <span className="cmu-curr-name">{course}</span>
+                  </li>
+                ))}
+              </ol>
+            </div>
           </div>
         ))}
       </div>
@@ -222,9 +260,13 @@ export default function ProgramPageRenderer({ programKey }) {
             >
               {featureImg && (
                 <div
-                  className={`cmu-feature-media ${
-                    feature.imageFit === "contain" ? "cmu-feature-media--portrait" : ""
-                  }`}
+                  className={
+                    feature.plainImage
+                      ? "cmu-feature-media-plain"
+                      : `cmu-feature-media ${
+                          feature.imageFit === "contain" ? "cmu-feature-media--portrait" : ""
+                        }`
+                  }
                   data-reveal="slide-left"
                 >
                   <img src={featureImg} alt={feature.imageAlt || feature.title} />
@@ -240,6 +282,18 @@ export default function ProgramPageRenderer({ programKey }) {
                     ))}
                   </ul>
                 )}
+                {feature.ctaLabel && feature.ctaUrl && (
+                  <div className="cmu-feature-cta">
+                    <a
+                      href={feature.ctaUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="btn btn-primary"
+                    >
+                      {feature.ctaLabel} ↗
+                    </a>
+                  </div>
+                )}
               </div>
             </div>
           </div>
@@ -251,7 +305,9 @@ export default function ProgramPageRenderer({ programKey }) {
         <section
           key={band.id}
           id={band.domId || undefined}
-          className={`cmu-sub-band ${band.greyBg ? "cmu-sub-band--grey" : ""}`}
+          className={`cmu-sub-band ${band.greyBg ? "cmu-sub-band--grey" : ""} ${
+            band.layout === "curriculum" ? "cmu-sub-band--curriculum" : ""
+          }`}
         >
           <div className="cmu-sub-wrap">
             {band.title && (
