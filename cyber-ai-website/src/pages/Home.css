@@ -13,7 +13,7 @@
   overflow: hidden;
 }
 
-.sg-shell { width: min(1200px, calc(100% - 48px)); margin: 0 auto; }
+.sg-shell { width: min(1400px, calc(100% - 48px)); margin: 0 auto; }
 .sg-styled-heading {
   margin: 0;
   color: #0d2545;
@@ -66,7 +66,7 @@
 
 /* Partner marquee (RAISE Labs–style seamless infinite scroll) */
 .sg-partners { padding: 36px 0 42px; border-top: 1px solid var(--sg-line); border-bottom: 1px solid var(--sg-line); background: #fff; overflow: hidden; }
-.sg-partners-heading { width: min(1200px, calc(100% - 48px)); margin: 0 auto 24px; color: #0d2545; font-size: .95rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; text-align: center; }
+.sg-partners-heading { width: min(1400px, calc(100% - 48px)); margin: 0 auto 24px; color: #0d2545; font-size: .95rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; text-align: center; }
 .sg-marquee {
   width: 100%;
   overflow: hidden;
@@ -457,7 +457,7 @@
 }
 
 @media (max-width: 760px) {
-  .sg-shell { width: min(100% - 36px,1200px); }
+  .sg-shell { width: min(100% - 36px,1400px); }
   .sg-hero { padding: 112px 0 70px; }
   .sg-hero-grid, .sg-intro-grid, .sg-project-slider, .sg-approach-grid, .sg-approach-grid--research, .sg-programmes-heading, .sg-cta-inner { grid-template-columns: 1fr; }
   .sg-research-areas-list { grid-template-columns: 1fr; }
@@ -474,7 +474,7 @@
 }
 
 @media (max-width: 480px) {
-  .sg-shell, .sg-partners-heading { width: min(100% - 32px,1200px); }
+  .sg-shell, .sg-partners-heading { width: min(100% - 32px,1400px); }
   .sg-hero { padding-top: 98px; }
   .sg-hero h1 { font-size: clamp(3rem,14vw,4.2rem); }
   .sg-hero-actions { display: grid; }

@@ -826,7 +826,7 @@ export const DEFAULT_PROGRAM_PAGES = {
       imageAlt: "Doctoral Cybersecurity and Sovereign AI Infrastructure Laboratory",
       caption: "Frontier Research · Sovereign AI, Hypervisor Trust & Cryptanalysis",
       kicker: "Doctoral Research Focus",
-      title: "Frontier Research Pillars",
+      title: "",
       body: "Ph.D. candidates investigate foundational challenges at the intersection of Artificial Intelligence and Cybersecurity, backed by 100+ patents granted across Amrita and active international collaborations.",
       highlights: [
         {

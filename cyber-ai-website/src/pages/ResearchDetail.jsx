@@ -1,5 +1,5 @@
 import { Link, Navigate, useParams } from "react-router-dom";
-import { RESEARCH_AREAS } from "../data/researchData";
+import { useSiteCms } from "../data/siteCmsStore";
 import "./Research.css";
 
 const KEY_AREA_ICONS = [
@@ -59,19 +59,21 @@ const KEY_AREA_ICONS = [
 const ICON_TONES = ["blue", "green", "purple", "sky", "teal", "indigo"];
 
 export default function ResearchDetail() {
+  const cms = useSiteCms();
+  const researchAreas = cms.research?.areas || [];
   const { slug } = useParams();
-  const areaIndex = RESEARCH_AREAS.findIndex((item) => item.slug === slug);
+  const areaIndex = researchAreas.findIndex((item) => item.slug === slug);
 
   if (areaIndex === -1) {
     return <Navigate to="/research" replace />;
   }
 
-  const area = RESEARCH_AREAS[areaIndex];
+  const area = researchAreas[areaIndex];
   const relatedAreas = [
-    RESEARCH_AREAS[(areaIndex + 1) % RESEARCH_AREAS.length],
-    RESEARCH_AREAS[(areaIndex + 2) % RESEARCH_AREAS.length],
-    RESEARCH_AREAS[(areaIndex + 3) % RESEARCH_AREAS.length],
-  ];
+    researchAreas[(areaIndex + 1) % researchAreas.length],
+    researchAreas[(areaIndex + 2) % researchAreas.length],
+    researchAreas[(areaIndex + 3) % researchAreas.length],
+  ].filter(Boolean);
 
   const isSingleScope = area.keyAreas && area.keyAreas.length === 1;
 

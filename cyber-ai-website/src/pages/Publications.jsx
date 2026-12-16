@@ -1,42 +1,76 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import PageBanner from "../components/PageBanner";
-import {
-  PUBLICATIONS_DATA,
-  PUBLICATION_TYPES,
-  PUBLICATION_YEARS,
-} from "../data/publicationsData";
+import { useSiteCms } from "../data/siteCmsStore";
 import "./Publications.css";
 
+const ITEMS_PER_PAGE = 9;
+
 export default function Publications() {
+  const cms = useSiteCms();
+  const publicationsData = cms.publications?.items || [];
+  const publicationTypes = cms.publications?.types || [
+    "All",
+    "Articles",
+    "Reviews",
+    "Conference",
+    "Book chapter",
+  ];
+  const publicationYears = useMemo(() => {
+    const yrs = Array.from(
+      new Set(publicationsData.map((p) => String(p.year)))
+    ).sort((a, b) => Number(b) - Number(a));
+    return ["All", ...yrs];
+  }, [publicationsData]);
+
   const [activeType, setActiveType] = useState("All");
   const [activeYear, setActiveYear] = useState("All");
   const [searchQuery, setSearchQuery] = useState("");
+  const [viewMode, setViewMode] = useState("grid");
+  const [currentPage, setCurrentPage] = useState(1);
   const [expandedId, setExpandedId] = useState(null);
+  const sectionTopRef = useRef(null);
 
   const typeCounts = useMemo(() => {
-    const counts = { All: PUBLICATIONS_DATA.length };
-    for (const t of PUBLICATION_TYPES) {
+    const counts = { All: publicationsData.length };
+    for (const t of publicationTypes) {
       if (t !== "All") {
-        counts[t] = PUBLICATIONS_DATA.filter((p) => p.type === t).length;
+        counts[t] = publicationsData.filter((p) => p.type === t).length;
       }
     }
     return counts;
-  }, []);
+  }, [publicationsData, publicationTypes]);
 
   const filteredPublications = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
-    return PUBLICATIONS_DATA.filter((pub) => {
+    return publicationsData.filter((pub) => {
       if (activeType !== "All" && pub.type !== activeType) return false;
       if (activeYear !== "All" && String(pub.year) !== activeYear) return false;
       if (!q) return true;
       return (
-        pub.title.toLowerCase().includes(q) ||
-        pub.authors.toLowerCase().includes(q) ||
-        pub.venue.toLowerCase().includes(q) ||
-        pub.researchArea.toLowerCase().includes(q)
+        (pub.title || "").toLowerCase().includes(q) ||
+        (pub.authors || "").toLowerCase().includes(q) ||
+        (pub.venue || "").toLowerCase().includes(q) ||
+        (pub.researchArea || "").toLowerCase().includes(q)
       );
     });
+  }, [publicationsData, activeType, activeYear, searchQuery]);
+
+  // Reset to page 1 whenever filters or search change
+  useEffect(() => {
+    setCurrentPage(1);
+    setExpandedId(null);
   }, [activeType, activeYear, searchQuery]);
+
+  const totalPages = Math.max(
+    1,
+    Math.ceil(filteredPublications.length / ITEMS_PER_PAGE)
+  );
+  const safePage = Math.min(currentPage, totalPages);
+  const startIdx = (safePage - 1) * ITEMS_PER_PAGE;
+  const paginatedPublications = filteredPublications.slice(
+    startIdx,
+    startIdx + ITEMS_PER_PAGE
+  );
 
   const hasActiveFilters =
     activeType !== "All" || activeYear !== "All" || searchQuery.trim() !== "";
@@ -47,13 +81,26 @@ export default function Publications() {
     setSearchQuery("");
   };
 
+  const goToPage = (pageNum) => {
+    const clamped = Math.max(1, Math.min(totalPages, pageNum));
+    setCurrentPage(clamped);
+    setExpandedId(null);
+    sectionTopRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+  };
+
+  const rangeStart = filteredPublications.length === 0 ? 0 : startIdx + 1;
+  const rangeEnd = Math.min(
+    startIdx + ITEMS_PER_PAGE,
+    filteredPublications.length
+  );
+
   return (
     <div className="publications-page">
       <PageBanner title="Publications" crumbs={[{ label: "Publications" }]} />
 
-      <section className="section section-alt pub-section">
+      <section className="section section-alt pub-section" ref={sectionTopRef}>
         <div className="container">
-          {/* Search & Type/Year Filters */}
+          {/* Search, View Toggle & Type/Year Filters */}
           <div className="pub-controls-card">
             <div className="pub-search-row">
               <div className="pub-search-wrap">
@@ -79,21 +126,85 @@ export default function Publications() {
                 />
               </div>
 
-              <div className="pub-count-bar">
-                <span>
-                  Showing <strong>{filteredPublications.length}</strong> of{" "}
-                  <strong>{PUBLICATIONS_DATA.length}</strong> publications
-                  (2020–2026)
-                </span>
-                {hasActiveFilters && (
+              <div className="pub-right-controls">
+                <div className="pub-count-bar">
+                  <span>
+                    Showing{" "}
+                    <strong>
+                      {rangeStart}–{rangeEnd}
+                    </strong>{" "}
+                    of <strong>{filteredPublications.length}</strong>
+                  </span>
+                  {hasActiveFilters && (
+                    <button
+                      type="button"
+                      className="pub-reset-btn"
+                      onClick={resetFilters}
+                    >
+                      Reset
+                    </button>
+                  )}
+                </div>
+
+                {/* Grid / List View Switcher */}
+                <div
+                  className="pub-view-toggle"
+                  role="group"
+                  aria-label="Layout view"
+                >
                   <button
                     type="button"
-                    className="pub-reset-btn"
-                    onClick={resetFilters}
+                    className={`pub-view-btn${
+                      viewMode === "grid" ? " is-active" : ""
+                    }`}
+                    onClick={() => setViewMode("grid")}
+                    aria-pressed={viewMode === "grid"}
+                    title="Grid view"
                   >
-                    Reset filters
+                    <svg
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      aria-hidden="true"
+                    >
+                      <rect x="3" y="3" width="7" height="7" rx="1" />
+                      <rect x="14" y="3" width="7" height="7" rx="1" />
+                      <rect x="3" y="14" width="7" height="7" rx="1" />
+                      <rect x="14" y="14" width="7" height="7" rx="1" />
+                    </svg>
+                    <span>Grid</span>
                   </button>
-                )}
+                  <button
+                    type="button"
+                    className={`pub-view-btn${
+                      viewMode === "list" ? " is-active" : ""
+                    }`}
+                    onClick={() => setViewMode("list")}
+                    aria-pressed={viewMode === "list"}
+                    title="List view"
+                  >
+                    <svg
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      aria-hidden="true"
+                    >
+                      <line x1="8" y1="6" x2="21" y2="6" />
+                      <line x1="8" y1="12" x2="21" y2="12" />
+                      <line x1="8" y1="18" x2="21" y2="18" />
+                      <circle cx="4" cy="6" r="1" fill="currentColor" />
+                      <circle cx="4" cy="12" r="1" fill="currentColor" />
+                      <circle cx="4" cy="18" r="1" fill="currentColor" />
+                    </svg>
+                    <span>List</span>
+                  </button>
+                </div>
               </div>
             </div>
 
@@ -105,7 +216,7 @@ export default function Publications() {
                 role="tablist"
                 aria-label="Filter by publication type"
               >
-                {PUBLICATION_TYPES.map((type) => (
+                {publicationTypes.map((type) => (
                   <button
                     key={type}
                     type="button"
@@ -133,7 +244,7 @@ export default function Publications() {
                 role="tablist"
                 aria-label="Filter by publication year"
               >
-                {PUBLICATION_YEARS.map((yr) => (
+                {publicationYears.map((yr) => (
                   <button
                     key={yr}
                     type="button"
@@ -151,8 +262,8 @@ export default function Publications() {
             </div>
           </div>
 
-          {/* Publications List */}
-          {filteredPublications.length === 0 ? (
+          {/* Publications Grid or List (Max 9 per page) */}
+          {paginatedPublications.length === 0 ? (
             <div className="pub-empty">
               <p>No publications match your selected filters.</p>
               <button
@@ -164,54 +275,120 @@ export default function Publications() {
               </button>
             </div>
           ) : (
-            <div className="pub-list">
-              {filteredPublications.map((pub) => {
-                const isExpanded = expandedId === pub.id;
-                return (
-                  <article key={pub.id} className="pub-card">
-                    <div className="pub-card-top">
-                      <span className="pub-year-chip">{pub.year}</span>
-                      <span className="pub-type-chip">{pub.type}</span>
-                      {pub.venue && (
-                        <span className="pub-venue-text">{pub.venue}</span>
+            <>
+              <div
+                className={
+                  viewMode === "grid"
+                    ? "pub-grid"
+                    : "pub-list"
+                }
+              >
+                {paginatedPublications.map((pub) => {
+                  const isExpanded = expandedId === pub.id;
+                  return (
+                    <article
+                      key={pub.id}
+                      className={`pub-card${
+                        viewMode === "grid" ? " pub-card--grid" : ""
+                      }`}
+                    >
+                      <div className="pub-card-top">
+                        <span className="pub-year-chip">{pub.year}</span>
+                        <span className="pub-type-chip">{pub.type}</span>
+                        {viewMode === "list" && pub.venue && (
+                          <span className="pub-venue-text">{pub.venue}</span>
+                        )}
+                      </div>
+
+                      <h3 className="pub-title">{pub.title}</h3>
+                      {viewMode === "grid" && pub.venue && (
+                        <p className="pub-venue-line">{pub.venue}</p>
                       )}
-                    </div>
+                      <p className="pub-authors">{pub.authors}</p>
 
-                    <h3 className="pub-title">{pub.title}</h3>
-                    <p className="pub-authors">{pub.authors}</p>
+                      {isExpanded && pub.abstract && (
+                        <p className="pub-abstract">{pub.abstract}</p>
+                      )}
 
-                    {isExpanded && pub.abstract && (
-                      <p className="pub-abstract">{pub.abstract}</p>
-                    )}
+                      <div className="pub-card-footer">
+                        {pub.abstract && (
+                          <button
+                            type="button"
+                            className="pub-abstract-toggle"
+                            onClick={() =>
+                              setExpandedId(isExpanded ? null : pub.id)
+                            }
+                          >
+                            {isExpanded ? "Hide abstract ↑" : "Read abstract ↓"}
+                          </button>
+                        )}
 
-                    <div className="pub-card-footer">
-                      {pub.abstract && (
+                        {pub.url && (
+                          <a
+                            href={pub.url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="pub-doi-link"
+                          >
+                            {viewMode === "grid"
+                              ? "View paper ↗"
+                              : pub.doi
+                              ? `DOI: ${pub.doi} ↗`
+                              : "View publication ↗"}
+                          </a>
+                        )}
+                      </div>
+                    </article>
+                  );
+                })}
+              </div>
+
+              {/* Pagination Controls */}
+              {totalPages > 1 && (
+                <nav
+                  className="pub-pagination"
+                  aria-label="Publications pagination"
+                >
+                  <button
+                    type="button"
+                    className="pub-page-btn pub-page-btn--nav"
+                    disabled={safePage === 1}
+                    onClick={() => goToPage(safePage - 1)}
+                  >
+                    ← Previous
+                  </button>
+
+                  <div className="pub-page-numbers">
+                    {Array.from({ length: totalPages }, (_, i) => i + 1).map(
+                      (pageNum) => (
                         <button
+                          key={pageNum}
                           type="button"
-                          className="pub-abstract-toggle"
-                          onClick={() =>
-                            setExpandedId(isExpanded ? null : pub.id)
+                          className={`pub-page-btn${
+                            pageNum === safePage ? " is-active" : ""
+                          }`}
+                          aria-current={
+                            pageNum === safePage ? "page" : undefined
                           }
+                          onClick={() => goToPage(pageNum)}
                         >
-                          {isExpanded ? "Hide abstract ↑" : "Read abstract ↓"}
+                          {pageNum}
                         </button>
-                      )}
+                      )
+                    )}
+                  </div>
 
-                      {pub.url && (
-                        <a
-                          href={pub.url}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="pub-doi-link"
-                        >
-                          {pub.doi ? `DOI: ${pub.doi} ↗` : "View publication ↗"}
-                        </a>
-                      )}
-                    </div>
-                  </article>
-                );
-              })}
-            </div>
+                  <button
+                    type="button"
+                    className="pub-page-btn pub-page-btn--nav"
+                    disabled={safePage === totalPages}
+                    onClick={() => goToPage(safePage + 1)}
+                  >
+                    Next →
+                  </button>
+                </nav>
+              )}
+            </>
           )}
         </div>
       </section>

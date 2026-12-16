@@ -1,20 +1,20 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import PageBanner from "../components/PageBanner";
-import {
-  PROJECT_CATEGORIES,
-  PROJECTS_DATA,
-  WHITEPAPERS,
-} from "../data/projectsData";
+import { useSiteCms } from "../data/siteCmsStore";
 import "./Projects.css";
 
 export default function Projects() {
+  const cms = useSiteCms();
+  const projectCategories = cms.projects?.categories || ["All"];
+  const projectsData = cms.projects?.items || [];
+  const whitePapers = cms.projects?.whitePapers || [];
   const [activeCategory, setActiveCategory] = useState("All");
 
   const visibleProjects =
     activeCategory === "All"
-      ? PROJECTS_DATA
-      : PROJECTS_DATA.filter((p) => p.category === activeCategory);
+      ? projectsData
+      : projectsData.filter((p) => p.category === activeCategory);
 
   return (
     <div className="projects-page">
@@ -28,7 +28,7 @@ export default function Projects() {
             role="tablist"
             aria-label="Filter research projects"
           >
-            {PROJECT_CATEGORIES.map((category) => (
+            {projectCategories.map((category) => (
               <button
                 key={category}
                 type="button"
@@ -66,29 +66,31 @@ export default function Projects() {
       </section>
 
       {/* White Papers */}
-      <section className="section">
-        <div className="container">
-          <div className="section-header">
-            <h2 className="section-title">White Papers</h2>
-            <div className="divider"></div>
-            <p className="section-subtitle">
-              Evidence-based policy frameworks and research blueprints
-              contributing to national and global cybersecurity and AI
-              governance.
-            </p>
-          </div>
-          <div className="whitepapers-list">
-            {WHITEPAPERS.map((w, i) => (
-              <div key={i} className="whitepaper-card">
-                <div className="wp-content">
-                  <h3 className="wp-title">{w.title}</h3>
-                  <p className="wp-desc">{w.desc}</p>
+      {whitePapers.length > 0 && (
+        <section className="section">
+          <div className="container">
+            <div className="section-header">
+              <h2 className="section-title">White Papers</h2>
+              <div className="divider"></div>
+              <p className="section-subtitle">
+                Evidence-based policy frameworks and research blueprints
+                contributing to national and global cybersecurity and AI
+                governance.
+              </p>
+            </div>
+            <div className="whitepapers-list">
+              {whitePapers.map((w, i) => (
+                <div key={i} className="whitepaper-card">
+                  <div className="wp-content">
+                    <h3 className="wp-title">{w.title}</h3>
+                    <p className="wp-desc">{w.desc}</p>
+                  </div>
                 </div>
-              </div>
-            ))}
+              ))}
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
+      )}
     </div>
   );
 }

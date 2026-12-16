@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { useLocation } from "react-router-dom";
 import PageBanner from "../components/PageBanner";
+import { useSiteCms } from "../data/siteCmsStore";
 import "./About.css";
 
 export const DEFAULT_ABOUT_CONTENT = {
@@ -72,6 +73,29 @@ const VM_SLIDES = [
 ];
 
 export default function About() {
+  const cms = useSiteCms();
+  const about = cms.about;
+  const vmSlides = [
+    {
+      id: "mission",
+      label: about.mission?.title || "Our Mission",
+      title: about.mission?.title || "Our Mission",
+      description: about.mission?.description || "",
+      image: about.mission?.image || "/mission-3d.png",
+      imageAlt: "Cybersecurity mission illustration",
+      pillars: null,
+    },
+    {
+      id: "vision",
+      label: about.vision?.title || "Our Vision",
+      title: about.vision?.title || "Our Vision",
+      description: about.vision?.description || "",
+      image: about.vision?.image || "/vision-3d.png",
+      imageAlt: "Cybersecurity vision illustration",
+      pillarsHeading: about.vision?.pillarsHeading || "Specifically:",
+      pillars: about.vision?.pillars || [],
+    },
+  ];
   const location = useLocation();
   const [activeSlide, setActiveSlide] = useState(0);
   const [paused, setPaused] = useState(false);
@@ -106,8 +130,8 @@ export default function About() {
   return (
     <div className="about-page">
       <PageBanner
-        title="About Us"
-        crumbs={[{ label: "Who We Are" }, { label: "About Us" }]}
+        title={about.bannerTitle || "About Us"}
+        crumbs={[{ label: "Who We Are" }, { label: about.bannerTitle || "About Us" }]}
       />
 
       {/* 1. Center Overview (RAISE Labs–inspired Split: Text Left + 3D Visual Right) */}
@@ -116,23 +140,20 @@ export default function About() {
           <div className="about-overview-split">
             <div className="about-overview-copy">
               <h2 className="about-overview-heading">
-                Amrita Center for Cybersecurity Systems and Networks
+                {about.overviewHeading}
               </h2>
-              <p className="about-overview-lead">
-                Amrita Center for Cybersecurity Systems and Networks at Amrita
-                Vishwa Vidyapeetham (Amritapuri Campus) leads interdisciplinary
-                research and academic training to protect digital assets of
-                public and national importance.
-              </p>
+              <p className="about-overview-lead">{about.overviewText}</p>
               <span className="about-overview-accent" aria-hidden="true" />
             </div>
 
-            <div className="about-overview-media">
-              <img
-                src="/about-cyber-shield.jpg"
-                alt="Amrita Center for Cybersecurity Systems and Networks — global digital protection"
-              />
-            </div>
+            {about.overviewImage && (
+              <div className="about-overview-media">
+                <img
+                  src={about.overviewImage}
+                  alt={about.overviewHeading}
+                />
+              </div>
+            )}
           </div>
         </div>
       </section>
@@ -147,7 +168,7 @@ export default function About() {
         <div className="about-shell">
           <div className="about-vm-toolbar">
             <div className="about-vm-tabs" role="tablist" aria-label="Mission and Vision">
-              {VM_SLIDES.map((slide, index) => (
+              {vmSlides.map((slide, index) => (
                 <button
                   key={slide.id}
                   type="button"
@@ -186,7 +207,7 @@ export default function About() {
               className="about-vm-track"
               style={{ transform: `translateX(-${activeSlide * 100}%)` }}
             >
-              {VM_SLIDES.map((slide) => (
+              {vmSlides.map((slide) => (
                 <article
                   key={slide.id}
                   id={slide.id}

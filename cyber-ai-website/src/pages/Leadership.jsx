@@ -1,20 +1,11 @@
 import ProgramPageRenderer from "../components/ProgramPageRenderer";
+import { useSiteCms } from "../data/siteCmsStore";
 import "./Leadership.css";
 
-const DIRECTOR = {
-  name: "Dr. Krishnashree Achuthan",
-  role: "Director, Center for Cybersecurity Systems and Networks",
-  affiliations: [
-    "Dean of Post Graduate Programs, Amrita Vishwa Vidyapeetham",
-    "Director, RAISE Labs & Amrita Technology Business Incubator (Amrita TBI)",
-    "Associate Director, Indo–U.S. and International Initiatives",
-  ],
-  bio: "Prof. Krishnashree Achuthan leads the Amrita Center for Cybersecurity Systems and Networks and serves as Dean of Post Graduate Programs at Amrita Vishwa Vidyapeetham. A pioneering researcher and academic leader in cybersecurity, AI safety, and educational technology, she holds a Ph.D. from Clarkson University, USA, with over 32+ patents and 130+ peer-reviewed publications to her credit.",
-  image: "/director-krishnashree.jpg",
-  profileUrl: "https://www.amrita.edu/faculty/krishnashree/",
-};
-
 export default function Leadership() {
+  const cms = useSiteCms();
+  const director = cms.director;
+
   return (
     <div className="leadership-page">
       <ProgramPageRenderer programKey="leadership" />
@@ -23,7 +14,7 @@ export default function Leadership() {
       <section className="section director-section" id="director">
         <div className="container">
           <div className="director-header">
-            <h2 className="section-title">Director</h2>
+            <h2 className="section-title">{director.sectionTitle || "Director"}</h2>
             <div className="divider" />
           </div>
 
@@ -31,35 +22,39 @@ export default function Leadership() {
             <div className="director-photo-col">
               <div className="director-photo-frame">
                 <img
-                  src={DIRECTOR.image}
-                  alt={DIRECTOR.name}
+                  src={director.image}
+                  alt={director.name}
                   className="director-photo"
                 />
               </div>
             </div>
 
             <div className="director-info-col">
-              <h3 className="director-name">{DIRECTOR.name}</h3>
-              <p className="director-role">{DIRECTOR.role}</p>
+              <h3 className="director-name">{director.name}</h3>
+              <p className="director-role">{director.role}</p>
 
-              <ul className="director-affiliations">
-                {DIRECTOR.affiliations.map((item) => (
-                  <li key={item}>{item}</li>
-                ))}
-              </ul>
+              {director.affiliations?.length > 0 && (
+                <ul className="director-affiliations">
+                  {director.affiliations.map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ul>
+              )}
 
-              <p className="director-bio">{DIRECTOR.bio}</p>
+              <p className="director-bio">{director.bio}</p>
 
-              <div className="director-actions">
-                <a
-                  href={DIRECTOR.profileUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="btn btn-primary btn-sm"
-                >
-                  View Faculty Profile ↗
-                </a>
-              </div>
+              {director.profileUrl && (
+                <div className="director-actions">
+                  <a
+                    href={director.profileUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn btn-primary btn-sm"
+                  >
+                    View Faculty Profile ↗
+                  </a>
+                </div>
+              )}
             </div>
           </article>
         </div>

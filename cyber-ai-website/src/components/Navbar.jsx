@@ -1,44 +1,13 @@
 import { useEffect, useRef, useState } from 'react'
 import { useLocation, useNavigate } from 'react-router-dom'
+import { useSiteCms } from '../data/siteCmsStore'
 import './Navbar.css'
 
 const SECTION_IDS = ['home', 'news', 'feature', 'faculty', 'academics']
 
-const NAV_ITEMS = [
-  { key: 'home', label: 'Home', targetId: 'home' },
-  { key: 'about', label: 'Who We Are', targetId: 'feature', hasMenu: true },
-  { key: 'research-projects', label: 'Research & Projects', targetId: 'research-projects', hasMenu: true },
-  { key: 'academics', label: 'Academics', targetId: 'academics', hasMenu: true },
-  { key: 'faculty', label: 'People', targetId: 'faculty', path: '/leadership' },
-  { key: 'news-events', label: 'News & Events', targetId: 'news', hasMenu: true },
-  { key: 'contact', label: 'Contact Us', targetId: 'contact', path: '/contact' },
-]
-
-const DROPDOWN_MENUS = {
-  about: [
-    { title: 'About', path: '/about' },
-    { title: 'Leadership', path: '/leadership' },
-    { title: 'Vision & Mission', path: '/about#vision-mission' },
-  ],
-  'research-projects': [
-    { title: 'Projects', path: '/projects' },
-    { title: 'Research', path: '/research' },
-    { title: 'Publications', path: '/publications' },
-  ],
-  academics: [
-    { title: 'Undergraduate Programmes', path: '/academics/undergraduate' },
-    { title: 'Postgraduate Programme', path: '/academics/postgraduate' },
-    { title: 'Amrita Online', path: '/academics/online-mca' },
-    { title: 'PhD Programme', path: '/academics/phd' },
-    { title: 'Placements', path: '/placements' },
-  ],
-  'news-events': [
-    { title: 'Latest News', path: '/news-events' },
-    { title: 'Events', path: '/news-events#events' },
-  ],
-}
-
 export default function Navbar() {
+  const cms = useSiteCms()
+  const navItems = (cms.navigation || []).filter((item) => !item.hidden)
   const [isScrolled, setIsScrolled] = useState(false)
   const [activeSection, setActiveSection] = useState('home')
   const [openMenu, setOpenMenu] = useState(null)
@@ -70,8 +39,8 @@ export default function Navbar() {
   useEffect(() => {
     if (location.pathname !== '/') {
       if (location.pathname.startsWith('/academics')) setActiveSection('academics')
-      else if (location.pathname === '/about') setActiveSection('feature')
-      else if (location.pathname === '/leadership') setActiveSection('faculty')
+      else if (location.pathname === '/about' || location.pathname === '/leadership') setActiveSection('feature')
+      else if (location.pathname === '/people') setActiveSection('faculty')
       else if (location.pathname === '/news-events') setActiveSection('news')
       else if (
         location.pathname.startsWith('/research') ||
@@ -133,23 +102,28 @@ export default function Navbar() {
 
           <div className="compact-header-right">
             <nav className="desktop-nav compact-nav" aria-label="Main navigation">
-              {NAV_ITEMS.map((item) => {
+              {navItems.map((item) => {
+                const menu = Array.isArray(item.children) ? item.children : []
+                const hasMenu = menu.length > 0
                 const isOpen = openMenu === item.key
                 const isActive = isOpen || (!openMenu && activeSection === item.targetId)
-                const menu = item.hasMenu ? DROPDOWN_MENUS[item.key] : null
 
-                if (!item.hasMenu) {
+                if (!hasMenu) {
                   return (
                     <a
                       key={item.key}
                       href={item.path || `#${item.targetId}`}
                       onClick={(event) => {
-                        if (item.path) {
+                        if (item.path === '/' || item.key === 'home') {
+                          handleSectionNavigation(event, 'home')
+                        } else if (item.path) {
                           event.preventDefault()
                           setOpenMenu(null)
                           setActiveSection(item.targetId)
                           navigate(item.path)
-                        } else handleSectionNavigation(event, item.targetId)
+                        } else {
+                          handleSectionNavigation(event, item.targetId)
+                        }
                       }}
                       className={`desk-link ${isActive ? 'active' : ''}`}
                     >
@@ -176,7 +150,7 @@ export default function Navbar() {
                         <div className="compact-menu-list">
                           {menu.map((menuItem) => (
                             <a
-                              key={menuItem.title}
+                              key={menuItem.id || menuItem.title}
                               href={menuItem.path || `#${menuItem.targetId}`}
                               className="compact-menu-item"
                               onClick={(event) => handleMenuNavigation(event, menuItem)}

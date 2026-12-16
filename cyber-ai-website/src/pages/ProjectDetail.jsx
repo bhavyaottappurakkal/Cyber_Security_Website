@@ -1,6 +1,6 @@
 import { Link, Navigate, useParams } from "react-router-dom";
 import PageBanner from "../components/PageBanner";
-import { PROJECTS_DATA } from "../data/projectsData";
+import { useSiteCms } from "../data/siteCmsStore";
 import "./Projects.css";
 
 const OBJECTIVE_ICONS = [
@@ -37,19 +37,21 @@ const OBJECTIVE_ICONS = [
 ];
 
 export default function ProjectDetail() {
+  const cms = useSiteCms();
+  const projectsData = cms.projects?.items || [];
   const { slug } = useParams();
-  const projectIndex = PROJECTS_DATA.findIndex((p) => p.slug === slug);
+  const projectIndex = projectsData.findIndex((p) => p.slug === slug);
 
   if (projectIndex === -1) {
     return <Navigate to="/projects" replace />;
   }
 
-  const project = PROJECTS_DATA[projectIndex];
+  const project = projectsData[projectIndex];
   const otherProjects = [
-    PROJECTS_DATA[(projectIndex + 1) % PROJECTS_DATA.length],
-    PROJECTS_DATA[(projectIndex + 2) % PROJECTS_DATA.length],
-    PROJECTS_DATA[(projectIndex + 3) % PROJECTS_DATA.length],
-  ];
+    projectsData[(projectIndex + 1) % projectsData.length],
+    projectsData[(projectIndex + 2) % projectsData.length],
+    projectsData[(projectIndex + 3) % projectsData.length],
+  ].filter(Boolean);
 
   return (
     <div className="project-detail-page">

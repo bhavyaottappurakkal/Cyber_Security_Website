@@ -11,7 +11,7 @@
 }
 
 .cmu-footer-grid {
-  width: min(1200px, calc(100% - 48px));
+  width: min(1400px, calc(100% - 48px));
   margin: 0 auto;
   display: grid;
   grid-template-columns: 1.6fr 1fr 1fr;
@@ -74,7 +74,7 @@
 }
 
 .cmu-footer-bottom-inner {
-  width: min(1200px, calc(100% - 48px));
+  width: min(1400px, calc(100% - 48px));
   margin: 0 auto;
   display: flex;
   align-items: center;
@@ -114,11 +114,11 @@
 
 @media (max-width: 520px) {
   .cmu-footer-grid {
-    width: min(100% - 32px, 1200px);
+    width: min(100% - 32px, 1400px);
     grid-template-columns: 1fr;
     gap: 32px;
   }
   .cmu-footer-bottom-inner {
-    width: min(100% - 32px, 1200px);
+    width: min(100% - 32px, 1400px);
   }
 }

@@ -1,16 +1,19 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import PageBanner from "../components/PageBanner";
-import { RESEARCH_AREAS, RESEARCH_CATEGORIES } from "../data/researchData";
+import { useSiteCms } from "../data/siteCmsStore";
 import "./Research.css";
 
 export default function Research() {
+  const cms = useSiteCms();
+  const researchCategories = cms.research?.categories || ["All"];
+  const researchAreas = cms.research?.areas || [];
   const [activeCategory, setActiveCategory] = useState("All");
 
   const visibleAreas =
     activeCategory === "All"
-      ? RESEARCH_AREAS
-      : RESEARCH_AREAS.filter((area) => area.category === activeCategory);
+      ? researchAreas
+      : researchAreas.filter((area) => area.category === activeCategory);
 
   return (
     <div className="research-page">
@@ -24,7 +27,7 @@ export default function Research() {
               role="tablist"
               aria-label="Filter research domains"
             >
-              {RESEARCH_CATEGORIES.map((category) => (
+              {researchCategories.map((category) => (
                 <button
                   key={category}
                   type="button"
