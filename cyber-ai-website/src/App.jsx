@@ -12,6 +12,7 @@ import ResearchDetail from './pages/ResearchDetail'
 import Projects from './pages/Projects'
 import ProjectDetail from './pages/ProjectDetail'
 import Publications from './pages/Publications'
+import Whitepapers from './pages/Whitepapers'
 import Placements from './pages/Placements'
 import NewsEvents from './pages/NewsEvents'
 import Contact from './pages/Contact'
@@ -54,6 +55,7 @@ function AppLayout() {
             <Route path="/projects" element={<Projects />} />
             <Route path="/projects/:slug" element={<ProjectDetail />} />
             <Route path="/publications" element={<Publications />} />
+            <Route path="/whitepapers" element={<Whitepapers />} />
             <Route path="/placements" element={<Placements />} />
             <Route path="/news-events" element={<NewsEvents />} />
             <Route path="/contact" element={<Contact />} />

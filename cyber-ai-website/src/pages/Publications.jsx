@@ -1,7 +1,9 @@
 import { useEffect, useMemo, useRef, useState } from "react";
+import { Link } from "react-router-dom";
 import PageBanner from "../components/PageBanner";
 import { useSiteCms } from "../data/siteCmsStore";
 import "./Publications.css";
+import "./Whitepapers.css";
 
 const ITEMS_PER_PAGE = 9;
 
@@ -28,7 +30,17 @@ export default function Publications() {
   const [viewMode, setViewMode] = useState("grid");
   const [currentPage, setCurrentPage] = useState(1);
   const [expandedId, setExpandedId] = useState(null);
+  const [modalPub, setModalPub] = useState(null);
   const sectionTopRef = useRef(null);
+
+  useEffect(() => {
+    if (!modalPub) return undefined;
+    const onKeyDown = (e) => {
+      if (e.key === "Escape") setModalPub(null);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [modalPub]);
 
   const typeCounts = useMemo(() => {
     const counts = { All: publicationsData.length };
@@ -100,6 +112,28 @@ export default function Publications() {
 
       <section className="section section-alt pub-section" ref={sectionTopRef}>
         <div className="container">
+          {/* Section Switcher Tabs (Research Papers / Whitepapers) */}
+          <div className="pub-section-tabs" role="tablist" aria-label="Publications & Whitepapers">
+            <Link to="/publications" className="pub-section-tab active" aria-current="page">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20" />
+              </svg>
+              <span>Research Papers</span>
+              <span className="pub-tab-badge">{publicationsData.length}</span>
+            </Link>
+            <Link to="/whitepapers" className="pub-section-tab">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" />
+                <path d="M14 2v4a2 2 0 0 0 2 2h4" />
+                <path d="M10 9H8" />
+                <path d="M16 13H8" />
+                <path d="M16 17H8" />
+              </svg>
+              <span>Whitepapers</span>
+              <span className="pub-tab-badge">{(cms.projects?.whitePapers || []).length}</span>
+            </Link>
+          </div>
+
           {/* Search, View Toggle & Type/Year Filters */}
           <div className="pub-controls-card">
             <div className="pub-search-row">
@@ -306,7 +340,7 @@ export default function Publications() {
                       )}
                       <p className="pub-authors">{pub.authors}</p>
 
-                      {isExpanded && pub.abstract && (
+                      {viewMode === "list" && isExpanded && pub.abstract && (
                         <p className="pub-abstract">{pub.abstract}</p>
                       )}
 
@@ -315,11 +349,19 @@ export default function Publications() {
                           <button
                             type="button"
                             className="pub-abstract-toggle"
-                            onClick={() =>
-                              setExpandedId(isExpanded ? null : pub.id)
-                            }
+                            onClick={() => {
+                              if (viewMode === "grid") {
+                                setModalPub(pub);
+                              } else {
+                                setExpandedId(isExpanded ? null : pub.id);
+                              }
+                            }}
                           >
-                            {isExpanded ? "Hide abstract ↑" : "Read abstract ↓"}
+                            {viewMode === "grid"
+                              ? "Read abstract ↗"
+                              : isExpanded
+                              ? "Hide abstract ↑"
+                              : "Read abstract ↓"}
                           </button>
                         )}
 
@@ -392,6 +434,69 @@ export default function Publications() {
           )}
         </div>
       </section>
+
+      {/* Abstract Popup Modal (RAISE Labs style for Grid View) */}
+      {modalPub && (
+        <div
+          className="pub-modal-backdrop"
+          onClick={() => setModalPub(null)}
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="pub-modal-title"
+        >
+          <div className="pub-modal" onClick={(e) => e.stopPropagation()}>
+            <div className="pub-modal-head">
+              <div className="pub-card-top" style={{ marginBottom: 0 }}>
+                <span className="pub-year-chip">{modalPub.year}</span>
+                <span className="pub-type-chip">{modalPub.type}</span>
+                {modalPub.venue && (
+                  <span className="pub-venue-text">{modalPub.venue}</span>
+                )}
+              </div>
+              <button
+                type="button"
+                className="pub-modal-close"
+                onClick={() => setModalPub(null)}
+                aria-label="Close abstract"
+              >
+                ✕
+              </button>
+            </div>
+
+            <div className="pub-modal-body">
+              <h2 id="pub-modal-title" className="pub-modal-title">
+                {modalPub.title}
+              </h2>
+              <p className="pub-modal-authors">{modalPub.authors}</p>
+
+              <div className="pub-modal-abstract-box">
+                <h4>Abstract</h4>
+                <p>{modalPub.abstract}</p>
+              </div>
+            </div>
+
+            <div className="pub-modal-footer">
+              <button
+                type="button"
+                className="btn btn-outline btn-sm"
+                onClick={() => setModalPub(null)}
+              >
+                Close
+              </button>
+              {modalPub.url && (
+                <a
+                  href={modalPub.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn btn-primary btn-sm"
+                >
+                  {modalPub.doi ? `View Paper (DOI) ↗` : "View Publication ↗"}
+                </a>
+              )}
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

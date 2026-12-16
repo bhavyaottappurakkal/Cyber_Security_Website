@@ -36,6 +36,7 @@ export const DEFAULT_NAV_ITEMS = [
       { id: "rp-1", title: "Projects", path: "/projects" },
       { id: "rp-2", title: "Research", path: "/research" },
       { id: "rp-3", title: "Publications", path: "/publications" },
+      { id: "rp-4", title: "Whitepapers", path: "/whitepapers" },
     ],
   },
   {
@@ -262,11 +263,24 @@ export function loadSiteCms() {
     const saved = JSON.parse(raw);
     return {
       navigation: Array.isArray(saved.navigation) && saved.navigation.length
-        ? saved.navigation.map((item) =>
-            item.key === "faculty" && item.path === "/leadership"
-              ? { ...item, path: "/people" }
-              : item
-          )
+        ? saved.navigation.map((item) => {
+            if (item.key === "faculty" && item.path === "/leadership") {
+              return { ...item, path: "/people" };
+            }
+            if (
+              item.key === "research-projects" &&
+              Array.isArray(item.children) &&
+              !item.children.some((c) => c.path === "/whitepapers")
+            ) {
+              const nextChildren = [...item.children];
+              const pubIdx = nextChildren.findIndex((c) => c.path === "/publications");
+              const wpChild = { id: "rp-4", title: "Whitepapers", path: "/whitepapers" };
+              if (pubIdx >= 0) nextChildren.splice(pubIdx + 1, 0, wpChild);
+              else nextChildren.push(wpChild);
+              return { ...item, children: nextChildren };
+            }
+            return item;
+          })
         : DEFAULT_NAV_ITEMS,
       home: {
         ...DEFAULT_HOME_CMS,
@@ -339,9 +353,11 @@ export function loadSiteCms() {
         items: Array.isArray(saved.projects?.items)
           ? saved.projects.items
           : PROJECTS_DATA,
-        whitePapers: Array.isArray(saved.projects?.whitePapers)
-          ? saved.projects.whitePapers
-          : WHITEPAPERS,
+        whitePapers:
+          Array.isArray(saved.projects?.whitePapers) &&
+          saved.projects.whitePapers.some((w) => w.pdfUrl)
+            ? saved.projects.whitePapers
+            : WHITEPAPERS,
       },
       publications: {
         types: PUBLICATION_TYPES,

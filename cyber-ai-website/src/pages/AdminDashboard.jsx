@@ -2079,7 +2079,17 @@ export default function AdminDashboard() {
                           ...prev.projects,
                           whitePapers: [
                             ...(prev.projects.whitePapers || []),
-                            { title: "New White Paper", desc: "White paper description.", year: "2026" },
+                            {
+                              id: `wp-${Date.now()}`,
+                              title: "New White Paper",
+                              year: "2026",
+                              thematicArea: "AI Safety & Governance",
+                              badgeTheme: "cyan",
+                              authors: "Dr. Sivaramakrishnan R. Guruvayur, Dr. Krishnashree Achuthan",
+                              leadAuthor: "Dr. Sivaramakrishnan R. Guruvayur",
+                              desc: "White paper description.",
+                              pdfUrl: "",
+                            },
                           ],
                         },
                       }))
@@ -2126,6 +2136,83 @@ export default function AdminDashboard() {
                             }))
                           }
                         />
+                      </div>
+                      <div className="adm-grid-2">
+                        <div className="adm-field">
+                          <label>Year</label>
+                          <input
+                            type="text"
+                            value={wp.year || ""}
+                            onChange={(e) =>
+                              updateCms((prev) => ({
+                                ...prev,
+                                projects: {
+                                  ...prev.projects,
+                                  whitePapers: prev.projects.whitePapers.map((w, i) =>
+                                    i === idx ? { ...w, year: e.target.value } : w
+                                  ),
+                                },
+                              }))
+                            }
+                          />
+                        </div>
+                        <div className="adm-field">
+                          <label>Thematic Area</label>
+                          <input
+                            type="text"
+                            value={wp.thematicArea || ""}
+                            onChange={(e) =>
+                              updateCms((prev) => ({
+                                ...prev,
+                                projects: {
+                                  ...prev.projects,
+                                  whitePapers: prev.projects.whitePapers.map((w, i) =>
+                                    i === idx ? { ...w, thematicArea: e.target.value } : w
+                                  ),
+                                },
+                              }))
+                            }
+                          />
+                        </div>
+                      </div>
+                      <div className="adm-grid-2">
+                        <div className="adm-field">
+                          <label>Authors</label>
+                          <input
+                            type="text"
+                            value={wp.authors || ""}
+                            onChange={(e) =>
+                              updateCms((prev) => ({
+                                ...prev,
+                                projects: {
+                                  ...prev.projects,
+                                  whitePapers: prev.projects.whitePapers.map((w, i) =>
+                                    i === idx ? { ...w, authors: e.target.value } : w
+                                  ),
+                                },
+                              }))
+                            }
+                          />
+                        </div>
+                        <div className="adm-field">
+                          <label>PDF URL</label>
+                          <input
+                            type="text"
+                            value={wp.pdfUrl || ""}
+                            placeholder="/whitepapers/report.pdf or https://..."
+                            onChange={(e) =>
+                              updateCms((prev) => ({
+                                ...prev,
+                                projects: {
+                                  ...prev.projects,
+                                  whitePapers: prev.projects.whitePapers.map((w, i) =>
+                                    i === idx ? { ...w, pdfUrl: e.target.value } : w
+                                  ),
+                                },
+                              }))
+                            }
+                          />
+                        </div>
                       </div>
                       <div className="adm-field">
                         <label>Description</label>

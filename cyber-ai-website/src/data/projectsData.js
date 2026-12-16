@@ -175,14 +175,28 @@ export const PROJECTS_DATA = [
 
 export const WHITEPAPERS = [
   {
-    title: "Agentic AI Safety Framework for India and the Global South",
-    desc: "A comprehensive policy blueprint addressing safety, ethics, and governance of Agentic AI systems — with particular focus on the unique needs and contexts of India and Global South nations. Released at the AI Safety Conclave, December 2025.",
-    year: "2025",
+    id: "wp-ai-sovereignty-2026",
+    title: "From Data Dependencies to Digital Destiny: An AI Sovereignty Blueprint for India and the Global South",
+    year: "2026",
+    thematicArea: "AI Sovereignty & Infrastructure",
+    badgeTheme: "teal",
+    authors: "Dr. Sivaramakrishnan R. Guruvayur, Dr. Krishnashree Achuthan",
+    leadAuthor: "Dr. Sivaramakrishnan R. Guruvayur",
+    desc: "A strategic architectural and policy blueprint establishing foundational pillars for computational independence, indigenous language foundation models, data sovereignty safeguards, talent ecosystems, and cyber-resilient national infrastructure for India and the Global South. Prepared by the AI Safety Research Lab, Amrita Center for Cybersecurity Systems and Networks (India AI Impact Summit 2026 Edition, with nasscom ai).",
+    pdfUrl: "/whitepapers/ai-sovereignty-blueprint-2026.pdf",
+    fileName: "AI-Sovereignty-Blueprint-India-Global-South-2026.pdf",
   },
   {
-    title: "AI Sovereignty Blueprint for India and the Global South",
-    desc: "A strategic policy document outlining frameworks for AI sovereignty, data governance, indigenous AI infrastructure, and national digital self-reliance. Provides actionable recommendations for policymakers and institutions.",
-    year: "2025",
+    id: "wp-agentic-ai-safety-2026",
+    title: "Agentic AI Safety Framework for India and the Global South",
+    year: "2026",
+    thematicArea: "AI Safety & Governance",
+    badgeTheme: "cyan",
+    authors: "Dr. Sivaramakrishnan R. Guruvayur, Dr. Krishnashree Achuthan, Dr. Vysakh Kani Kolil",
+    leadAuthor: "Dr. Sivaramakrishnan R. Guruvayur",
+    desc: "A comprehensive framework articulating technical safety protocols, agent alignment benchmarks, autonomous system governance, and risk mitigation strategies tailored for India and emerging economies in the Global South. Published following the AI Safety Conclave at Amrita.",
+    pdfUrl: "https://webfiles.amrita.edu/2026/01/ai-safety-conclave-whitepaper.pdf",
+    fileName: "ai-safety-conclave-whitepaper.pdf",
   },
 ];
 
