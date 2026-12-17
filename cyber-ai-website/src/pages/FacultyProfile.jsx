@@ -24,6 +24,9 @@ export default function FacultyProfile() {
   const tabs = useMemo(() => {
     if (!person) return [];
     const list = [];
+    if (person.bio?.length) {
+      list.push({ key: "bio", label: "Bio" });
+    }
     if (person.publications?.length) {
       list.push({ key: "publications", label: `Publications (${person.publications.length})` });
     }
@@ -32,10 +35,10 @@ export default function FacultyProfile() {
     }
     const allTalks = [...(person.talks || []), ...(person.invitedTalks || [])];
     if (allTalks.length) {
-      list.push({ key: "talks", label: `Talks & Lectures (${allTalks.length})` });
+      list.push({ key: "talks", label: `Talks (${allTalks.length})` });
     }
     if (person.fdps?.length) {
-      list.push({ key: "fdps", label: `FDPs & Workshops (${person.fdps.length})` });
+      list.push({ key: "fdps", label: `FDPs & Workshops` });
     }
     if (person.awards?.length || person.memberships?.length) {
       list.push({ key: "recognition", label: "Awards & Memberships" });
@@ -43,7 +46,7 @@ export default function FacultyProfile() {
     return list;
   }, [person]);
 
-  const [activeTab, setActiveTab] = useState(() => tabs[0]?.key || "");
+  const [activeTab, setActiveTab] = useState("bio");
   const currentTab = tabs.some((t) => t.key === activeTab) ? activeTab : tabs[0]?.key || "";
 
   if (!person) {
@@ -53,7 +56,7 @@ export default function FacultyProfile() {
           title="Our Faculty"
           crumbs={[{ label: "People", to: "/people" }, { label: "Profile Not Found" }]}
         />
-        <section className="fp-section">
+        <section className="fp-not-found-wrap">
           <div className="container fp-not-found">
             <h2>Faculty profile not found</h2>
             <p>The requested faculty profile could not be located.</p>
@@ -79,18 +82,18 @@ export default function FacultyProfile() {
         ]}
       />
 
-      <section className="fp-section">
+      {/* Top Split Hero Section (matching reference screenshot) */}
+      <section className="fp-hero-band">
         <div className="container">
-          <div className="fp-top-nav">
+          <div className="fp-top-back">
             <Link to="/people" className="fp-back-link">
               ← Back to People
             </Link>
           </div>
 
-          {/* Main Profile Card (amrita.edu/faculty/ inspired 2-column split) */}
-          <div className="fp-hero-card">
-            <aside className="fp-left-col">
-              <div className="fp-portrait-box">
+          <div className="fp-hero-grid">
+            <div className="fp-portrait-col">
+              <div className="fp-portrait-frame">
                 {showImg ? (
                   <img
                     src={person.image}
@@ -104,205 +107,193 @@ export default function FacultyProfile() {
                   </div>
                 )}
               </div>
+            </div>
 
-              <div className="fp-meta-card">
+            <div className="fp-info-col">
+              <h1 className="fp-name">{person.name}</h1>
+              <p className="fp-designation">{person.designation}</p>
+              <p className="fp-centre">
+                {person.school || person.department || "Amrita Center for Cybersecurity Systems and Networks"}
+              </p>
+
+              {/* Inline Location & Email Row */}
+              <div className="fp-contact-strip">
+                {person.campus && (
+                  <span className="fp-contact-item">
+                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                      <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z" />
+                    </svg>
+                    <span>{person.campus}</span>
+                  </span>
+                )}
+                {person.campus && person.email && (
+                  <span className="fp-contact-sep" aria-hidden="true">|</span>
+                )}
+                {person.email && (
+                  <a href={`mailto:${person.email}`} className="fp-contact-item fp-contact-email">
+                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                      <path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z" />
+                    </svg>
+                    <span>{person.email}</span>
+                  </a>
+                )}
+              </div>
+
+              {/* Clean 2-Column Info Table (Qualification, Department, Research interests) */}
+              <div className="fp-info-table">
                 {person.qualification && (
-                  <div className="fp-meta-row">
-                    <span className="fp-meta-label">Qualification</span>
-                    <span className="fp-meta-val">{person.qualification}</span>
+                  <div className="fp-info-row">
+                    <div className="fp-info-key">Qualification</div>
+                    <div className="fp-info-val">{person.qualification}</div>
                   </div>
                 )}
                 {person.department && (
-                  <div className="fp-meta-row">
-                    <span className="fp-meta-label">Department / Centre</span>
-                    <span className="fp-meta-val">{person.department}</span>
+                  <div className="fp-info-row">
+                    <div className="fp-info-key">Department</div>
+                    <div className="fp-info-val">{person.department}</div>
                   </div>
                 )}
-                {person.campus && (
-                  <div className="fp-meta-row">
-                    <span className="fp-meta-label">Campus</span>
-                    <span className="fp-meta-val">{person.campus}</span>
-                  </div>
-                )}
-                {person.email && (
-                  <div className="fp-meta-row">
-                    <span className="fp-meta-label">Official Email</span>
-                    <a href={`mailto:${person.email}`} className="fp-meta-email">
-                      {person.email}
-                    </a>
+                {person.interests?.length > 0 && (
+                  <div className="fp-info-row">
+                    <div className="fp-info-key">Research interests</div>
+                    <div className="fp-info-val">
+                      {person.interests.join(", ")}
+                    </div>
                   </div>
                 )}
               </div>
 
+              {/* Academic Profile Links (if available) */}
               {(person.orcid || person.scholar || person.scopus) && (
-                <div className="fp-external-links">
+                <div className="fp-profile-links">
                   {person.orcid && (
-                    <a
-                      href={person.orcid}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="fp-ext-btn"
-                    >
-                      ORCID Profile ↗
+                    <a href={person.orcid} target="_blank" rel="noopener noreferrer" className="fp-ext-pill">
+                      ORCID ↗
                     </a>
                   )}
                   {person.scholar && (
-                    <a
-                      href={person.scholar}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="fp-ext-btn"
-                    >
+                    <a href={person.scholar} target="_blank" rel="noopener noreferrer" className="fp-ext-pill">
                       Google Scholar ↗
                     </a>
                   )}
                   {person.scopus && (
-                    <a
-                      href={person.scopus}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="fp-ext-btn"
-                    >
-                      Scopus Profile ↗
+                    <a href={person.scopus} target="_blank" rel="noopener noreferrer" className="fp-ext-pill">
+                      Scopus ↗
                     </a>
                   )}
                 </div>
               )}
-            </aside>
+            </div>
+          </div>
+        </div>
+      </section>
 
-            <div className="fp-right-col">
-              <div className="fp-identity-header">
-                <h2 className="fp-name">{person.name}</h2>
-                <p className="fp-designation">{person.designation}</p>
-                {person.school && <p className="fp-school">{person.school}</p>}
-                <div className="fp-accent-bar" aria-hidden="true" />
-              </div>
+      {/* Pill Tabs & Content Band */}
+      {tabs.length > 0 && (
+        <section className="fp-tabs-band">
+          <div className="container">
+            <div className="fp-tabs" role="tablist" aria-label="Faculty details">
+              {tabs.map((tab) => (
+                <button
+                  key={tab.key}
+                  type="button"
+                  role="tab"
+                  aria-selected={currentTab === tab.key}
+                  className={`fp-tab-pill ${currentTab === tab.key ? "is-active" : ""}`}
+                  onClick={() => setActiveTab(tab.key)}
+                >
+                  {tab.label}
+                </button>
+              ))}
+            </div>
 
-              {person.interests?.length > 0 && (
-                <div className="fp-block">
-                  <h3 className="fp-block-title">Research Interests</h3>
-                  <div className="fp-tags">
-                    {person.interests.map((tag) => (
-                      <span key={tag} className="fp-tag">
-                        {tag}
-                      </span>
-                    ))}
-                  </div>
+            <div className="fp-tab-content">
+              {currentTab === "bio" && (
+                <div className="fp-bio-prose">
+                  {person.bio.map((para, idx) => (
+                    <p key={idx}>{para}</p>
+                  ))}
                 </div>
               )}
 
-              {person.bio?.length > 0 && (
-                <div className="fp-block">
-                  <h3 className="fp-block-title">Biography</h3>
-                  <div className="fp-bio-text">
-                    {person.bio.map((para, idx) => (
-                      <p key={idx}>{para}</p>
-                    ))}
-                  </div>
+              {currentTab === "publications" && (
+                <div className="fp-pub-list">
+                  {person.publications.map((pub, idx) => (
+                    <article key={idx} className="fp-pub-item">
+                      <span className="fp-pub-num">
+                        {String(idx + 1).padStart(2, "0")}
+                      </span>
+                      <div className="fp-pub-body">
+                        <h4>{pub.title}</h4>
+                        {pub.venue && <p className="fp-pub-venue">{pub.venue}</p>}
+                        {pub.url && (
+                          <a
+                            href={pub.url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="fp-pub-link"
+                          >
+                            View Paper / DOI ↗
+                          </a>
+                        )}
+                      </div>
+                    </article>
+                  ))}
+                </div>
+              )}
+
+              {currentTab === "grants" && (
+                <ul className="fp-detail-list">
+                  {person.grants.map((item, idx) => (
+                    <li key={idx}>{item}</li>
+                  ))}
+                </ul>
+              )}
+
+              {currentTab === "talks" && (
+                <ul className="fp-detail-list">
+                  {allTalks.map((item, idx) => (
+                    <li key={idx}>{item}</li>
+                  ))}
+                </ul>
+              )}
+
+              {currentTab === "fdps" && (
+                <ul className="fp-detail-list">
+                  {person.fdps.map((item, idx) => (
+                    <li key={idx}>{item}</li>
+                  ))}
+                </ul>
+              )}
+
+              {currentTab === "recognition" && (
+                <div className="fp-recognition-grid">
+                  {person.awards?.length > 0 && (
+                    <div className="fp-sub-box">
+                      <h4>Awards &amp; Recognition</h4>
+                      <ul className="fp-detail-list">
+                        {person.awards.map((item, idx) => (
+                          <li key={idx}>{item}</li>
+                        ))}
+                      </ul>
+                    </div>
+                  )}
+                  {person.memberships?.length > 0 && (
+                    <div className="fp-sub-box">
+                      <h4>Professional Memberships</h4>
+                      <ul className="fp-detail-list">
+                        {person.memberships.map((item, idx) => (
+                          <li key={idx}>{item}</li>
+                        ))}
+                      </ul>
+                    </div>
+                  )}
                 </div>
               )}
             </div>
           </div>
-
-          {/* Academic Portfolio Tabs (Publications, Grants, Talks, FDPs, Awards) */}
-          {tabs.length > 0 && (
-            <div className="fp-portfolio-card">
-              <div className="fp-tabs" role="tablist" aria-label="Faculty academic details">
-                {tabs.map((tab) => (
-                  <button
-                    key={tab.key}
-                    type="button"
-                    role="tab"
-                    aria-selected={currentTab === tab.key}
-                    className={`fp-tab-btn ${currentTab === tab.key ? "is-active" : ""}`}
-                    onClick={() => setActiveTab(tab.key)}
-                  >
-                    {tab.label}
-                  </button>
-                ))}
-              </div>
-
-              <div className="fp-tab-panel">
-                {currentTab === "publications" && (
-                  <div className="fp-pub-list">
-                    {person.publications.map((pub, idx) => (
-                      <article key={idx} className="fp-pub-item">
-                        <span className="fp-pub-num">
-                          {String(idx + 1).padStart(2, "0")}
-                        </span>
-                        <div className="fp-pub-body">
-                          <h4>{pub.title}</h4>
-                          {pub.venue && <p className="fp-pub-venue">{pub.venue}</p>}
-                          {pub.url && (
-                            <a
-                              href={pub.url}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className="fp-pub-link"
-                            >
-                              View Paper / DOI ↗
-                            </a>
-                          )}
-                        </div>
-                      </article>
-                    ))}
-                  </div>
-                )}
-
-                {currentTab === "grants" && (
-                  <ul className="fp-detail-list">
-                    {person.grants.map((item, idx) => (
-                      <li key={idx}>{item}</li>
-                    ))}
-                  </ul>
-                )}
-
-                {currentTab === "talks" && (
-                  <ul className="fp-detail-list">
-                    {allTalks.map((item, idx) => (
-                      <li key={idx}>{item}</li>
-                    ))}
-                  </ul>
-                )}
-
-                {currentTab === "fdps" && (
-                  <ul className="fp-detail-list">
-                    {person.fdps.map((item, idx) => (
-                      <li key={idx}>{item}</li>
-                    ))}
-                  </ul>
-                )}
-
-                {currentTab === "recognition" && (
-                  <div className="fp-recognition-grid">
-                    {person.awards?.length > 0 && (
-                      <div className="fp-sub-box">
-                        <h4>Awards &amp; Recognition</h4>
-                        <ul className="fp-detail-list">
-                          {person.awards.map((item, idx) => (
-                            <li key={idx}>{item}</li>
-                          ))}
-                        </ul>
-                      </div>
-                    )}
-                    {person.memberships?.length > 0 && (
-                      <div className="fp-sub-box">
-                        <h4>Professional Memberships</h4>
-                        <ul className="fp-detail-list">
-                          {person.memberships.map((item, idx) => (
-                            <li key={idx}>{item}</li>
-                          ))}
-                        </ul>
-                      </div>
-                    )}
-                  </div>
-                )}
-              </div>
-            </div>
-          )}
-        </div>
-      </section>
+        </section>
+      )}
     </div>
   );
 }
-
