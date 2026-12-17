@@ -59,7 +59,7 @@ export default function Navbar() {
     if (location.pathname !== '/') {
       if (location.pathname.startsWith('/academics')) setActiveSection('academics')
       else if (location.pathname === '/about' || location.pathname === '/leadership') setActiveSection('feature')
-      else if (location.pathname === '/people') setActiveSection('faculty')
+      else if (location.pathname.startsWith('/people')) setActiveSection('faculty')
       else if (location.pathname === '/news-events') setActiveSection('news')
       else if (
         location.pathname.startsWith('/research') ||

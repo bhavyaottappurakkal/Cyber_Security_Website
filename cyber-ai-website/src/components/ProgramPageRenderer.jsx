@@ -156,6 +156,8 @@ export default function ProgramPageRenderer({ programKey }) {
 
   const isUg = true;
   const isLancaster = programKey === "ug";
+  const isPg = programKey === "pg";
+  const hasCustomProgramHero = isLancaster || isPg;
 
   useEffect(() => {
     if (!location.hash) return;
@@ -215,21 +217,82 @@ export default function ProgramPageRenderer({ programKey }) {
       }`}
       style={customStyle}
     >
-      {/* 1. Compact Unified Page Banner */}
-      <PageBanner
-        title={hero?.title || page.breadcrumbLabel}
-        crumbs={[
-          ...(programKey === "leadership" || programKey === "about"
-            ? [{ label: "Who We Are" }]
-            : programKey !== "internships" && programKey !== "placements"
-            ? [{ label: "Academics", to: "/academics" }]
-            : []),
-          { label: page.breadcrumbLabel },
-        ]}
-      />
+      {/* 1. Compact Unified Page Banner (hidden on UG & PG, which use dedicated Program Heroes) */}
+      {!hasCustomProgramHero && (
+        <PageBanner
+          title={hero?.title || page.breadcrumbLabel}
+          crumbs={[
+            ...(programKey === "leadership" || programKey === "about"
+              ? [{ label: "Who We Are" }]
+              : programKey !== "internships" && programKey !== "placements"
+              ? [{ label: "Academics", to: "/academics" }]
+              : []),
+            { label: page.breadcrumbLabel },
+          ]}
+        />
+      )}
 
-      {/* Quick-Jump Navigation Strip for UG */}
-      {isLancaster && (
+      {/* 1b. Dedicated Full-Bleed Program Hero (UG B.Tech & PG M.Tech) */}
+      {hasCustomProgramHero && (
+        <section
+          className={`ug-btech-hero ${isPg ? "ug-btech-hero--pg" : ""}`}
+          aria-label={
+            isPg
+              ? "M.Tech in Cyber Security Postgraduate Programme"
+              : "B.Tech in Cyber Security Undergraduate Programme"
+          }
+        >
+          <div className="ug-btech-hero-photo" aria-hidden="true">
+            <img
+              src={isPg ? "/mtech-cyber-lab.jpg" : "/btech-cyber-lab.jpg"}
+              alt={
+                isPg
+                  ? "Postgraduate researchers collaborating in the Amrita Cyber Security Lab"
+                  : "Students collaborating in the Amrita Cyber Security Research Lab"
+              }
+            />
+          </div>
+          <div className="ug-btech-hero-fade" aria-hidden="true" />
+          <div className="cmu-sub-wrap ug-btech-hero-inner">
+            <div className="ug-btech-hero-copy">
+              <div className="ug-btech-kicker">
+                <span>AMRITA VISHWA VIDYAPEETHAM</span>
+                <span className="ug-btech-kicker-line" aria-hidden="true" />
+              </div>
+              <div className="ug-btech-pill">
+                {isPg ? "Postgraduate Programme" : "Undergraduate Programme"}
+              </div>
+              <h1 className="ug-btech-title">
+                {isPg ? "M.Tech in " : "B.Tech in "}
+                <span>Cyber Security</span>
+              </h1>
+              <p className="ug-btech-desc">
+                {isPg
+                  ? "A research-oriented postgraduate programme that develops advanced expertise in cybersecurity, with a focus on innovation, real-world applications and higher studies."
+                  : "A future-ready undergraduate programme that builds strong computing foundations with a focus on cybersecurity, research and real-world problem solving."}
+              </p>
+              <div className="ug-btech-cta">
+                <a
+                  href={
+                    isPg
+                      ? "https://www.amrita.edu/admissions/mtech/"
+                      : "https://aeee.amrita.edu/?utm_source=CYS&utm_medium=Web&utm_campaign=button"
+                  }
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="ug-btech-apply-btn"
+                >
+                  <span>Apply for Admission</span>
+                  <span aria-hidden="true">→</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* 2. Quick-Jump Navigation Strip for UG & PG */}
+      {hasCustomProgramHero && (
         <nav className="lan-jump-bar" aria-label="On this page">
           <div className="cmu-sub-wrap lan-jump-inner">
             <div className="lan-jump-links">

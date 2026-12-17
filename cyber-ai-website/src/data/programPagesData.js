@@ -332,7 +332,7 @@ export const DEFAULT_PROGRAM_PAGES = {
       ],
     },
     feature: {
-      enabled: true,
+      enabled: false,
       reverse: true,
       image: "/hero-students.jpg",
       imageAlt: "Postgraduate researchers collaborating on systems and cloud security",
@@ -1354,7 +1354,12 @@ export function loadProgramPages() {
     const stored = parsed?.programPages || {};
     return {
       ug: mergePage(DEFAULT_PROGRAM_PAGES.ug, stored.ug),
-      pg: mergePage(DEFAULT_PROGRAM_PAGES.pg, stored.pg),
+      pg: mergePage(
+        DEFAULT_PROGRAM_PAGES.pg,
+        stored.pg?.feature?.image === "/hero-students.jpg"
+          ? { ...stored.pg, feature: { ...stored.pg.feature, enabled: false } }
+          : stored.pg
+      ),
       online: mergePage(
         DEFAULT_PROGRAM_PAGES.online,
         stored.online
