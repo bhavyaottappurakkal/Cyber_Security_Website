@@ -8,8 +8,6 @@ import "./Leadership.css";
 const EMPTY_SECTIONS = [
   { id: "section-associated-faculty", title: "Associated Faculty Members" },
   { id: "section-international-collaborator", title: "International Collaborators" },
-  { id: "section-phd-scholar", title: "PhD Scholars" },
-  { id: "section-researcher", title: "Researchers & Data Analysts" },
 ];
 
 function getInitials(name = "") {
@@ -28,7 +26,7 @@ function PortraitCard({ person }) {
   const [imgFailed, setImgFailed] = useState(false);
   const showImg = Boolean(person.image && !imgFailed);
   const hasExternalProfile = Boolean(person.profileUrl);
-  const internalPath = !hasExternalProfile && person.bio?.length ? `/people/${person.id}` : "";
+  const internalPath = person.bio?.length ? `/people/${person.id}` : "";
 
   const portraitInner = (
     <div className="raise-portrait">

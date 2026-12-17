@@ -359,8 +359,16 @@
 }
 
 .raise-category-section--director .raise-profile-wrapper {
-  max-width: 480px;
+  max-width: 760px;
   width: 100%;
+}
+
+.raise-category-section--director .raise-profile-card {
+  padding: 44px 44px 40px;
+}
+
+.raise-category-section--director .raise-person-role {
+  max-width: 620px;
 }
 
 .raise-profile-wrapper {
