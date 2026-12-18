@@ -16,6 +16,43 @@ function getInitials(name = "") {
   return (cleaned[0][0] + cleaned[cleaned.length - 1][0]).toUpperCase();
 }
 
+const PUB_CATEGORY_ORDER = [
+  "Journal Article",
+  "Review Article",
+  "Conference Paper",
+  "Book Chapter",
+  "Patents",
+];
+
+function classifyPublication(pub) {
+  if (pub.type) return pub.type;
+  const text = `${pub.venue || ""} ${pub.citation || ""}`.toLowerCase();
+  if (/book\s*chapter|\bchapter\b|lecture notes in/.test(text)) {
+    return "Book Chapter";
+  }
+  if (/patent/.test(text)) {
+    return "Patents";
+  }
+  if (
+    /conference|proceedings|symposium|workshop|\biciccs\b|\bisdfs\b|\bicccnt\b|\bants\b|\bised\b|\bicoss\b/.test(
+      text
+    ) &&
+    !/journal|transactions|letters/.test(text)
+  ) {
+    return "Conference Paper";
+  }
+  if (/review\s*article/.test(text)) {
+    return "Review Article";
+  }
+  return "Journal Article";
+}
+
+function extractPubYear(pub) {
+  if (pub.year) return String(pub.year);
+  const match = `${pub.venue || ""} ${pub.citation || ""}`.match(/\b(19|20)\d{2}\b/);
+  return match ? match[0] : "";
+}
+
 export default function FacultyProfile() {
   const { id } = useParams();
   const person = FACULTY_PROFILES.find((p) => p.id === id);
@@ -51,6 +88,29 @@ export default function FacultyProfile() {
 
   const [activeTab, setActiveTab] = useState("bio");
   const currentTab = tabs.some((t) => t.key === activeTab) ? activeTab : tabs[0]?.key || "";
+
+  const pubGroups = useMemo(() => {
+    if (!person?.publications?.length) return [];
+    const map = new Map();
+    person.publications.forEach((pub) => {
+      const cat = classifyPublication(pub);
+      if (!map.has(cat)) map.set(cat, []);
+      map.get(cat).push(pub);
+    });
+    const ordered = [];
+    PUB_CATEGORY_ORDER.forEach((cat) => {
+      if (map.has(cat)) {
+        ordered.push({ category: cat, items: map.get(cat) });
+        map.delete(cat);
+      }
+    });
+    map.forEach((items, category) => ordered.push({ category, items }));
+    return ordered;
+  }, [person]);
+
+  const [activePubCategory, setActivePubCategory] = useState("");
+  const currentPubGroup =
+    pubGroups.find((g) => g.category === activePubCategory) || pubGroups[0] || null;
 
   if (!person) {
     return (
@@ -219,29 +279,73 @@ export default function FacultyProfile() {
                 </div>
               )}
 
-              {currentTab === "publications" && (
-                <div className="fp-pub-list">
-                  {person.publications.map((pub, idx) => (
-                    <article key={idx} className="fp-pub-item">
-                      <span className="fp-pub-num">
-                        {String(idx + 1).padStart(2, "0")}
-                      </span>
-                      <div className="fp-pub-body">
-                        <h4>{pub.title}</h4>
-                        {pub.venue && <p className="fp-pub-venue">{pub.venue}</p>}
-                        {pub.url && (
-                          <a
-                            href={pub.url}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="fp-pub-link"
-                          >
-                            View Paper / DOI ↗
-                          </a>
-                        )}
-                      </div>
-                    </article>
-                  ))}
+              {currentTab === "publications" && currentPubGroup && (
+                <div className="fp-pub-layout">
+                  <aside className="fp-pub-sidebar" aria-label="Publication categories">
+                    {pubGroups.map((group) => (
+                      <button
+                        key={group.category}
+                        type="button"
+                        className={`fp-pub-cat-btn ${
+                          currentPubGroup.category === group.category ? "is-active" : ""
+                        }`}
+                        onClick={() => setActivePubCategory(group.category)}
+                      >
+                        <span>{group.category}</span>
+                        <span className="fp-pub-cat-count">{group.items.length}</span>
+                      </button>
+                    ))}
+                  </aside>
+
+                  <div className="fp-pub-main">
+                    <span className="fp-pub-accent" aria-hidden="true" />
+                    <h3 className="fp-pub-cat-heading">{currentPubGroup.category}</h3>
+
+                    <div className="fp-pub-entries">
+                      {currentPubGroup.items.map((pub, idx) => {
+                        const year = extractPubYear(pub);
+                        const citeText = pub.citation || pub.venue || "";
+                        return (
+                          <article key={idx} className="fp-pub-entry">
+                            {year && (
+                              <p className="fp-pub-year">
+                                <strong>Year :</strong> {year}
+                              </p>
+                            )}
+                            <h4 className="fp-pub-entry-title">
+                              {pub.url ? (
+                                <a
+                                  href={pub.url}
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                >
+                                  {pub.title}
+                                </a>
+                              ) : (
+                                pub.title
+                              )}
+                            </h4>
+                            {citeText && (
+                              <p className="fp-pub-cite">
+                                <strong>Cite this Research Publication :</strong>{" "}
+                                {citeText}
+                              </p>
+                            )}
+                            {pub.url && (
+                              <a
+                                href={pub.url}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="fp-pub-link"
+                              >
+                                View Paper / DOI ↗
+                              </a>
+                            )}
+                          </article>
+                        );
+                      })}
+                    </div>
+                  </div>
                 </div>
               )}
 
