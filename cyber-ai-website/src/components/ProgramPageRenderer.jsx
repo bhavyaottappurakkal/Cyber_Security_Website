@@ -157,6 +157,7 @@ export default function ProgramPageRenderer({ programKey }) {
   const isUg = true;
   const isLancaster = programKey === "ug";
   const isPg = programKey === "pg";
+  const isPhd = false;
   const hasCustomProgramHero = isLancaster || isPg;
 
   useEffect(() => {
@@ -232,21 +233,31 @@ export default function ProgramPageRenderer({ programKey }) {
         />
       )}
 
-      {/* 1b. Dedicated Full-Bleed Program Hero (UG B.Tech & PG M.Tech) */}
+      {/* 1b. Dedicated Full-Bleed Program Hero (UG B.Tech, PG M.Tech & Ph.D.) */}
       {hasCustomProgramHero && (
         <section
-          className={`ug-btech-hero ${isPg ? "ug-btech-hero--pg" : ""}`}
+          className={`ug-btech-hero ${isPg ? "ug-btech-hero--pg" : ""} ${isPhd ? "ug-btech-hero--phd" : ""}`}
           aria-label={
-            isPg
+            isPhd
+              ? "Doctoral Programme (Ph.D.) in Cyber Security"
+              : isPg
               ? "M.Tech in Cyber Security Postgraduate Programme"
               : "B.Tech in Cyber Security Undergraduate Programme"
           }
         >
           <div className="ug-btech-hero-photo" aria-hidden="true">
             <img
-              src={isPg ? "/mtech-cyber-lab.jpg" : "/btech-cyber-lab.jpg"}
+              src={
+                isPhd
+                  ? "/phd-doctoral-visual.jpg"
+                  : isPg
+                  ? "/mtech-cyber-lab.jpg"
+                  : "/btech-cyber-lab.jpg"
+              }
               alt={
-                isPg
+                isPhd
+                  ? "Doctoral research graduation cap, Research Innovation Publication books, diploma scroll, and glowing lightbulb"
+                  : isPg
                   ? "Postgraduate researchers collaborating in the Amrita Cyber Security Lab"
                   : "Students collaborating in the Amrita Cyber Security Research Lab"
               }
@@ -256,21 +267,40 @@ export default function ProgramPageRenderer({ programKey }) {
           <div className="cmu-sub-wrap ug-btech-hero-inner">
             <div className="ug-btech-hero-copy">
               <div className="ug-btech-pill">
-                {isPg ? "Postgraduate Programme" : "Undergraduate Programme"}
+                {isPhd
+                  ? "Doctoral Programme"
+                  : isPg
+                  ? "Postgraduate Programme"
+                  : "Undergraduate Programme"}
               </div>
               <h1 className="ug-btech-title">
-                {isPg ? "M.Tech in " : "B.Tech in "}
-                <span>Cyber Security</span>
+                {isPhd ? (
+                  <>
+                    Doctoral Programme <span>(Ph.D.)</span>
+                  </>
+                ) : isPg ? (
+                  <>
+                    M.Tech in <span>Cyber Security</span>
+                  </>
+                ) : (
+                  <>
+                    B.Tech in <span>Cyber Security</span>
+                  </>
+                )}
               </h1>
               <p className="ug-btech-desc">
-                {isPg
+                {isPhd
+                  ? "A research-intensive doctoral programme advancing Agentic AI, Sovereign AI Infrastructure, Cloud Trust, Cryptography, and Critical Infrastructure Protection."
+                  : isPg
                   ? "A research-oriented postgraduate programme that develops advanced expertise in cybersecurity, with a focus on innovation, real-world applications and higher studies."
                   : "A future-ready undergraduate programme that builds strong computing foundations with a focus on cybersecurity, research and real-world problem solving."}
               </p>
               <div className="ug-btech-cta">
                 <a
                   href={
-                    isPg
+                    isPhd
+                      ? "https://www.amrita.edu/admissions/phd/"
+                      : isPg
                       ? "https://www.amrita.edu/admissions/mtech/"
                       : "https://aeee.amrita.edu/?utm_source=CYS&utm_medium=Web&utm_campaign=button"
                   }

@@ -683,12 +683,13 @@ export const DEFAULT_PROGRAM_PAGES = {
     },
     feature: {
       enabled: true,
-      reverse: true,
-      image: "/cybersecurity-lab.jpg",
-      imageAlt: "Doctoral Cybersecurity and Sovereign AI Infrastructure Laboratory",
-      caption: "Frontier Research · Sovereign AI, Hypervisor Trust & Cryptanalysis",
-      kicker: "Doctoral Research Focus",
-      title: "",
+      reverse: false,
+      plainImage: true,
+      image: "/phd-doctoral-banner.jpg",
+      imageAlt: "Doctoral Programme (Ph.D.) in Cyber Security",
+      caption: "",
+      kicker: "",
+      title: "Doctoral Programme (Ph.D.)",
       body: "Ph.D. candidates investigate foundational challenges at the intersection of Artificial Intelligence and Cybersecurity, backed by 100+ patents granted across Amrita and active international collaborations.",
       highlights: [
         {
@@ -704,59 +705,10 @@ export const DEFAULT_PROGRAM_PAGES = {
           text: "Critical Infrastructure: IoT security, automotive infotainment security, and implantable medical device defense.",
         },
       ],
+      ctaLabel: "Apply for Admission",
+      ctaUrl: "https://www.amrita.edu/admissions/phd/",
     },
     bands: [
-      {
-        id: "phd-b0",
-        domId: "our-pride",
-        title: "Our Pride",
-        greyBg: false,
-        cards: [
-          {
-            id: "phd-c0a",
-            domId: "",
-            badge: "Research Talent",
-            title: "Doctoral Talent",
-            body: "Ph.D. scholars pioneer foundational research in Agentic AI, Sovereign AI Infrastructure, Hypervisor Trust Modeling, Post-Quantum Cryptography, and Critical Infrastructure Security alongside world-class faculty.",
-            linkLabel: "",
-            linkUrl: "",
-          },
-          {
-            id: "phd-c0b",
-            domId: "",
-            badge: "Research Accomplishments",
-            title: "Doctoral Accomplishments",
-            body: "With 500+ publications in top IEEE/ACM venues and 100+ granted patents across Amrita, our doctoral alumni serve as faculty at IITs and principal research scientists at ISRO, DRDO, and global research labs.",
-            linkLabel: "",
-            linkUrl: "",
-          },
-        ],
-      },
-      {
-        id: "phd-b1",
-        title: "Technical Communities: Bios & Foss",
-        greyBg: true,
-        cards: [
-          {
-            id: "phd-c1",
-            domId: "bios",
-            badge: "CTF & Security Research",
-            title: "team bi0s (Bios)",
-            body: "Doctoral researchers mentor and collaborate with team bi0s on zero-day vulnerability discovery, firmware/hardware security, binary exploitation, and national cyber defense exercises.",
-            linkLabel: "Visit team bi0s (bi0s.in) →",
-            linkUrl: "https://bi0s.in/",
-          },
-          {
-            id: "phd-c2",
-            domId: "foss",
-            badge: "Open Source Collective",
-            title: "amFOSS (Foss)",
-            body: "Open-source research prototypes, reproducible security benchmarks, and large-scale distributed analytics tooling built in partnership with amFOSS.",
-            linkLabel: "Visit amFOSS (amfoss.in) →",
-            linkUrl: "https://amfoss.in/",
-          },
-        ],
-      },
       {
         id: "phd-b2",
         domId: "scholarships",
@@ -797,38 +749,6 @@ export const DEFAULT_PROGRAM_PAGES = {
             badge: "",
             title: "Industry Doctoral Grants",
             body: "Corporate-sponsored doctoral fellowships and international conference travel support with global tech partners.",
-            linkLabel: "",
-            linkUrl: "",
-          },
-        ],
-      },
-      {
-        id: "phd-b2b",
-        title: "Overseas Experience",
-        greyBg: true,
-        cards: [
-          {
-            id: "phd-c4",
-            domId: "overseas",
-            badge: "",
-            title: "Dual Degree & Joint Supervision",
-            body: "Pursue co-advised doctoral pathways and dual Ph.D. supervision with premier international partner universities.",
-            bullets: [
-              "Vrije Universiteit Amsterdam, Netherlands",
-              "Technical University of Vienna, Austria",
-              "University of Göttingen, Germany",
-              "University of L’Aquila, Italy",
-            ],
-            linkLabel: "",
-            linkUrl: "",
-          },
-          {
-            id: "phd-c4b",
-            domId: "",
-            badge: "",
-            title: "Research Mobility & Visits",
-            body: "Spend funded research semesters and collaborative lab visits abroad with international co-advisors.",
-            tags: ["Netherlands", "Austria", "Germany", "Italy", "USA", "Japan"],
             linkLabel: "",
             linkUrl: "",
           },
@@ -1377,7 +1297,24 @@ export function loadProgramPages() {
             }
           : stored.online
       ),
-      phd: mergePage(DEFAULT_PROGRAM_PAGES.phd, stored.phd),
+      phd: mergePage(
+        DEFAULT_PROGRAM_PAGES.phd,
+        stored.phd
+          ? {
+              ...stored.phd,
+              feature:
+                stored.phd.feature?.image === "/cybersecurity-lab.jpg" ||
+                stored.phd.feature?.image === "/phd-doctoral-visual.jpg"
+                  ? DEFAULT_PROGRAM_PAGES.phd.feature
+                  : stored.phd.feature,
+              bands: Array.isArray(stored.phd.bands)
+                ? stored.phd.bands.filter(
+                    (b) => !["phd-b0", "phd-b1", "phd-b2b"].includes(b.id)
+                  )
+                : stored.phd.bands,
+            }
+          : stored.phd
+      ),
       internships: mergePage(DEFAULT_PROGRAM_PAGES.internships, stored.internships),
       leadership: mergePage(DEFAULT_PROGRAM_PAGES.leadership, stored.leadership),
       about: mergePage(DEFAULT_PROGRAM_PAGES.about, stored.about),

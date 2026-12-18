@@ -1514,3 +1514,60 @@
     background: linear-gradient(180deg, #eaf6fc 0%, #f5fbff 100%);
   }
 }
+
+/* Doctoral Ph.D. Deep-Indigo & Ice-Blue Variant */
+.ug-btech-hero--phd {
+  background: linear-gradient(120deg, #eef3fc 0%, #f6f9ff 44%, #ffffff 70%);
+  border-bottom-color: #d6e2f5;
+}
+
+.ug-btech-hero--phd .ug-btech-hero-photo {
+  width: 52%;
+}
+
+.ug-btech-hero--phd .ug-btech-hero-photo img {
+  object-position: center center;
+}
+
+.ug-btech-hero--phd .ug-btech-hero-fade {
+  background: linear-gradient(
+    90deg,
+    #eef3fc 0%,
+    #f5f8ff 42%,
+    rgba(246, 249, 255, 0.94) 50%,
+    rgba(246, 249, 255, 0.42) 58%,
+    rgba(246, 249, 255, 0) 68%
+  );
+}
+
+.ug-btech-hero--phd .ug-btech-pill {
+  background: #e2eafb;
+  color: #163a70;
+}
+
+.ug-btech-hero--phd .ug-btech-title span {
+  color: #146c94;
+}
+
+.ug-btech-hero--phd .ug-btech-desc {
+  border-left-color: #199ec0;
+}
+
+.ug-btech-hero--phd .ug-btech-apply-btn {
+  background: linear-gradient(90deg, #0d2545 0%, #146c94 100%);
+  box-shadow: 0 10px 24px rgba(13, 37, 69, 0.24);
+}
+
+.ug-btech-hero--phd .ug-btech-apply-btn:hover {
+  box-shadow: 0 14px 28px rgba(13, 37, 69, 0.34);
+}
+
+@media (max-width: 960px) {
+  .ug-btech-hero--phd {
+    background: linear-gradient(180deg, #eef3fc 0%, #f6f9ff 100%);
+  }
+  .ug-btech-hero--phd .ug-btech-hero-photo {
+    width: 100%;
+    height: 300px;
+  }
+}
