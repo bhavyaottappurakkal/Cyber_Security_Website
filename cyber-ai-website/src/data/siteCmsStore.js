@@ -221,9 +221,9 @@ export const DEFAULT_DIRECTOR_CMS = {
   name: "Dr. Krishnashree Achuthan",
   role: "Director, Center for Cybersecurity Systems and Networks",
   affiliations: [
-    "Dean of Post Graduate Programs, Amrita Vishwa Vidyapeetham",
-    "Director, RAISE Labs & Amrita Technology Business Incubator (Amrita TBI)",
-    "Associate Director, Indo–U.S. and International Initiatives",
+    "Dean of PG Programs, School of Engineering, Faculty of Engineering",
+    "Director, Cyber Security, Amritapuri",
+    "Director, TBI, Amritapuri",
   ],
   bio: "Prof. Krishnashree Achuthan leads the Amrita Center for Cybersecurity Systems and Networks and serves as Dean of Post Graduate Programs at Amrita Vishwa Vidyapeetham. A pioneering researcher and academic leader in cybersecurity, AI safety, and educational technology, she holds a Ph.D. from Clarkson University, USA, with over 32+ patents and 130+ peer-reviewed publications to her credit.",
   image: "/director-krishnashree.jpg",
@@ -573,9 +573,13 @@ export function loadSiteCms() {
       director: {
         ...DEFAULT_DIRECTOR_CMS,
         ...(saved.director || {}),
-        affiliations: Array.isArray(saved.director?.affiliations)
-          ? saved.director.affiliations
-          : DEFAULT_DIRECTOR_CMS.affiliations,
+        affiliations:
+          Array.isArray(saved.director?.affiliations) &&
+          !saved.director.affiliations.includes(
+            "Dean of Post Graduate Programs, Amrita Vishwa Vidyapeetham"
+          )
+            ? saved.director.affiliations
+            : DEFAULT_DIRECTOR_CMS.affiliations,
       },
       facultyMembers:
         Array.isArray(saved.facultyMembers) && saved.facultyMembers.length >= 20

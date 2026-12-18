@@ -30,6 +30,9 @@ export default function FacultyProfile() {
     if (person.publications?.length) {
       list.push({ key: "publications", label: `Publications (${person.publications.length})` });
     }
+    if (person.patents?.length) {
+      list.push({ key: "patents", label: `Patents (${person.patents.length})` });
+    }
     if (person.grants?.length) {
       list.push({ key: "grants", label: `Research Grants (${person.grants.length})` });
     }
@@ -240,6 +243,14 @@ export default function FacultyProfile() {
                     </article>
                   ))}
                 </div>
+              )}
+
+              {currentTab === "patents" && (
+                <ul className="fp-detail-list">
+                  {person.patents.map((item, idx) => (
+                    <li key={idx}>{item}</li>
+                  ))}
+                </ul>
               )}
 
               {currentTab === "grants" && (

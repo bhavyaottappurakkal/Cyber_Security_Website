@@ -154,6 +154,7 @@ export const PROJECTS_DATA = [
   {
     id: 8,
     slug: "healthcare-security",
+    externalUrl: "https://maitri-labs.ai/",
     category: "IoT & Healthcare",
     status: "Active Research",
     domain: "Medical Device & Remote Healthcare Security",

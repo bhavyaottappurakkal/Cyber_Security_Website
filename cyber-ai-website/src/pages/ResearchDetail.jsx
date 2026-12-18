@@ -180,6 +180,16 @@ export default function ResearchDetail() {
                 <Link to="/research" className="rd-btn-outline">
                   ← All Research Areas
                 </Link>
+                {(area.externalUrl || area.slug === "healthcare-security") && (
+                  <a
+                    href={area.externalUrl || "https://maitri-labs.ai/"}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn btn-primary"
+                  >
+                    Visit Maitri Labs ↗
+                  </a>
+                )}
               </div>
             </div>
 

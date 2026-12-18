@@ -85,6 +85,16 @@ export default function ProjectDetail() {
                 <Link to="/projects" className="btn btn-outline">
                   ← All Projects
                 </Link>
+                {(project.externalUrl || project.slug === "healthcare-security") && (
+                  <a
+                    href={project.externalUrl || "https://maitri-labs.ai/"}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn btn-primary"
+                  >
+                    Visit Maitri Labs ↗
+                  </a>
+                )}
                 <Link to="/contact" className="btn btn-primary">
                   Collaborate With Us →
                 </Link>

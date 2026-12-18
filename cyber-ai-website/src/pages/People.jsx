@@ -5,11 +5,6 @@ import { useSiteCms } from "../data/siteCmsStore";
 import { FACULTY_PROFILES } from "../data/peopleData";
 import "./Leadership.css";
 
-const EMPTY_SECTIONS = [
-  { id: "section-associated-faculty", title: "Associated Faculty Members" },
-  { id: "section-international-collaborator", title: "International Collaborators" },
-];
-
 function getInitials(name = "") {
   const cleaned = name
     .replace(/\b(Prof\.|Dr\.|Mrs\.|Mr\.|Ms\.|PhD)\b/gi, "")
@@ -118,11 +113,16 @@ export default function People() {
         : director.role,
     image: director.image,
     profileUrl: director.profileUrl,
+    bio: [director.bio || "Director profile"],
   };
 
-  const sortedFaculty = [...FACULTY_PROFILES].sort(
+  const coreFaculty = FACULTY_PROFILES.filter((p) => p.category === "core").sort(
     (a, b) => (a.positionRank || 99) - (b.positionRank || 99)
   );
+
+  const adjunctFaculty = FACULTY_PROFILES.filter(
+    (p) => p.category === "adjunct"
+  ).sort((a, b) => (a.positionRank || 99) - (b.positionRank || 99));
 
   return (
     <div className="leadership-page people-page">
@@ -146,31 +146,36 @@ export default function People() {
             </div>
           </section>
 
-          {/* 2. Faculty Members (ordered by academic position) */}
-          <section id="section-faculty" className="raise-category-section">
+          {/* 2. Core Faculty Members */}
+          <section id="section-core-faculty" className="raise-category-section">
             <div className="raise-category-head">
-              <h2 className="raise-category-title">Faculty Members</h2>
+              <h2 className="raise-category-title">Core Faculty Members</h2>
             </div>
 
             <div className="raise-people-grid">
-              {sortedFaculty.map((person) => (
+              {coreFaculty.map((person) => (
                 <PortraitCard key={person.id} person={person} />
               ))}
             </div>
           </section>
 
-          {/* Remaining Category Headings */}
-          {EMPTY_SECTIONS.map((sec) => (
-            <section
-              key={sec.id}
-              id={sec.id}
-              className="raise-category-section"
-            >
-              <div className="raise-category-head">
-                <h2 className="raise-category-title">{sec.title}</h2>
-              </div>
-            </section>
-          ))}
+          {/* 3. Professor of Practice & Adjunct Faculty Members */}
+          <section
+            id="section-adjunct-faculty"
+            className="raise-category-section"
+          >
+            <div className="raise-category-head">
+              <h2 className="raise-category-title">
+                Professor of Practice &amp; Adjunct Faculty Members
+              </h2>
+            </div>
+
+            <div className="raise-people-grid">
+              {adjunctFaculty.map((person) => (
+                <PortraitCard key={person.id} person={person} />
+              ))}
+            </div>
+          </section>
         </div>
       </div>
     </div>

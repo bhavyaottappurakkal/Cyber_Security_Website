@@ -139,6 +139,7 @@ export const RESEARCH_AREAS = [
   {
     id: 9,
     slug: "healthcare-security",
+    externalUrl: "https://maitri-labs.ai/",
     category: "IoT & Cyber-Physical",
     image: "/research/healthcare-security.jpg",
     title: "Healthcare Security",
