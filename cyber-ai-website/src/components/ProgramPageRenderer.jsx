@@ -255,10 +255,6 @@ export default function ProgramPageRenderer({ programKey }) {
           <div className="ug-btech-hero-fade" aria-hidden="true" />
           <div className="cmu-sub-wrap ug-btech-hero-inner">
             <div className="ug-btech-hero-copy">
-              <div className="ug-btech-kicker">
-                <span>AMRITA VISHWA VIDYAPEETHAM</span>
-                <span className="ug-btech-kicker-line" aria-hidden="true" />
-              </div>
               <div className="ug-btech-pill">
                 {isPg ? "Postgraduate Programme" : "Undergraduate Programme"}
               </div>

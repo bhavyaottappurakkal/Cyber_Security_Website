@@ -8,7 +8,6 @@ export default function Projects() {
   const cms = useSiteCms();
   const projectCategories = cms.projects?.categories || ["All"];
   const projectsData = cms.projects?.items || [];
-  const whitePapers = cms.projects?.whitePapers || [];
   const [activeCategory, setActiveCategory] = useState("All");
 
   const visibleProjects =
@@ -64,33 +63,6 @@ export default function Projects() {
           </div>
         </div>
       </section>
-
-      {/* White Papers */}
-      {whitePapers.length > 0 && (
-        <section className="section">
-          <div className="container">
-            <div className="section-header">
-              <h2 className="section-title">White Papers</h2>
-              <div className="divider"></div>
-              <p className="section-subtitle">
-                Evidence-based policy frameworks and research blueprints
-                contributing to national and global cybersecurity and AI
-                governance.
-              </p>
-            </div>
-            <div className="whitepapers-list">
-              {whitePapers.map((w, i) => (
-                <div key={i} className="whitepaper-card">
-                  <div className="wp-content">
-                    <h3 className="wp-title">{w.title}</h3>
-                    <p className="wp-desc">{w.desc}</p>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-      )}
     </div>
   );
 }

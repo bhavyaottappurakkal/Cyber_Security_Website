@@ -501,9 +501,9 @@
 .sg-reference-hero {
   position: relative;
   isolation: isolate;
-  min-height: clamp(500px, calc(100vh - 82px), 650px);
+  min-height: clamp(560px, calc(100vh - 76px), 780px);
   box-sizing: border-box;
-  padding: clamp(44px, 4.5vw, 68px) 0 clamp(56px, 5.5vw, 80px);
+  padding: clamp(52px, 5vw, 80px) 0 clamp(64px, 6vw, 96px);
   background: linear-gradient(128deg, #f0f8fe 0%, #ffffff 45%, #eaf6fd 100%);
   border-bottom: 1px solid #d9eef8;
   overflow: hidden;

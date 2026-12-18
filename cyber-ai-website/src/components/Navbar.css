@@ -12,7 +12,7 @@
 }
 
 .compact-header-bar {
-  height: 56px;
+  height: 76px;
   display: flex;
   align-items: center;
 }
@@ -38,10 +38,20 @@
   text-decoration: none;
 }
 
-.compact-brand { padding: 4px 10px; }
-.compact-brand img { display: block; width: auto; height: 42px; object-fit: contain; }
+.compact-brand {
+  padding: 8px 18px;
+  border-radius: 16px;
+  background: #ffffff;
+  border: 1px solid rgba(226, 232, 240, 0.75);
+  box-shadow: 0 6px 20px rgba(15, 23, 42, 0.08);
+  transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+.compact-brand:hover {
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.12);
+}
+.compact-brand img { display: block; width: auto; height: 46px; object-fit: contain; }
 .compact-university-logo { padding: 4px 10px; border-radius: 3px; }
-.compact-university-logo img { display: block; width: auto; height: 42px; object-fit: contain; }
+.compact-university-logo img { display: block; width: auto; height: 46px; object-fit: contain; }
 
 .compact-header-right {
   height: 100%;
@@ -217,7 +227,7 @@
 
 .mobile-drawer {
   position: fixed;
-  top: 56px;
+  top: 76px;
   left: 0;
   right: 0;
   bottom: 0;
@@ -300,7 +310,7 @@
   .compact-header-inner { padding: 0 16px; gap: 10px; }
   .compact-header-right { gap: 10px; }
   .desk-link { padding: 8px 8px; font-size: 0.84rem; gap: 6px; }
-  .compact-brand { padding: 4px 4px; }
+  .compact-brand { padding: 6px 12px; border-radius: 12px; }
   .compact-university-logo { padding: 4px 4px; }
   .compact-brand img,
   .compact-university-logo img { height: 36px; }
