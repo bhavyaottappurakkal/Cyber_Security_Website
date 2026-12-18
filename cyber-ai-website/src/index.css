@@ -85,9 +85,10 @@
   --font-heading: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
 
   /* Spacing */
-  --section-padding: clamp(48px, 5.5vw, 72px) 0;
-  --container-max: 1400px;
-  --container-pad: 0 24px;
+  --header-h: clamp(64px, 4.6vw, 84px);
+  --section-padding: clamp(44px, 4.5vw, 76px) 0;
+  --container-max: min(1720px, 91vw);
+  --container-pad: 0 clamp(16px, 2vw, 24px);
 
   /* Radii matching Home */
   --radius-sm: 6px;
@@ -111,7 +112,13 @@
 
 html {
   scroll-behavior: smooth;
-  font-size: 16px;
+  font-size: clamp(14.5px, 0.95vw + 1px, 19.5px);
+}
+
+@media (max-width: 960px) {
+  html {
+    font-size: 15px;
+  }
 }
 
 body {
@@ -156,7 +163,7 @@ img { max-width: 100%; height: auto; display: block; }
    LAYOUT
    =========================== */
 .container {
-  width: min(var(--container-max), calc(100% - 48px));
+  width: min(var(--container-max), calc(100% - clamp(24px, 3vw, 48px)));
   margin: 0 auto;
   padding: 0;
 }

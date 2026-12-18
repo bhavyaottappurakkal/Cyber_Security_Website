@@ -12,21 +12,21 @@
 }
 
 .compact-header-bar {
-  height: 76px;
+  height: var(--header-h, 72px);
   display: flex;
   align-items: center;
 }
 
 .compact-header-inner {
   width: 100%;
-  max-width: 1400px;
+  max-width: var(--container-max, 1720px);
   height: 100%;
   margin: 0 auto;
-  padding: 0 24px;
+  padding: 0 clamp(14px, 1.8vw, 24px);
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 20px;
+  gap: clamp(10px, 1.4vw, 20px);
 }
 
 .compact-brand,
@@ -39,8 +39,8 @@
 }
 
 .compact-brand {
-  padding: 8px 18px;
-  border-radius: 16px;
+  padding: clamp(5px, 0.55vw, 8px) clamp(10px, 1.2vw, 18px);
+  border-radius: clamp(12px, 1.1vw, 16px);
   background: #ffffff;
   border: 1px solid rgba(226, 232, 240, 0.75);
   box-shadow: 0 6px 20px rgba(15, 23, 42, 0.08);
@@ -49,22 +49,22 @@
 .compact-brand:hover {
   box-shadow: 0 8px 24px rgba(15, 23, 42, 0.12);
 }
-.compact-brand img { display: block; width: auto; height: 46px; object-fit: contain; }
-.compact-university-logo { padding: 4px 10px; border-radius: 3px; }
-.compact-university-logo img { display: block; width: auto; height: 46px; object-fit: contain; }
+.compact-brand img { display: block; width: auto; height: clamp(34px, 3vw, 46px); object-fit: contain; }
+.compact-university-logo { padding: 4px clamp(4px, 0.7vw, 10px); border-radius: 3px; }
+.compact-university-logo img { display: block; width: auto; height: clamp(34px, 3vw, 46px); object-fit: contain; }
 
 .compact-header-right {
   height: 100%;
   display: flex;
   align-items: center;
-  gap: 18px;
+  gap: clamp(8px, 1.2vw, 18px);
 }
 
 .desktop-nav.compact-nav {
   height: 100%;
   display: flex;
   align-items: center;
-  gap: 3px;
+  gap: clamp(1px, 0.25vw, 4px);
 }
 
 .nav-menu-slot {
@@ -75,17 +75,17 @@
 }
 
 .desk-link {
-  min-height: 38px;
+  min-height: 36px;
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  padding: 8px 11px;
+  gap: clamp(5px, 0.55vw, 8px);
+  padding: 8px clamp(6px, 0.75vw, 11px);
   border: 1px solid transparent;
   border-radius: 8px;
   background: transparent;
   color: #1d293d;
   font-family: 'Plus Jakarta Sans', var(--font-sans);
-  font-size: 0.91rem;
+  font-size: clamp(0.78rem, 0.85vw, 0.91rem);
   font-weight: 750;
   line-height: 1;
   text-decoration: none;
@@ -227,7 +227,7 @@
 
 .mobile-drawer {
   position: fixed;
-  top: 76px;
+  top: var(--header-h, 72px);
   left: 0;
   right: 0;
   bottom: 0;
