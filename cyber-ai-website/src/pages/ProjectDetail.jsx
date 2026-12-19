@@ -1,6 +1,6 @@
 import { Link, Navigate, useParams } from "react-router-dom";
-import PageBanner from "../components/PageBanner";
 import { useSiteCms } from "../data/siteCmsStore";
+import "./Research.css";
 import "./Projects.css";
 
 const OBJECTIVE_ICONS = [
@@ -55,22 +55,74 @@ export default function ProjectDetail() {
 
   return (
     <div className="project-detail-page">
-      <PageBanner
-        title={project.title}
-        crumbs={[{ label: "Projects", to: "/projects" }, { label: project.title }]}
-      />
+      {/* Main Unified Hero + Split Section (matched to Research Detail heading & font) */}
+      <section className="rd-main-section">
+        <div className="rd-wave-bg" aria-hidden="true">
+          <svg
+            className="rd-wave-top"
+            viewBox="0 0 600 220"
+            fill="none"
+            preserveAspectRatio="none"
+          >
+            <path
+              d="M120 0C240 120 420 140 600 185V0H120Z"
+              fill="url(#pdTopGrad)"
+            />
+            <defs>
+              <linearGradient id="pdTopGrad" x1="120" y1="0" x2="600" y2="185" gradientUnits="userSpaceOnUse">
+                <stop stopColor="#dff5f8" stopOpacity="0.45" />
+                <stop offset="1" stopColor="#b9ebde" stopOpacity="0.65" />
+              </linearGradient>
+            </defs>
+          </svg>
+          <svg
+            className="rd-wave-bottom"
+            viewBox="0 0 1440 240"
+            fill="none"
+            preserveAspectRatio="none"
+          >
+            <path
+              d="M720 240C910 155 1130 65 1440 35V240H720Z"
+              fill="url(#pdBotGrad)"
+            />
+            <path
+              d="M0 120C140 155 240 205 380 240H0V120Z"
+              fill="url(#pdBotLeftGrad)"
+            />
+            <defs>
+              <linearGradient id="pdBotGrad" x1="720" y1="240" x2="1440" y2="35" gradientUnits="userSpaceOnUse">
+                <stop stopColor="#d7eff9" stopOpacity="0.35" />
+                <stop offset="1" stopColor="#bee6f4" stopOpacity="0.65" />
+              </linearGradient>
+              <linearGradient id="pdBotLeftGrad" x1="0" y1="120" x2="380" y2="240" gradientUnits="userSpaceOnUse">
+                <stop stopColor="#e5f2fb" stopOpacity="0.55" />
+                <stop offset="1" stopColor="#eff7fd" stopOpacity="0.1" />
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
 
-      {/* Project Overview Split (RAISE Labs–inspired layout) */}
-      <section className="section pd-hero-section">
-        <div className="container">
+        <div className="container rd-container">
+          {/* Inline Breadcrumbs */}
+          <nav className="rd-inline-crumbs" aria-label="Breadcrumb">
+            <Link to="/" className="rd-crumb-home">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M3 10.5 12 3l9 7.5" />
+                <path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5" />
+              </svg>
+              <span>Home</span>
+            </Link>
+            <span className="rd-crumb-chevron" aria-hidden="true">›</span>
+            <Link to="/projects" className="rd-crumb-link">Projects</Link>
+            <span className="rd-crumb-chevron" aria-hidden="true">›</span>
+            <span className="rd-crumb-active">{project.title}</span>
+          </nav>
+
           <div className="pd-split">
             <div className="pd-copy">
-              <div className="pd-meta-row">
-                <span className="pd-meta-chip">{project.category}</span>
-                <span className="pd-meta-dot" aria-hidden="true" />
-                <span className="pd-meta-text">{project.domain}</span>
-                <span className="pd-meta-dot" aria-hidden="true" />
-                <span className="pd-meta-status">{project.status}</span>
+              <div className="rd-heading-wrap">
+                <span className="rd-heading-bar" aria-hidden="true" />
+                <h1 className="rd-title">{project.title}</h1>
               </div>
 
               <p className="pd-lead">{project.desc}</p>
@@ -95,9 +147,6 @@ export default function ProjectDetail() {
                     Visit Maitri Labs ↗
                   </a>
                 )}
-                <Link to="/contact" className="btn btn-primary">
-                  Collaborate With Us →
-                </Link>
               </div>
             </div>
 
