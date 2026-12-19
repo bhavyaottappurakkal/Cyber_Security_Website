@@ -68,24 +68,27 @@
 .sg-partners { padding: 12px 0 16px; border-top: 1px solid var(--sg-line); border-bottom: 1px solid var(--sg-line); background: #fff; overflow: hidden; }
 .sg-partners-heading { width: min(var(--container-max, 1720px), calc(100% - clamp(24px, 3vw, 48px))); margin: 0 auto 8px; color: #0d2545; font-size: .78rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; text-align: center; }
 .sg-marquee {
-  width: 100%;
+  width: min(1400px, 91vw);
+  margin: 0 auto;
   overflow: hidden;
-  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 8%, #000 92%, transparent 100%);
-  mask-image: linear-gradient(90deg, transparent 0%, #000 8%, #000 92%, transparent 100%);
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 6%, #000 94%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0%, #000 6%, #000 94%, transparent 100%);
 }
 .sg-marquee-track {
   display: flex;
   width: max-content;
   align-items: center;
   will-change: transform;
-  animation: sgMarquee 38s linear infinite;
+  animation: sgMarquee 28s linear infinite;
 }
 .sg-marquee-group {
   display: flex;
   flex-shrink: 0;
+  min-width: calc(min(1400px, 91vw) + 220px);
   align-items: center;
-  gap: 52px;
-  padding-right: 52px;
+  justify-content: space-between;
+  gap: clamp(64px, 6vw, 110px);
+  padding-right: clamp(64px, 6vw, 110px);
 }
 .sg-marquee:hover .sg-marquee-track { animation-play-state: paused; }
 .sg-partner-link {
