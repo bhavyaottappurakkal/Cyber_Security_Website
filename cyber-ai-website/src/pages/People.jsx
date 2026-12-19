@@ -103,26 +103,32 @@ function PortraitCard({ person }) {
 export default function People() {
   const cms = useSiteCms();
   const director = cms.director;
+  const allProfiles =
+    Array.isArray(cms.peopleProfiles) && cms.peopleProfiles.length > 0
+      ? cms.peopleProfiles
+      : FACULTY_PROFILES;
+
+  const directorProfile = allProfiles.find((p) => p.category === "director" || p.id === "director");
 
   const directorCardData = {
-    id: "director",
-    name: director.name,
+    id: directorProfile?.id || "director",
+    name: director.name || directorProfile?.name,
     designation:
       director.affiliations?.length > 0
         ? director.affiliations.join(" | ")
-        : director.role,
-    image: director.image,
-    profileUrl: director.profileUrl,
-    bio: [director.bio || "Director profile"],
+        : directorProfile?.designation || director.role,
+    image: director.image || directorProfile?.image,
+    profileUrl: director.profileUrl || directorProfile?.profileUrl,
+    bio: directorProfile?.bio?.length ? directorProfile.bio : [director.bio || "Director profile"],
   };
 
-  const coreFaculty = FACULTY_PROFILES.filter((p) => p.category === "core").sort(
-    (a, b) => (a.positionRank || 99) - (b.positionRank || 99)
-  );
+  const coreFaculty = allProfiles
+    .filter((p) => p.category === "core")
+    .sort((a, b) => (a.positionRank || 99) - (b.positionRank || 99));
 
-  const adjunctFaculty = FACULTY_PROFILES.filter(
-    (p) => p.category === "adjunct"
-  ).sort((a, b) => (a.positionRank || 99) - (b.positionRank || 99));
+  const adjunctFaculty = allProfiles
+    .filter((p) => p.category === "adjunct")
+    .sort((a, b) => (a.positionRank || 99) - (b.positionRank || 99));
 
   return (
     <div className="leadership-page people-page">

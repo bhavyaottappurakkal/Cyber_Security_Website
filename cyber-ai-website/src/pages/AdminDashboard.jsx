@@ -10,6 +10,7 @@ import {
   loadProgramPages,
 } from "../data/programPagesData";
 import ProgramPageEditor from "../components/ProgramPageEditor";
+import AdminPeopleManager from "../components/AdminPeopleManager";
 import { getActivityLog, recordActivity, clearActivityLog } from "../utils/activityLog";
 import "./AdminDashboard.css";
 
@@ -1523,6 +1524,16 @@ export default function AdminDashboard() {
                   ))}
                 </div>
               </div>
+
+              <AdminPeopleManager
+                profiles={cms.peopleProfiles}
+                onChangeProfiles={(nextProfiles) =>
+                  updateCms((prev) => ({
+                    ...prev,
+                    peopleProfiles: nextProfiles,
+                  }))
+                }
+              />
 
               <div className="adm-card">
                 <h2>Chancellor Section (Leadership Page)</h2>

@@ -8,6 +8,7 @@ import {
 } from "./publicationsData";
 import { DEFAULT_CONTACT_CONTENT } from "./contactData";
 import { DEFAULT_NEWS_ITEMS, DEFAULT_EVENT_ITEMS } from "../pages/NewsEvents";
+import { FACULTY_PROFILES } from "./peopleData";
 
 export const SITE_CMS_KEY = "cyberSiteCmsV2";
 export const SITE_CMS_EVENT = "cyberSiteCmsUpdated";
@@ -476,6 +477,7 @@ export const DEFAULT_SITE_CMS = {
   about: DEFAULT_ABOUT_CMS,
   director: DEFAULT_DIRECTOR_CMS,
   facultyMembers: DEFAULT_FACULTY_MEMBERS,
+  peopleProfiles: FACULTY_PROFILES,
   research: {
     categories: RESEARCH_CATEGORIES,
     areas: RESEARCH_AREAS,
@@ -585,6 +587,10 @@ export function loadSiteCms() {
         Array.isArray(saved.facultyMembers) && saved.facultyMembers.length >= 20
           ? saved.facultyMembers
           : DEFAULT_FACULTY_MEMBERS,
+      peopleProfiles:
+        Array.isArray(saved.peopleProfiles) && saved.peopleProfiles.length > 0
+          ? saved.peopleProfiles
+          : FACULTY_PROFILES,
       research: {
         categories:
           Array.isArray(saved.research?.categories) && saved.research.categories.length

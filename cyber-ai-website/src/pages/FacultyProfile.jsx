@@ -2,6 +2,7 @@ import { useMemo, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import PageBanner from "../components/PageBanner";
 import { FACULTY_PROFILES } from "../data/peopleData";
+import { useSiteCms } from "../data/siteCmsStore";
 import "./FacultyProfile.css";
 
 function getInitials(name = "") {
@@ -55,7 +56,12 @@ function extractPubYear(pub) {
 
 export default function FacultyProfile() {
   const { id } = useParams();
-  const person = FACULTY_PROFILES.find((p) => p.id === id);
+  const cms = useSiteCms();
+  const allProfiles =
+    Array.isArray(cms.peopleProfiles) && cms.peopleProfiles.length > 0
+      ? cms.peopleProfiles
+      : FACULTY_PROFILES;
+  const person = allProfiles.find((p) => p.id === id);
   const [imgFailed, setImgFailed] = useState(false);
 
   const tabs = useMemo(() => {
@@ -97,9 +103,15 @@ export default function FacultyProfile() {
       if (!map.has(cat)) map.set(cat, []);
       map.get(cat).push(pub);
     });
+    const preferredOrder = [
+      ...PUB_CATEGORY_ORDER,
+      ...(Array.isArray(person.publicationCategories) ? person.publicationCategories : []),
+    ];
+    const seen = new Set();
     const ordered = [];
-    PUB_CATEGORY_ORDER.forEach((cat) => {
-      if (map.has(cat)) {
+    preferredOrder.forEach((cat) => {
+      if (cat && !seen.has(cat) && map.has(cat)) {
+        seen.add(cat);
         ordered.push({ category: cat, items: map.get(cat) });
         map.delete(cat);
       }
