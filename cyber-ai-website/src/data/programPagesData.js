@@ -1057,183 +1057,60 @@ export const DEFAULT_PROGRAM_PAGES = {
     breadcrumbLabel: "Placements",
     hero: {
       enabled: true,
-      eyebrow: "Careers & Industry Relations (CIR)",
+      eyebrow: "Directorate of Corporate & Industry Relations (CIR)",
       title: "Placements",
-      lead: "Consistent, high-impact placements across leading global cybersecurity, cloud, semiconductor, automotive, and enterprise technology organizations — guided by the Directorate of Corporate & Industry Relations (CIR).",
-      body: "From first-year CTF and open-source training to final-year R&D internships and pre-placement offers (PPOs), Amrita Cybersecurity graduates step directly into high-impact security engineering and research roles worldwide.",
-      image: "/hero-students.jpg",
-      imageAlt: "Amrita Cybersecurity students and placement preparation",
+      lead: "The Directorate of Corporate & Industry Relations (CIR) achieves excellent placement outcomes for students each year. A proven track record of consistent, high-quality placements and 6-to-12-month industry internships is one of the primary reasons bright students choose Amrita.",
+      body: "",
+      image: "/placements-cir.jpg",
+      imageAlt: "Amrita Directorate of Corporate & Industry Relations (CIR) Placements",
       stats: [],
     },
     feature: {
       enabled: true,
       reverse: false,
-      image: "/campus-life.jpg",
-      imageAlt: "Amrita Vishwa Vidyapeetham Placement & Industry Collaboration",
-      kicker: "Directorate of Corporate & Industry Relations",
-      title: "Career Outcomes & Industry Readiness",
-      body: "Amrita’s dedicated CIR mentorship pairs technical depth from 24/7 security labs, team bi0s, and amFOSS with structured interview preparation, live industry projects, and global hiring drives.",
-      highlights: [
-        {
-          id: "pl-h1",
-          text: "Strong placement track record across Cybersecurity, Cloud Defense, Threat Intelligence, and Systems Engineering.",
-        },
-        {
-          id: "pl-h2",
-          text: "Pre-Placement Offers (PPOs) from 6-to-12 month industry internships and national research laboratories.",
-        },
-        {
-          id: "pl-h3",
-          text: "Global career pathways in India, USA, Europe, and Singapore alongside top MS / Ph.D. admits.",
-        },
-      ],
+      plainImage: true,
+      image: "/placements-cir.jpg",
+      imageAlt: "Amrita Placement Overview",
+      kicker: "",
+      title: "Placement Overview",
+      body: "The Directorate of Corporate & Industry Relations (CIR) achieves excellent placement outcomes for students each year. A proven track record of consistent, high-quality placements and 6-to-12-month industry internships is one of the primary reasons bright students choose Amrita.",
+      highlights: [],
     },
     bands: [
       {
-        id: "pl-b1",
-        domId: "ug-placements",
-        title: "Placement Highlights & Pathways",
+        id: "pl-cir-table",
+        domId: "cir-support",
+        title: "",
+        subtitle:
+          "Career preparation and recruitment support through Corporate and Industry Relations (CIR).",
+        layout: "table",
         greyBg: false,
         cards: [
           {
-            id: "pl-c1",
-            domId: "",
-            badge: "Undergraduate & Postgraduate",
-            title: "Cybersecurity & Technology Careers",
-            body: "Graduates step into high-impact roles including Security Engineer, Vulnerability Researcher, Threat Intelligence Analyst, Cloud Security Architect, Penetration Tester, and SOC Specialist at premier global organizations.",
-            linkLabel: "View UG Placements Reference ↗",
-            linkUrl: "https://amrita-undergrad-journey.lovable.app/academics/undergraduate#ug-placements",
+            id: "pl-row-1",
+            title: "Career preparation",
+            body: "CIR supports career counselling, aptitude and verbal skills training, goal setting and job-search preparation.",
           },
           {
-            id: "pl-c2",
-            domId: "",
-            badge: "Higher Studies & R&D",
-            title: "Global Masters, Ph.D. & National Labs",
-            body: "Alongside corporate placements, graduates earn funded admits to leading international universities (VU Amsterdam, TU Delft, Purdue, University at Buffalo, Arizona State) and research roles at ISRO, DRDO, and C-DAC.",
-            linkLabel: "Explore Internships →",
-            linkUrl: "/internships",
+            id: "pl-row-2",
+            title: "Campus recruitment",
+            body: "Participating companies assess eligible students across campuses using their stated branch and academic criteria.",
+          },
+          {
+            id: "pl-row-3",
+            title: "Offers & eligibility",
+            body: "Recruiter requirements and selection results determine individual offers. Placement opportunities are not a guarantee of employment.",
           },
         ],
-      },
-      {
-        id: "pl-b2",
-        domId: "recruiters",
-        title: "Industry Recruiters & Internship Partners",
-        subtitle: "Students have been placed or completed 6-to-12 month internships as Security Engineers, Malware Researchers, Product Security Interns, and R&D Engineers.",
-        greyBg: true,
-        cards: [
+        note: "Campus- and batch-specific recruiter lists, placement percentages and salary figures are not listed here; refer to the official CIR information for published details.",
+        links: [
           {
-            id: "pl-c3",
-            domId: "",
-            badge: "Cybersecurity, Cloud & IT",
-            title: "Cybersecurity, Cloud & Enterprise",
-            body: "Global cybersecurity, cloud infrastructure, consulting, and enterprise technology recruiters.",
-            tags: [
-              "RSA Security",
-              "VMware",
-              "Cisco",
-              "Dell",
-              "AppviewX",
-              "HackerOne",
-              "IBM Research",
-              "Oracle",
-              "SAP Labs India",
-              "TCS",
-              "LTIMindtree",
-              "Wipro",
-              "HCL",
-              "Accenture",
-              "Cognizant",
-              "C-DAC",
-              "PwC India",
-              "EY",
-              "Trilegal",
-            ],
-            linkLabel: "",
-            linkUrl: "",
+            label: "Official placement information",
+            url: "https://www.amrita.edu/department/cir/internship-placements/",
           },
           {
-            id: "pl-c4",
-            domId: "",
-            badge: "Hardware, Automotive & Industrial",
-            title: "Semiconductors, Automotive & Healthcare",
-            body: "Leading hardware, telecom, automotive, medical technology, and industrial engineering partners.",
-            tags: [
-              "Intel Corporation",
-              "Infineon Technologies",
-              "ARM Technologies",
-              "Nokia",
-              "NXP Semiconductors",
-              "Bosch",
-              "Siemens Healthineers",
-              "Philips",
-              "Honeywell",
-              "Schneider Electric",
-              "Continental Automotive",
-              "Daimler Truck Innovation Center",
-              "Magna International",
-              "Renault",
-              "Valeo R&D",
-              "ABB",
-              "General Electric (GE)",
-              "Whirlpool",
-              "ICU Medical",
-              "L&T",
-            ],
-            linkLabel: "",
-            linkUrl: "",
-          },
-        ],
-      },
-      {
-        id: "pl-b3",
-        domId: "partners-scholarships",
-        title: "Government Partners & Global Scholarships",
-        greyBg: false,
-        cards: [
-          {
-            id: "pl-c5",
-            badge: "National Partnerships",
-            title: "Government & Institutional Partners",
-            body: "Our research projects were initiated in partnership with premier Indian Government organizations.",
-            bullets: [
-              "Indian Space Research Organisation (ISRO)",
-              "Department of Science and Technology (DST), Government of India",
-              "Technology Information, Forecasting and Assessment Council (TIFAC – Mission REACH)",
-            ],
-          },
-          {
-            id: "pl-c6",
-            badge: "International Pathways",
-            title: "International Dual-Degree & Exchange Scholarships",
-            body: "Students regularly secure international scholarships, dual-degree master's placements, and research internships.",
-            bullets: [
-              "Vrije Universiteit (VU), Amsterdam, Netherlands (Dual Degree Master's & Ph.D. Scholarships)",
-              "University of L'Aquila, Italy (Dual Degree Scholarships)",
-              "University of Göttingen, Germany (Exchange Program)",
-              "Singapore University of Technology and Design (SUTD) (Research Internships)",
-              "Technical University of Vienna, Austria (Doctoral Programs)",
-            ],
-          },
-        ],
-      },
-      {
-        id: "pl-b4",
-        domId: "testimonials",
-        title: "Testimonials",
-        greyBg: true,
-        cards: [
-          {
-            id: "pl-c7",
-            badge: "Alumni · VU Amsterdam",
-            title: "Radhesh Krishnan",
-            body: "“I enrolled for dual degree Masters at the Amrita Center for Cybersecurity Systems and Networks, Amritapuri, in the year 2013 and did my second year of Masters at Vrije Universiteit, Amsterdam. As I am writing this, I am at VU pursuing my PhD in system security. Very sincere thanks also to the faculty at Amrita; they strive to bring out the best in us.”\n— PhD Student, Vrije Universiteit (VU), Amsterdam",
-          },
-          {
-            id: "pl-c8",
-            badge: "Industry · IBM Research",
-            title: "Dr. Praveen Jayachandran",
-            body: "“My visit to the Amrita Center for Cybersecurity Systems and Networks was truly an eye-opener. They have an excellent set of on-going projects with an emphasis on real societal impact. The wide range of activities the students participate and organize at both the national and international level is truly impressive!”\n— Research Scientist, IBM Research, India",
+            label: "Career preparation",
+            url: "https://www.amrita.edu/department/cir/career-competency-development/",
           },
         ],
       },
@@ -1266,12 +1143,35 @@ function mergePage(defaultPage, storedPage) {
   };
 }
 
+export const PROGRAM_PAGES_KEY = "cyberProgramPagesV1";
+
+export function saveProgramPages(nextPages) {
+  try {
+    localStorage.setItem(PROGRAM_PAGES_KEY, JSON.stringify(nextPages));
+  } catch (err) {
+    console.error("Failed to save programPages:", err);
+  }
+  try {
+    const legacy = JSON.parse(localStorage.getItem("adminSiteData") || "{}");
+    legacy.programPages = nextPages;
+    localStorage.setItem("adminSiteData", JSON.stringify(legacy));
+  } catch {}
+  window.dispatchEvent(new Event("adminSiteDataUpdated"));
+}
+
 export function loadProgramPages() {
   try {
-    const raw = localStorage.getItem("adminSiteData");
-    if (!raw) return DEFAULT_PROGRAM_PAGES;
-    const parsed = JSON.parse(raw);
-    const stored = parsed?.programPages || {};
+    const directRaw = localStorage.getItem(PROGRAM_PAGES_KEY);
+    let stored = null;
+    if (directRaw) {
+      stored = JSON.parse(directRaw);
+    } else {
+      const raw = localStorage.getItem("adminSiteData");
+      if (!raw) return DEFAULT_PROGRAM_PAGES;
+      const parsed = JSON.parse(raw);
+      stored = parsed?.programPages || {};
+    }
+    if (!stored || typeof stored !== "object") return DEFAULT_PROGRAM_PAGES;
     return {
       ug: mergePage(DEFAULT_PROGRAM_PAGES.ug, stored.ug),
       pg: mergePage(
@@ -1318,7 +1218,12 @@ export function loadProgramPages() {
       internships: mergePage(DEFAULT_PROGRAM_PAGES.internships, stored.internships),
       leadership: mergePage(DEFAULT_PROGRAM_PAGES.leadership, stored.leadership),
       about: mergePage(DEFAULT_PROGRAM_PAGES.about, stored.about),
-      placements: mergePage(DEFAULT_PROGRAM_PAGES.placements, stored.placements),
+      placements: mergePage(
+        DEFAULT_PROGRAM_PAGES.placements,
+        stored.placements?.feature?.image === "/campus-life.jpg"
+          ? DEFAULT_PROGRAM_PAGES.placements
+          : stored.placements
+      ),
     };
   } catch {
     return DEFAULT_PROGRAM_PAGES;
@@ -1341,11 +1246,19 @@ export function useProgramPageData(programKey) {
       const next = loadProgramPages()[programKey] || DEFAULT_PROGRAM_PAGES[programKey];
       setPage(next);
     };
+    const onVis = () => {
+      if (document.visibilityState === "visible") sync();
+    };
+    sync();
     window.addEventListener("adminSiteDataUpdated", sync);
     window.addEventListener("storage", sync);
+    window.addEventListener("focus", sync);
+    document.addEventListener("visibilitychange", onVis);
     return () => {
       window.removeEventListener("adminSiteDataUpdated", sync);
       window.removeEventListener("storage", sync);
+      window.removeEventListener("focus", sync);
+      document.removeEventListener("visibilitychange", onVis);
     };
   }, [programKey]);
 

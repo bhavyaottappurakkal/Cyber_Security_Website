@@ -83,7 +83,7 @@ export default function Home() {
     if (paused || projectSlides.length < 2) return undefined
     const timer = window.setInterval(() => {
       setActiveSlide((current) => (current + 1) % projectSlides.length)
-    }, 5600)
+    }, 2800)
     return () => window.clearInterval(timer)
   }, [paused, projectSlides.length])
 

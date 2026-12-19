@@ -68,12 +68,25 @@ function ImagePreview({ src, alt }) {
 
 export default function ProgramPageEditor({
   programKey,
-  page,
-  onChangePage,
-  onSavePage,
-  onResetPage,
-  showToast,
+  page: pageProp,
+  pageData,
+  onChangePage: onChangePageProp,
+  onChange,
+  onSavePage: onSavePageProp,
+  onResetPage: onResetPageProp,
+  onReset,
+  showToast: showToastProp,
 }) {
+  const page = pageProp || pageData;
+  const onChangePage = onChangePageProp || onChange || (() => {});
+  const onSavePage =
+    onSavePageProp ||
+    ((updated, msg) => {
+      onChangePage(updated);
+      if (msg && showToastProp) showToastProp(msg);
+    });
+  const onResetPage = onResetPageProp || onReset || (() => {});
+  const showToast = showToastProp || (() => {});
   const [newHighlight, setNewHighlight] = useState("");
   const [newBandTitle, setNewBandTitle] = useState("");
 
@@ -186,7 +199,8 @@ export default function ProgramPageEditor({
         </div>
       </div>
 
-      {/* 0. PAGE BACKGROUND & THEME COLORS */}
+      {/* 0. PAGE BACKGROUND & THEME COLORS (hidden on Placements) */}
+      {programKey !== "placements" && (
       <div className="ia-cms-section">
         <div className="ia-cms-section-head">
           <h3>Page Background &amp; Theme Colors</h3>
@@ -282,12 +296,13 @@ export default function ProgramPageEditor({
           </div>
         </div>
       </div>
+      )}
 
       {/* 1. BREADCRUMB & HERO BANNER */}
       <div className="ia-cms-section" style={page.hero?.enabled === false ? { opacity: 0.65 } : undefined}>
         <div className="ia-cms-section-head">
           <h3>
-            1. Hero Banner{" "}
+            1. Page Banner{" "}
             {page.hero?.enabled === false && (
               <span style={{ fontSize: "0.72rem", color: "#b91c1c", marginLeft: "8px" }}>(HIDDEN)</span>
             )}
@@ -298,86 +313,32 @@ export default function ProgramPageEditor({
               className="ia-btn-secondary"
               onClick={() => updateHero({ enabled: page.hero?.enabled === false })}
             >
-              {page.hero?.enabled === false ? "Show Hero" : "Hide Hero"}
+              {page.hero?.enabled === false ? "Show Banner" : "Hide Banner"}
             </button>
           </div>
         </div>
 
-        <label className="ia-field">
-          <span>Breadcrumb Label</span>
-          <input
-            type="text"
-            value={page.breadcrumbLabel || ""}
-            onChange={(e) => onChangePage({ ...page, breadcrumbLabel: e.target.value })}
-          />
-        </label>
+        <div className="ia-cms-row-2">
+          <label className="ia-field">
+            <span>Page Title (H1)</span>
+            <input
+              type="text"
+              className="ia-cms-input"
+              value={page.hero.title || ""}
+              onChange={(e) => updateHero({ title: e.target.value })}
+            />
+          </label>
 
-        <div className="ia-field">
-          <span>Hero Background Image (Add / Upload / URL / Remove)</span>
-          <div style={{ display: "flex", alignItems: "center", gap: "12px", flexWrap: "wrap" }}>
-            <ImagePreview src={page.hero.image} alt="Hero preview" />
-            <div style={{ flex: 1, minWidth: "220px", display: "flex", flexDirection: "column", gap: "8px" }}>
-              <input
-                type="text"
-                placeholder="Image URL (e.g. /ug-program.jpg or https://...)"
-                value={page.hero.image?.startsWith("idb://") ? "Uploaded custom image (stored in browser)" : page.hero.image || ""}
-                readOnly={page.hero.image?.startsWith("idb://")}
-                onChange={(e) => updateHero({ image: e.target.value })}
-              />
-              <div className="ia-cms-actions">
-                <label className="ia-upload-btn" style={{ margin: 0 }}>
-                  Upload Hero Image
-                  <input type="file" accept="image/*" onChange={(e) => handleImageUpload(e, "hero")} hidden />
-                </label>
-                {page.hero.image && (
-                  <button
-                    type="button"
-                    className="ia-btn-danger"
-                    onClick={() => handleRemoveImage("hero")}
-                  >
-                    Remove Image
-                  </button>
-                )}
-              </div>
-            </div>
-          </div>
+          <label className="ia-field">
+            <span>Breadcrumb Label</span>
+            <input
+              type="text"
+              className="ia-cms-input"
+              value={page.breadcrumbLabel || ""}
+              onChange={(e) => onChangePage({ ...page, breadcrumbLabel: e.target.value })}
+            />
+          </label>
         </div>
-
-        <label className="ia-field">
-          <span>Hero Eyebrow Badge</span>
-          <input
-            type="text"
-            value={page.hero.eyebrow || ""}
-            onChange={(e) => updateHero({ eyebrow: e.target.value })}
-          />
-        </label>
-
-        <label className="ia-field">
-          <span>Page Title (H1)</span>
-          <input
-            type="text"
-            value={page.hero.title || ""}
-            onChange={(e) => updateHero({ title: e.target.value })}
-          />
-        </label>
-
-        <label className="ia-field">
-          <span>Lead Summary</span>
-          <textarea
-            rows={2}
-            value={page.hero.lead || ""}
-            onChange={(e) => updateHero({ lead: e.target.value })}
-          />
-        </label>
-
-        <label className="ia-field">
-          <span>Intro Body Text</span>
-          <textarea
-            rows={3}
-            value={page.hero.body || ""}
-            onChange={(e) => updateHero({ body: e.target.value })}
-          />
-        </label>
       </div>
 
       {/* 2. FEATURE SPLIT SECTION */}
@@ -961,7 +922,99 @@ export default function ProgramPageEditor({
               })}
             </div>
 
-            <div>
+            {band.layout === "table" && (
+              <div style={{ display: "flex", flexDirection: "column", gap: "12px", marginTop: "14px", paddingTop: "14px", borderTop: "1px solid #dbeaf4" }}>
+                <label className="ia-field">
+                  <span>Bottom Disclaimer / Note</span>
+                  <textarea
+                    className="ia-cms-textarea"
+                    rows={2}
+                    value={band.note || ""}
+                    onChange={(e) => {
+                      const nextBands = [...page.bands];
+                      nextBands[bIdx] = { ...band, note: e.target.value };
+                      onChangePage({ ...page, bands: nextBands });
+                    }}
+                  />
+                </label>
+                <div className="ia-field">
+                  <span>Action Links</span>
+                  <div className="ia-list">
+                    {(band.links || []).map((lnk, lIdx) => (
+                      <div key={lIdx} className="ia-list-row">
+                        <input
+                          type="text"
+                          className="ia-cms-input"
+                          placeholder="Button Label"
+                          value={lnk.label || ""}
+                          onChange={(e) => {
+                            const nextBands = [...page.bands];
+                            nextBands[bIdx] = {
+                              ...band,
+                              links: (band.links || []).map((item, i) =>
+                                i === lIdx ? { ...item, label: e.target.value } : item
+                              ),
+                            };
+                            onChangePage({ ...page, bands: nextBands });
+                          }}
+                        />
+                        <input
+                          type="url"
+                          className="ia-cms-input"
+                          placeholder="https://..."
+                          value={lnk.url || ""}
+                          onChange={(e) => {
+                            const nextBands = [...page.bands];
+                            nextBands[bIdx] = {
+                              ...band,
+                              links: (band.links || []).map((item, i) =>
+                                i === lIdx ? { ...item, url: e.target.value } : item
+                              ),
+                            };
+                            onChangePage({ ...page, bands: nextBands });
+                          }}
+                        />
+                        <button
+                          type="button"
+                          className="ia-btn-danger"
+                          onClick={() => {
+                            const nextBands = [...page.bands];
+                            nextBands[bIdx] = {
+                              ...band,
+                              links: (band.links || []).filter((_, i) => i !== lIdx),
+                            };
+                            onChangePage({ ...page, bands: nextBands });
+                          }}
+                        >
+                          ✕
+                        </button>
+                      </div>
+                    ))}
+                  </div>
+                  <div style={{ marginTop: "6px" }}>
+                    <button
+                      type="button"
+                      className="ia-btn-secondary"
+                      onClick={() => {
+                        const nextBands = [...page.bands];
+                        nextBands[bIdx] = {
+                          ...band,
+                          links: [
+                            ...(band.links || []),
+                            { label: "New Link", url: "https://" },
+                          ],
+                        };
+                        onChangePage({ ...page, bands: nextBands });
+                      }}
+                    >
+                      + Add Link Button
+                    </button>
+                  </div>
+                </div>
+              </div>
+            )}
+
+            <div style={{ marginTop: "12px" }}>
               <button
                 type="button"
                 className="ia-btn-secondary"
@@ -985,7 +1038,7 @@ export default function ProgramPageEditor({
                   onChangePage({ ...page, bands: nextBands });
                 }}
               >
-                + Add Card to Section
+                + Add {band.layout === "table" ? "Row" : "Card"} to Section
               </button>
             </div>
           </div>

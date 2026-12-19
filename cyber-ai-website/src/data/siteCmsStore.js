@@ -640,7 +640,12 @@ export function loadSiteCms() {
 }
 
 export function saveSiteCms(nextData) {
-  localStorage.setItem(SITE_CMS_KEY, JSON.stringify(nextData));
+  try {
+    localStorage.setItem(SITE_CMS_KEY, JSON.stringify(nextData));
+  } catch (err) {
+    console.error("Failed to save site CMS to localStorage:", err);
+    return false;
+  }
   // Keep adminSiteData in sync for NewsEvents & Contact legacy listeners
   try {
     const legacy = JSON.parse(localStorage.getItem("adminSiteData") || "{}");
@@ -654,17 +659,25 @@ export function saveSiteCms(nextData) {
     window.dispatchEvent(new Event("adminSiteDataUpdated"));
   } catch {}
   window.dispatchEvent(new Event(SITE_CMS_EVENT));
+  return true;
 }
 
 export function useSiteCms() {
   const [cms, setCms] = useState(loadSiteCms);
   useEffect(() => {
     const sync = () => setCms(loadSiteCms());
+    const onVis = () => {
+      if (document.visibilityState === "visible") sync();
+    };
     window.addEventListener(SITE_CMS_EVENT, sync);
     window.addEventListener("storage", sync);
+    window.addEventListener("focus", sync);
+    document.addEventListener("visibilitychange", onVis);
     return () => {
       window.removeEventListener(SITE_CMS_EVENT, sync);
       window.removeEventListener("storage", sync);
+      window.removeEventListener("focus", sync);
+      document.removeEventListener("visibilitychange", onVis);
     };
   }, []);
   return cms;

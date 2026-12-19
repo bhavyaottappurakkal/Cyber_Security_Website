@@ -134,9 +134,23 @@ export default function AdminPeopleManager({ profiles, onChangeProfiles }) {
     if (!file) return;
     const reader = new FileReader();
     reader.onload = () => {
-      if (typeof reader.result === "string") {
+      if (typeof reader.result !== "string") return;
+      const img = new Image();
+      img.onload = () => {
+        const maxDim = 420;
+        const scale = Math.min(1, maxDim / Math.max(img.width, img.height));
+        const canvas = document.createElement("canvas");
+        canvas.width = Math.round(img.width * scale);
+        canvas.height = Math.round(img.height * scale);
+        const ctx = canvas.getContext("2d");
+        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+        const compressed = canvas.toDataURL("image/jpeg", 0.85);
+        updatePerson(personId, (p) => ({ ...p, image: compressed }));
+      };
+      img.onerror = () => {
         updatePerson(personId, (p) => ({ ...p, image: reader.result }));
-      }
+      };
+      img.src = reader.result;
     };
     reader.readAsDataURL(file);
   };

@@ -8,6 +8,7 @@ import {
 import {
   DEFAULT_PROGRAM_PAGES,
   loadProgramPages,
+  saveProgramPages,
 } from "../data/programPagesData";
 import ProgramPageEditor from "../components/ProgramPageEditor";
 import AdminPeopleManager from "../components/AdminPeopleManager";
@@ -33,6 +34,7 @@ const ALL_TABS = [
   { id: "projects", label: "Projects & White Papers", perm: "projects" },
   { id: "publications", label: "Publications", perm: "publications" },
   { id: "academics", label: "Academics Pages", perm: "academics" },
+  { id: "placements", label: "Placements", perm: "placements" },
   { id: "news", label: "News & Events", perm: "news" },
   { id: "contact", label: "Contact Us", perm: "contact" },
   { id: "users", label: "Users & Privileges", perm: "admin" },
@@ -47,6 +49,7 @@ const PRIVILEGE_KEYS = [
   { key: "projects", label: "Projects & White Papers" },
   { key: "publications", label: "Publications" },
   { key: "academics", label: "Academics Pages" },
+  { key: "placements", label: "Placements" },
   { key: "news", label: "News & Events" },
   { key: "contact", label: "Contact Us" },
 ];
@@ -183,23 +186,25 @@ export default function AdminDashboard() {
     setTimeout(() => setToast(""), 3200);
   };
 
+  const cmsRef = useRef(cms);
+  cmsRef.current = cms;
+  const programPagesRef = useRef(programPages);
+  programPagesRef.current = programPages;
+
   const updateCms = (updater) => {
-    setCms((prev) => {
-      const next = typeof updater === "function" ? updater(prev) : updater;
-      return next;
-    });
-    setDirty(true);
+    const next = typeof updater === "function" ? updater(cmsRef.current) : updater;
+    cmsRef.current = next;
+    setCms(next);
+    const ok = saveSiteCms(next);
+    if (!ok) {
+      showToast("Storage limit reached — try using a smaller image.");
+    }
+    setDirty(false);
   };
 
   const handlePublishAll = () => {
-    saveSiteCms(cms);
-    // Also persist programPages
-    try {
-      const legacy = JSON.parse(localStorage.getItem("adminSiteData") || "{}");
-      legacy.programPages = programPages;
-      localStorage.setItem("adminSiteData", JSON.stringify(legacy));
-      window.dispatchEvent(new Event("adminSiteDataUpdated"));
-    } catch {}
+    const ok = saveSiteCms(cmsRef.current);
+    saveProgramPages(programPagesRef.current);
     recordActivity({
       user: currentUser?.name || "Admin",
       email: currentUser?.email || "admin",
@@ -209,20 +214,18 @@ export default function AdminDashboard() {
     });
     setActivity(getActivityLog());
     setDirty(false);
-    showToast("All website changes saved & published live!");
+    showToast(
+      ok
+        ? "All website changes saved & published live!"
+        : "Saved program pages, but main CMS hit browser storage quota."
+    );
   };
 
   const handleProgramPageChange = (key, updatedPage) => {
-    setProgramPages((prev) => {
-      const next = { ...prev, [key]: updatedPage };
-      try {
-        const legacy = JSON.parse(localStorage.getItem("adminSiteData") || "{}");
-        legacy.programPages = next;
-        localStorage.setItem("adminSiteData", JSON.stringify(legacy));
-        window.dispatchEvent(new Event("adminSiteDataUpdated"));
-      } catch {}
-      return next;
-    });
+    const next = { ...programPagesRef.current, [key]: updatedPage };
+    programPagesRef.current = next;
+    setProgramPages(next);
+    saveProgramPages(next);
     showToast(`Saved ${key.toUpperCase()} page changes`);
   };
 
@@ -230,13 +233,10 @@ export default function AdminDashboard() {
     if (!window.confirm("Reset the entire website CMS back to default content & tab order?")) return;
     setCms(DEFAULT_SITE_CMS);
     setProgramPages(DEFAULT_PROGRAM_PAGES);
+    cmsRef.current = DEFAULT_SITE_CMS;
+    programPagesRef.current = DEFAULT_PROGRAM_PAGES;
     saveSiteCms(DEFAULT_SITE_CMS);
-    try {
-      const legacy = JSON.parse(localStorage.getItem("adminSiteData") || "{}");
-      legacy.programPages = DEFAULT_PROGRAM_PAGES;
-      localStorage.setItem("adminSiteData", JSON.stringify(legacy));
-      window.dispatchEvent(new Event("adminSiteDataUpdated"));
-    } catch {}
+    saveProgramPages(DEFAULT_PROGRAM_PAGES);
     setDirty(false);
     showToast("Website restored to default content.");
   };
@@ -415,37 +415,6 @@ export default function AdminDashboard() {
                     {(cms.newsEvents?.newsItems?.length || 0) +
                       (cms.newsEvents?.eventItems?.length || 0)}
                   </strong>
-                </div>
-              </div>
-
-              <div className="adm-card">
-                <h2>Backup, Import &amp; Full Reset</h2>
-                <p className="adm-muted">
-                  Export a complete JSON snapshot of your site CMS, import an existing backup, or reset all pages and tab orders back to default.
-                </p>
-                <div className="adm-btn-row">
-                  <button type="button" className="adm-btn adm-btn--primary" onClick={handleExportJson}>
-                    Export Full Backup JSON
-                  </button>
-                  <input
-                    ref={importRef}
-                    type="file"
-                    accept="application/json"
-                    style={{ display: "none" }}
-                    onChange={handleImportJson}
-                  />
-                  <button
-                    type="button"
-                    className="adm-btn adm-btn--soft"
-                    onClick={() => importRef.current?.click()}
-                  >
-                    Import Backup JSON
-                  </button>
-                  {isSuperAdmin && (
-                    <button type="button" className="adm-btn adm-btn--danger" onClick={handleResetAll}>
-                      Reset Entire Website to Default
-                    </button>
-                  )}
                 </div>
               </div>
             </div>
@@ -1538,9 +1507,12 @@ export default function AdminDashboard() {
               <div className="adm-card">
                 <h2>Chancellor Section (Leadership Page)</h2>
                 <ProgramPageEditor
-                  pageData={programPages.leadership}
-                  onChange={(updated) => handleProgramPageChange("leadership", updated)}
-                  onReset={() => handleProgramPageChange("leadership", DEFAULT_PROGRAM_PAGES.leadership)}
+                  programKey="leadership"
+                  page={programPages.leadership}
+                  onChangePage={(updated) => handleProgramPageChange("leadership", updated)}
+                  onSavePage={(updated) => handleProgramPageChange("leadership", updated)}
+                  onResetPage={() => handleProgramPageChange("leadership", DEFAULT_PROGRAM_PAGES.leadership)}
+                  showToast={showToast}
                 />
               </div>
             </div>
@@ -2504,10 +2476,37 @@ export default function AdminDashboard() {
                 ))}
               </div>
               <ProgramPageEditor
-                pageData={programPages[acadSubTab]}
-                onChange={(updated) => handleProgramPageChange(acadSubTab, updated)}
-                onReset={() => handleProgramPageChange(acadSubTab, DEFAULT_PROGRAM_PAGES[acadSubTab])}
+                programKey={acadSubTab}
+                page={programPages[acadSubTab]}
+                onChangePage={(updated) => handleProgramPageChange(acadSubTab, updated)}
+                onSavePage={(updated) => handleProgramPageChange(acadSubTab, updated)}
+                onResetPage={() => handleProgramPageChange(acadSubTab, DEFAULT_PROGRAM_PAGES[acadSubTab])}
+                showToast={showToast}
               />
+            </div>
+          )}
+
+          {/* ================= PLACEMENTS PAGE ================= */}
+          {activeTab === "placements" && (
+            <div className="adm-stack">
+              <div className="adm-card">
+                <div className="adm-card-head">
+                  <div>
+                    <h2>Placements Page — Full Content &amp; Sections Manager</h2>
+                    <p className="adm-help" style={{ margin: "4px 0 0" }}>
+                      Edit Placement Overview, upload or change images, add new sections, add/edit/reorder/delete cards, or hide/show any block.
+                    </p>
+                  </div>
+                </div>
+                <ProgramPageEditor
+                  programKey="placements"
+                  page={programPages.placements}
+                  onChangePage={(updated) => handleProgramPageChange("placements", updated)}
+                  onSavePage={(updated) => handleProgramPageChange("placements", updated)}
+                  onResetPage={() => handleProgramPageChange("placements", DEFAULT_PROGRAM_PAGES.placements)}
+                  showToast={showToast}
+                />
+              </div>
             </div>
           )}
 

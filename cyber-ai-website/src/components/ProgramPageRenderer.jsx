@@ -196,7 +196,15 @@ export default function ProgramPageRenderer({ programKey }) {
     );
 
     targets.forEach((el) => observer.observe(el));
-    return () => observer.disconnect();
+    const fallbackTimer = setTimeout(() => {
+      document
+        .querySelectorAll(".cmu-ug-motion [data-reveal]:not(.is-visible)")
+        .forEach((el) => el.classList.add("is-visible"));
+    }, 350);
+    return () => {
+      clearTimeout(fallbackTimer);
+      observer.disconnect();
+    };
   }, [isUg, page, heroImg, featureImg]);
 
   if (!page) return null;
@@ -219,7 +227,7 @@ export default function ProgramPageRenderer({ programKey }) {
       style={customStyle}
     >
       {/* 1. Compact Unified Page Banner (hidden on UG & PG, which use dedicated Program Heroes) */}
-      {!hasCustomProgramHero && (
+      {!hasCustomProgramHero && hero?.enabled !== false && (
         <PageBanner
           title={hero?.title || page.breadcrumbLabel}
           crumbs={[
@@ -453,7 +461,41 @@ export default function ProgramPageRenderer({ programKey }) {
                 {band.subtitle}
               </p>
             )}
-            {isShowcaseBand ? (
+            {band.layout === "table" ? (
+              <div className="cmu-cir-block" data-reveal="up">
+                <div className="cmu-cir-table">
+                  {(band.cards || [])
+                    .filter((card) => !card.hidden)
+                    .map((card) => (
+                      <div key={card.id} className="cmu-cir-row">
+                        <div className="cmu-cir-label">{card.title}</div>
+                        <div className="cmu-cir-desc">
+                          {renderMultiLine(card.body)}
+                        </div>
+                      </div>
+                    ))}
+                </div>
+
+                {band.note && <p className="cmu-cir-note">{band.note}</p>}
+
+                {band.links?.length > 0 && (
+                  <div className="cmu-cir-links">
+                    {band.links.map((item, idx) => (
+                      <a
+                        key={idx}
+                        href={item.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="cmu-cir-link-btn"
+                      >
+                        <span>{item.label}</span>
+                        <span aria-hidden="true">↗</span>
+                      </a>
+                    ))}
+                  </div>
+                )}
+              </div>
+            ) : isShowcaseBand ? (
               <div className="cmu-pride-grid" data-reveal="up">
                 {(band.cards || []).filter((card) => !card.hidden).map((card, cIdx) => {
                   const toneClasses = [
