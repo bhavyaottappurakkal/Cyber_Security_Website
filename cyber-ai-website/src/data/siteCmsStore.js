@@ -589,7 +589,20 @@ export function loadSiteCms() {
           : DEFAULT_FACULTY_MEMBERS,
       peopleProfiles:
         Array.isArray(saved.peopleProfiles) && saved.peopleProfiles.length > 0
-          ? saved.peopleProfiles
+          ? saved.peopleProfiles.map((p) => {
+              const def = FACULTY_PROFILES.find((d) => d.id === p.id);
+              if (!def) return p;
+              if (p.id === "fac-sreenadh" && (!p.image || !p.bio?.length)) {
+                return def;
+              }
+              if (
+                p.id === "fac-anusree" &&
+                p.bio?.[0]?.startsWith("Anusree K. S. currently serves")
+              ) {
+                return { ...def, image: p.image || def.image };
+              }
+              return p;
+            })
           : FACULTY_PROFILES,
       research: {
         categories:
